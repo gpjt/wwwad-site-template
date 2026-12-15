@@ -1,0 +1,156 @@
+# Working on this site
+
+This is a World-wide WAD site: one web page that draws a small 3D place
+people can walk round, see each other in, and chat. Portals to other
+sites are plain links. It began as a copy of `gpjt/wwwad-site-template`.
+
+Read `README.md` first for what is here and how to run it, and
+`docs/DESIGN.md` for what the place is. The project this belongs to is
+described in `gpjt/world-wide-wad` (`DESIGN.md` there); you do not need
+it to work here.
+
+This file is for any coding agent. If the owner gives you a rule for
+this project, or you learn something the next agent will need, add it
+here.
+
+## What you may change freely, and what you may not
+
+- **Yours to change:** everything in `src/`, `place.json`, `test/`,
+  `deploy/`, `docs/` and the files at the top.
+- **Not yours to change:** anything under `node_modules/`. The page
+  code for presence and chat (`wwwad-core`) and for walking
+  (`wwwad-walk`) are shared with other sites. They are pinned to a
+  commit in `package.json`. If one of them seems wrong, tell the owner;
+  do not patch a copy. Their documentation is the comment at the top of
+  each file, and `node_modules/wwwad-core/docs/` and
+  `node_modules/wwwad-walk/docs/`.
+
+## Rules
+
+- **Look at what you build.** A 3D scene cannot be reviewed by reading
+  code. After any change to how the place looks, render pictures and
+  look at them (`npm run shot`, below). Say what you saw, and say so if
+  you could not look.
+- **After any change to what is solid or what can be stood on, run the
+  walking routes** (`npm run test:walk`), and add a route for anything
+  new that people can walk on or bump into.
+- **Never re-record a route's expected result just to make a failure go
+  away.** A route that now ends somewhere else is telling you something.
+  Record a new expectation only when you have checked that the new
+  behaviour is what is wanted.
+- **The page must work alone.** With no server answering, it still
+  loads and can be walked, just without other people. `npm run
+  test:page` checks this.
+- **Names and chat are untrusted text.** They come from strangers, and
+  perhaps from a hostile server. Never put them into `innerHTML`, a
+  shader, a URL or a style without cleaning. Use `wwwadCleanName`,
+  `wwwadCleanText` and `wwwadCleanColour` from wwwad-core, and
+  `textContent` to show them.
+- **Keys never go in the repository, in the page, or in a conversation
+  with an agent**: Google's client secret, the session secret, bot
+  keys. Nor does the list of people allowed to join in. They live in
+  files on the machine, outside the repository (`docs/DEPLOY.md`). Do
+  not ask the owner to paste one to you; give them a command that
+  writes it to its file without showing it.
+- **If the places change, change them in three files together:**
+  `PLACES` in `src/90-walk.js`, the `arrivals` in `place.json`, and
+  `test/site.cjs`. The server lets a visitor jump only to the spots in
+  `place.json`, so a place missing from it does not work for anyone but
+  the visitor themselves. Other sites' portals ask for places here by
+  name: renaming one breaks their links.
+- **Keep `run` in `src/90-walk.js` no faster than `max_speed` in
+  `place.json`**, and the whole place inside its `bounds`. The server
+  refuses moves that break either.
+- **Phones matter as much as desktops.** The tests run both sizes.
+  Keep the scene light.
+- **No real brands, real people or copied artwork** in the place.
+- **Do not add a bot's code here.** A bot is a separate program with a
+  repository of its own; the site's part is one line in a file on the
+  machine (`docs/DEPLOY.md`, "Bots").
+- **Every command the owner must run goes in a command block**, in
+  notes and in messages, not only in a sentence.
+- Say what a claim rests on: read in the code, shown by a test, seen in
+  a picture, or only likely.
+- Commit or push only when the owner asks.
+
+## Commands
+
+```
+npm install
+npx playwright install chromium     # once, for the tests' browser
+npm run serve                       # the site at http://localhost:8780/ (needs `uv`)
+npm test                            # everything; several minutes
+```
+
+One part at a time:
+
+```
+npm run check            # build, and check the script parses
+npm run test:page        # the page as published, by keyboard, mouse and touch, alone
+npm run test:walk        # the walking routes in test/walk.json
+npm run test:presence    # two browsers and the real server: seeing each other, chat
+npm run test:portal      # this site's side of its portals
+```
+
+Run browser tests one at a time. Several at once, drawing without a
+graphics card, make each other time out.
+
+Pictures, written to `shots/` (which is not committed):
+
+```
+npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5,0],"yaw":270},{"out":"shots/above.jpg","ui":0,"pos":[0,26,16],"look":[0,0,-1]}]}'
+```
+
+`place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
+facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
+`look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
+same tool runs expressions in the page: see the top of
+`node_modules/wwwad-core/test/tools/shot.cjs`.
+
+To find the numbers for a spot, walk there in `npm run serve` with
+`#position=on` after the address (`http://localhost:8780/#position=on`).
+A line at the top gives `x, y, z yaw degrees`.
+
+## How the code is laid out
+
+`build.mjs` joins the shared code and `src/*.js`, in name order, into
+`src/page.html`, and writes `dist/index.html`: the whole site in one
+file. There is no bundler. The files share one scope, so a later file
+uses what an earlier one defines.
+
+- `src/page.html` the page: its elements, its styles, the log shown on
+  a black screen while the place is made.
+- `src/00-setup.js` the renderer, the camera, the lights.
+- `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
+  `standOn`. Read its top: it says what makes a thing solid and what
+  makes it a floor.
+- `src/40-scene.js` **the place itself. Start here.**
+- `src/60-portal.js` the portal: where it leads and when a visitor is
+  in it.
+- `src/80-visitors.js` how other people are drawn, and the join to the
+  shared visitors code.
+- `src/90-walk.js` the places, the join to the walking library, the
+  frame loop, and the hooks the tests use.
+
+The tests need the page to keep certain elements and hooks
+(`node_modules/wwwad-core/docs/TESTING.md` and
+`node_modules/wwwad-walk/docs/TESTING.md` list them). If a shared test
+fails after you renamed something in the page, look there first.
+
+## Things that are easy to get wrong
+
+- Drawing a thing does not make it solid, and does not make it a floor.
+  `block` adds a collider unless told `{ solid: false }`; only
+  `standOn` and `stepsNorth` add floors.
+- A visitor cannot go where there is no floor under them. Leaving the
+  floor out is how the template keeps people from under the steps.
+- Two boxes of different colours that meet edge to edge can show a
+  hairline of sky between them. Let one lap a little into the other.
+- three.js is loaded from a CDN at the version in `src/page.html`'s
+  import map. Keep it the same as `three` in `package.json`: the tests
+  serve it from `node_modules`.
+- A heading of 0 looks north, along -Z, and positive turns left (west).
+  The page's own angles are radians; `PLACES`, `place.json` and the
+  protocol use degrees.
+- The server does not know where the walls are. Only this page keeps
+  people out of them.
