@@ -49,7 +49,9 @@ here.
 - **Keys never go in the repository, in the page, or in a conversation
   with an agent**: Google's client secret, the session secret, bot
   keys. Nor does the list of people allowed to join in. They live in
-  files on the machine, outside the repository (`docs/DEPLOY.md`). Do
+  files on the machine, outside the repository (`docs/DEPLOY.md`,
+  `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
+  token. Do
   not ask the owner to paste one to you; give them a command that
   writes it to its file without showing it.
 - **If the places change, change them in three files together:**

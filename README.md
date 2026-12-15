@@ -83,8 +83,12 @@ your site and the name of the place people should arrive at (here,
 
 ## Putting it on the internet
 
-`docs/DEPLOY.md`: your own machine, a name for the site, and Google
-sign-in so that you choose who may join in.
+Two ways, both with Google sign-in so that you choose who may join in:
+
+- `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
+  `https://<your username>.pythonanywhere.com`. No machine, DNS or
+  certificate to arrange. Start here.
+- `docs/DEPLOY.md`: a machine of your own, at a name of your own.
 
 ## What is here
 
@@ -93,7 +97,8 @@ sign-in so that you choose who may join in.
 - `place.json` what the server is told about the place.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
-- `deploy/`, `docs/DEPLOY.md` running it for real.
+- `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for
+  real.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.

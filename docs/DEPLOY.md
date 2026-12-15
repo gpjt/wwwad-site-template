@@ -116,14 +116,13 @@ itself says.
    ```
    read -r -p "Google client ID: " CID
    read -rs -p "Google client secret: " CSECRET && echo
-   sudo tee /etc/wwwad/courtyard.env > /dev/null <<END
-   PORT=8780
-   WWWAD_PUBLIC_URL=https://courtyard.example.org
-   WWWAD_GOOGLE_CLIENT_ID=$CID
-   WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET
-   WWWAD_SESSION_SECRET=$(python3 -c "import secrets; print(secrets.token_urlsafe(32))")
-   WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt
-   END
+   F=/etc/wwwad/courtyard.env
+   echo "PORT=8780" | sudo tee $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
+   echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
+   echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
+   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
+   echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    sudo chown root:wwwad /etc/wwwad/courtyard.env
    sudo chmod 640 /etc/wwwad/courtyard.env
