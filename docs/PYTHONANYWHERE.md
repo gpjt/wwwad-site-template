@@ -16,9 +16,11 @@ and [Node](https://help.pythonanywhere.com/pages/Node/).
 Status: written on 15 December 2026. **Only part of this has been
 run.** On a new free account that day, the server was installed as in
 step 4, a site was created as in step 6 (without a page or settings),
-and a browser opened a WebSocket to it and was answered. Installing
-Node there, building the page there, sign-in, updating, and how a free
-account's limits bear on a site like this have not been tried. Each
+and a browser opened a WebSocket to it and was answered. The whole
+guide as far as step 8 was then followed on that account, with the
+template as the site, and worked, sign-in included. Updating, bots, and
+how a free account's limits bear on a site like this have not been
+tried; nor has a name other than `courtyard`. Each
 step says what to expect, so that you can tell where it went wrong.
 
 Everything below is typed into a **Bash console** on PythonAnywhere
@@ -26,9 +28,6 @@ Everything below is typed into a **Bash console** on PythonAnywhere
 command is your username there; the console fills it in. On the EU
 site, write `$USER.eu.pythonanywhere.com` wherever this says
 `$USER.pythonanywhere.com`.
-
-The template calls itself `courtyard`. Use your own site's name for the
-folder and the two files if you like; nothing depends on it.
 
 ## 1. Make an API token, then open a new console
 
@@ -48,6 +47,21 @@ test -n "$API_TOKEN" && echo "token is set" || echo "no token in this console"
 
 If it says there is no token, the console is an old one: close it and
 open another.
+
+Then give the site a short name of your own, in place of `courtyard`
+below: letters, digits and hyphens only. It names a folder and three
+files in your account and nothing else; visitors never see it. Every
+command in this guide uses it as `$SITE`.
+
+```
+echo 'export SITE=courtyard' >> ~/.bashrc
+source ~/.bashrc
+echo "the site is $SITE"
+```
+
+Consoles opened later have it already. Most steps below begin by going
+to the site's folder, so that you can stop after any step and carry on
+in a new console.
 
 ## 2. Node, to build the page
 
@@ -70,8 +84,8 @@ The last line should print a version beginning `v22`. If `nvm install
 Use your own repository's address:
 
 ```
-git clone https://github.com/<you>/<your-site>.git ~/courtyard
-cd ~/courtyard
+git clone https://github.com/<you>/<your-site>.git ~/$SITE
+cd ~/$SITE
 npm ci --omit=dev
 npm run build
 ls -l dist/index.html
@@ -86,7 +100,7 @@ It is wwwad-core's, written in Python, and is installed into a
 virtualenv of its own at the same commit your `package.json` pins:
 
 ```
-cd ~/courtyard
+cd ~/$SITE
 CORE=$(grep -o 'wwwad-core#[0-9a-f]*' package.json | cut -d# -f2)
 echo "wwwad-core at $CORE"
 mkvirtualenv wwwad --python=python3.13
@@ -109,8 +123,8 @@ everyone who visits is a watcher: they can walk about, and nobody sees
 them.
 
 ```
-echo "WWWAD_PUBLIC_URL=https://$USER.pythonanywhere.com" > ~/courtyard.env
-chmod 600 ~/courtyard.env
+echo "WWWAD_PUBLIC_URL=https://$USER.pythonanywhere.com" > ~/$SITE.env
+chmod 600 ~/$SITE.env
 ```
 
 ## 6. Create the site
@@ -119,11 +133,13 @@ In a console where `workon wwwad` has been run (or still in the one
 from step 4):
 
 ```
-pa website create --domain $USER.pythonanywhere.com --command "/home/$USER/.virtualenvs/wwwad/bin/wwwad-server --place /home/$USER/courtyard/place.json --page /home/$USER/courtyard/dist/index.html --env-file /home/$USER/courtyard.env --socket \${DOMAIN_SOCKET}"
+pa website create --domain $USER.pythonanywhere.com --command "/home/$USER/.virtualenvs/wwwad/bin/wwwad-server --place /home/$USER/$SITE/place.json --page /home/$USER/$SITE/dist/index.html --env-file /home/$USER/$SITE.env --socket \${DOMAIN_SOCKET}"
 ```
 
 Type it exactly, backslash included: `${DOMAIN_SOCKET}` must reach
 PythonAnywhere as it is written, and they fill it in.
+
+When it works it says that the site is live, and gives its address.
 
 If it says you have no API token, go back to step 1: you are in a
 console that was opened before the token was made.
@@ -140,7 +156,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://$USER.pythonanywhere.com/
 `200` means the page is being served. A `404` in the first few seconds
 is PythonAnywhere's own, while the site comes up: wait and try again.
 Then open `https://<your username>.pythonanywhere.com/` in a browser:
-you should be standing in the courtyard.
+you should be standing in your site.
 
 The server's own account of itself is in two logs. Its first line can
 take a minute to appear after the site has started:
@@ -172,20 +188,19 @@ does not exist.
    ```
    read -r -p "Google client ID: " CID
    read -rs -p "Google client secret: " CSECRET && echo
-   echo "WWWAD_GOOGLE_CLIENT_ID=$CID" >> ~/courtyard.env
-   echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" >> ~/courtyard.env
-   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> ~/courtyard.env
-   echo "WWWAD_ALLOWED_EMAILS=/home/$USER/courtyard-allowed.txt" >> ~/courtyard.env
+   echo "WWWAD_GOOGLE_CLIENT_ID=$CID" >> ~/$SITE.env
+   echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" >> ~/$SITE.env
+   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> ~/$SITE.env
+   echo "WWWAD_ALLOWED_EMAILS=/home/$USER/$SITE-allowed.txt" >> ~/$SITE.env
    unset CID CSECRET
    ```
 
 3. **Say who may join in**: one Google account's address to a line,
-   starting with your own. The server reads this file again whenever it
-   changes, so adding a friend later needs nothing else.
+   starting with your own.
 
    ```
-   nano ~/courtyard-allowed.txt
-   chmod 600 ~/courtyard-allowed.txt
+   nano ~/$SITE-allowed.txt
+   chmod 600 ~/$SITE-allowed.txt
    ```
 
 4. **Restart the site** so that it reads the new settings:
@@ -194,6 +209,15 @@ does not exist.
    workon wwwad
    pa website reload --domain $USER.pythonanywhere.com
    ```
+
+**For a minute or two after any restart the site answers "502 Bad
+Gateway".** That is normal here, and passes by itself: wait, and load
+the page again.
+
+**To let someone else in later**, add their address to the same file
+and restart the site again, as in 4. Elsewhere the server notices a
+change to this file by itself; on PythonAnywhere it did not when this
+was tried (15 December 2026), and why is not known.
 
 Then, in the browser: "Sign in with Google", "Join in", choose a name
 and a colour. Open the site in a second browser, or on a phone, and
@@ -207,11 +231,13 @@ says which setting is missing or wrong.
 When only the page has changed, which is nearly always:
 
 ```
-cd ~/courtyard && git pull && npm run build
+cd ~/$SITE && git pull && npm run build
 ```
 
-Nothing needs restarting: the server reads the page from the disk each
-time it is asked for.
+The server reads the page from the disk each time it is asked for, so
+this should need no restart. That has not been tried here, and a
+changed list of people was not noticed (step 8). If the old page is
+still there a minute later, restart as below.
 
 When `place.json` has changed, restart as well:
 
@@ -224,15 +250,15 @@ When the commit of `wwwad-core` in `package.json` has changed, install
 the server again and restart:
 
 ```
-cd ~/courtyard && git pull && npm ci --omit=dev && npm run build
+cd ~/$SITE && git pull && npm ci --omit=dev && npm run build
 workon wwwad
 CORE=$(grep -o 'wwwad-core#[0-9a-f]*' package.json | cut -d# -f2)
 pip install --force-reinstall "https://github.com/gpjt/wwwad-core/archive/$CORE.tar.gz#subdirectory=server"
 pa website reload --domain $USER.pythonanywhere.com
 ```
 
-A restart drops everyone for a few seconds; their pages reconnect by
-themselves.
+A restart takes the site away for a minute or two ("502 Bad Gateway");
+visitors' pages reconnect by themselves when it is back.
 
 ## Changing the command, or taking the site down
 
@@ -252,11 +278,14 @@ As in `docs/DEPLOY.md`: a list of the bots you let in, one `Name: key`
 line each, and a setting that names it.
 
 ```
-touch ~/courtyard-bots.txt && chmod 600 ~/courtyard-bots.txt
-echo "WWWAD_ALLOWED_BOTS=/home/$USER/courtyard-bots.txt" >> ~/courtyard.env
+touch ~/$SITE-bots.txt && chmod 600 ~/$SITE-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/home/$USER/$SITE-bots.txt" >> ~/$SITE.env
 workon wwwad
 pa website reload --domain $USER.pythonanywhere.com
 ```
+
+After adding a bot to the list, restart the site again: as with the
+list of people, do not count on the change being noticed.
 
 A bot is a program of its own and must run somewhere that can reach
 the site; that need not be PythonAnywhere.
@@ -268,7 +297,8 @@ the site; that need not be PythonAnywhere.
 - Whether a connection left open for hours is cut. The page reconnects
   by itself if it is.
 - How much of a free account's disk Node and the site's dependencies
-  take.
+  take. They fitted on a new one.
+- Why a changed list of people is not noticed without a restart.
 - The site must run as one process, because who is present is kept in
   its memory. The command above starts one. Nothing here has checked
   what PythonAnywhere does when a site is busy.
