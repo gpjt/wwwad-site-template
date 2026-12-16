@@ -51,12 +51,12 @@ open another.
 Then give the site a short name of your own, in place of `courtyard`
 below: letters, digits and hyphens only. It names a folder and three
 files in your account and nothing else; visitors never see it. Every
-command in this guide uses it as `$SITE`.
+command in this guide uses it as `$WWWAD_SITE`.
 
 ```
-echo 'export SITE=courtyard' >> ~/.bashrc
+echo 'export WWWAD_SITE=courtyard' >> ~/.bashrc
 source ~/.bashrc
-echo "the site is $SITE"
+echo "the site is $WWWAD_SITE"
 ```
 
 Consoles opened later have it already. Most steps below begin by going
@@ -84,8 +84,8 @@ The last line should print a version beginning `v22`. If `nvm install
 Use your own repository's address:
 
 ```
-git clone https://github.com/<you>/<your-site>.git ~/$SITE
-cd ~/$SITE
+git clone https://github.com/<you>/<your-site>.git ~/$WWWAD_SITE
+cd ~/$WWWAD_SITE
 npm ci --omit=dev
 npm run build
 ls -l dist/index.html
@@ -100,7 +100,7 @@ It is wwwad-core's, written in Python, and is installed into a
 virtualenv of its own at the same commit your `package.json` pins:
 
 ```
-cd ~/$SITE
+cd ~/$WWWAD_SITE
 CORE=$(grep -o 'wwwad-core#[0-9a-f]*' package.json | cut -d# -f2)
 echo "wwwad-core at $CORE"
 mkvirtualenv wwwad --python=python3.13
@@ -123,8 +123,8 @@ everyone who visits is a watcher: they can walk about, and nobody sees
 them.
 
 ```
-echo "WWWAD_PUBLIC_URL=https://$USER.pythonanywhere.com" > ~/$SITE.env
-chmod 600 ~/$SITE.env
+echo "WWWAD_PUBLIC_URL=https://$USER.pythonanywhere.com" > ~/$WWWAD_SITE.env
+chmod 600 ~/$WWWAD_SITE.env
 ```
 
 ## 6. Create the site
@@ -133,7 +133,7 @@ In a console where `workon wwwad` has been run (or still in the one
 from step 4):
 
 ```
-pa website create --domain $USER.pythonanywhere.com --command "/home/$USER/.virtualenvs/wwwad/bin/wwwad-server --place /home/$USER/$SITE/place.json --page /home/$USER/$SITE/dist/index.html --env-file /home/$USER/$SITE.env --socket \${DOMAIN_SOCKET}"
+pa website create --domain $USER.pythonanywhere.com --command "/home/$USER/.virtualenvs/wwwad/bin/wwwad-server --place /home/$USER/$WWWAD_SITE/place.json --page /home/$USER/$WWWAD_SITE/dist/index.html --env-file /home/$USER/$WWWAD_SITE.env --socket \${DOMAIN_SOCKET}"
 ```
 
 Type it exactly, backslash included: `${DOMAIN_SOCKET}` must reach
@@ -188,10 +188,10 @@ does not exist.
    ```
    read -r -p "Google client ID: " CID
    read -rs -p "Google client secret: " CSECRET && echo
-   echo "WWWAD_GOOGLE_CLIENT_ID=$CID" >> ~/$SITE.env
-   echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" >> ~/$SITE.env
-   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> ~/$SITE.env
-   echo "WWWAD_ALLOWED_EMAILS=/home/$USER/$SITE-allowed.txt" >> ~/$SITE.env
+   echo "WWWAD_GOOGLE_CLIENT_ID=$CID" >> ~/$WWWAD_SITE.env
+   echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" >> ~/$WWWAD_SITE.env
+   echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> ~/$WWWAD_SITE.env
+   echo "WWWAD_ALLOWED_EMAILS=/home/$USER/$WWWAD_SITE-allowed.txt" >> ~/$WWWAD_SITE.env
    unset CID CSECRET
    ```
 
@@ -199,8 +199,8 @@ does not exist.
    starting with your own.
 
    ```
-   nano ~/$SITE-allowed.txt
-   chmod 600 ~/$SITE-allowed.txt
+   nano ~/$WWWAD_SITE-allowed.txt
+   chmod 600 ~/$WWWAD_SITE-allowed.txt
    ```
 
 4. **Restart the site** so that it reads the new settings:
@@ -215,9 +215,7 @@ Gateway".** That is normal here, and passes by itself: wait, and load
 the page again.
 
 **To let someone else in later**, add their address to the same file
-and restart the site again, as in 4. Elsewhere the server notices a
-change to this file by itself; on PythonAnywhere it did not when this
-was tried (15 December 2026), and why is not known.
+and restart the site again, as in 4.
 
 Then, in the browser: "Sign in with Google", "Join in", choose a name
 and a colour. Open the site in a second browser, or on a phone, and
@@ -228,29 +226,20 @@ says which setting is missing or wrong.
 
 ## Updating
 
-When only the page has changed, which is nearly always:
+After any change, restart the site: a new page, a new `place.json`, or
+a change to who may join in.
 
 ```
-cd ~/$SITE && git pull && npm run build
-```
-
-The server reads the page from the disk each time it is asked for, so
-this should need no restart. That has not been tried here, and a
-changed list of people was not noticed (step 8). If the old page is
-still there a minute later, restart as below.
-
-When `place.json` has changed, restart as well:
-
-```
+cd ~/$WWWAD_SITE && git pull && npm run build
 workon wwwad
 pa website reload --domain $USER.pythonanywhere.com
 ```
 
 When the commit of `wwwad-core` in `package.json` has changed, install
-the server again and restart:
+the server again as well:
 
 ```
-cd ~/$SITE && git pull && npm ci --omit=dev && npm run build
+cd ~/$WWWAD_SITE && git pull && npm ci --omit=dev && npm run build
 workon wwwad
 CORE=$(grep -o 'wwwad-core#[0-9a-f]*' package.json | cut -d# -f2)
 pip install --force-reinstall "https://github.com/gpjt/wwwad-core/archive/$CORE.tar.gz#subdirectory=server"
@@ -278,14 +267,13 @@ As in `docs/DEPLOY.md`: a list of the bots you let in, one `Name: key`
 line each, and a setting that names it.
 
 ```
-touch ~/$SITE-bots.txt && chmod 600 ~/$SITE-bots.txt
-echo "WWWAD_ALLOWED_BOTS=/home/$USER/$SITE-bots.txt" >> ~/$SITE.env
+touch ~/$WWWAD_SITE-bots.txt && chmod 600 ~/$WWWAD_SITE-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/home/$USER/$WWWAD_SITE-bots.txt" >> ~/$WWWAD_SITE.env
 workon wwwad
 pa website reload --domain $USER.pythonanywhere.com
 ```
 
-After adding a bot to the list, restart the site again: as with the
-list of people, do not count on the change being noticed.
+After adding a bot to the list, restart the site again.
 
 A bot is a program of its own and must run somewhere that can reach
 the site; that need not be PythonAnywhere.
@@ -298,7 +286,8 @@ the site; that need not be PythonAnywhere.
   by itself if it is.
 - How much of a free account's disk Node and the site's dependencies
   take. They fitted on a new one.
-- Why a changed list of people is not noticed without a restart.
+- Why a changed list of people was not noticed without a restart when
+  this was tried, which is why this guide restarts after every change.
 - The site must run as one process, because who is present is kept in
   its memory. The command above starts one. Nothing here has checked
   what PythonAnywhere does when a site is busy.
