@@ -1,7 +1,8 @@
 # A World-wide WAD site to start from
 
-[World-wide WAD](https://github.com/gpjt/world-wide-wad) is a small,
-home-made metaverse. Each world is an ordinary web page that draws its
+[World-wide WAD](https://github.com/gpjt/world-wide-wad) is a
+cheap-and-cheerful metaverse: you do not need to be a big company to
+build a world of your own. Each world is an ordinary web page that draws its
 own 3D place. A shared protocol lets visitors see each other and chat,
 and a portal from one world to another is a plain link.
 

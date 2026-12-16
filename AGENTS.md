@@ -38,9 +38,10 @@ here.
   away.** A route that now ends somewhere else is telling you something.
   Record a new expectation only when you have checked that the new
   behaviour is what is wanted.
-- **The page must work alone.** With no server answering, it still
-  loads and can be walked, just without other people. `npm run
-  test:page` checks this.
+- **The page should work alone** (a recommendation; the owner may
+  decide otherwise). With no server answering, it still loads and can
+  be walked, just without other people. `npm run test:page` checks
+  this, so if the owner drops it, change that test with them.
 - **Names and chat are untrusted text.** They come from strangers, and
   perhaps from a hostile server. Never put them into `innerHTML`, a
   shader, a URL or a style without cleaning. Use `wwwadCleanName`,
@@ -63,7 +64,9 @@ here.
 - **Keep `run` in `src/90-walk.js` no faster than `max_speed` in
   `place.json`**, and the whole place inside its `bounds`. The server
   refuses moves that break either.
-- **Phones matter as much as desktops.** The tests run both sizes.
+- **Treat phones as mattering as much as desktops** (a recommendation;
+  the owner may decide otherwise). Many visitors will come on one. The
+  tests run both sizes.
 - **Think about how long the place takes to arrive.** Whatever the
   page needs before a visitor sees anything has to be downloaded
   first, often by a phone on a slow connection. If you add something
