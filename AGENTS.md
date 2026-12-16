@@ -64,8 +64,13 @@ here.
   `place.json`**, and the whole place inside its `bounds`. The server
   refuses moves that break either.
 - **Phones matter as much as desktops.** The tests run both sizes.
-  Keep the scene light.
-- **No real brands, real people or copied artwork** in the place.
+- **Think about how long the place takes to arrive.** Whatever the
+  page needs before a visitor sees anything has to be downloaded
+  first, often by a phone on a slow connection. If you add something
+  heavy (pictures, models, a large library), consider what it does to
+  that wait, and do not leave visitors looking at nothing for long:
+  show the place early and bring the heavy things in afterwards, or
+  show that something is coming.
 - **Do not add a bot's code here.** A bot is a separate program with a
   repository of its own; the site's part is one line in a file on the
   machine (`docs/DEPLOY.md`, "Bots").
