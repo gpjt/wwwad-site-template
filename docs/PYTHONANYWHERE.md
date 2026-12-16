@@ -94,6 +94,13 @@ ls -l dist/index.html
 The last line should show the page, a file of some hundreds of
 kilobytes.
 
+If your repository is private, `git clone` asks for a user name and a
+password. GitHub takes no account password there: the simplest way
+round is to make the repository public, which is safe as long as no
+secret was ever put in it, and none should have been. Otherwise see
+GitHub's help on personal access tokens or deploy keys. That path has
+not been tried here.
+
 ## 4. The server
 
 It is wwwad-core's, written in Python, and is installed into a

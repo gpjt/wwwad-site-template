@@ -139,6 +139,28 @@ The tests need the page to keep certain elements and hooks
 `node_modules/wwwad-walk/docs/TESTING.md` list them). If a shared test
 fails after you renamed something in the page, look there first.
 
+## Helping the owner put the site on the web
+
+There are two guides: `docs/PYTHONANYWHERE.md` (an account on
+PythonAnywhere; suggest this first) and `docs/DEPLOY.md` (a machine of
+their own). Read the whole of the one they choose before starting.
+
+- **You will usually not be on the machine.** The commands run in the
+  owner's PythonAnywhere console or on their server, typed by them.
+  Give one step at a time, each command in a command block, say what
+  it should print, and wait for them to tell you what happened.
+- **Follow the guide; do not improvise a different way.** The steps
+  were tried in that order. If one fails, ask for the exact output and
+  work from that and from the logs the guide names.
+- **Push first.** The guide clones the owner's repository, so what is
+  not pushed is not deployed.
+- **Never ask to see a secret**, the API token included, and never ask
+  for a command's output when that output would show one. The guides'
+  commands write secrets to files without showing them; keep it so.
+- **Where a guide says something is untried or not known, say so** to
+  the owner before they rely on it, and if a step turns out wrong,
+  correct the guide in the same piece of work.
+
 ## Things that are easy to get wrong
 
 - Drawing a thing does not make it solid, and does not make it a floor.
