@@ -8,12 +8,12 @@
     "check": "npm run build && node --check dist/app.mjs",
     "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8780",
     "smoke": "npm run check && node node_modules/wwwad-walk/test/tools/prod.cjs desktop",
-    "test:page": "node node_modules/wwwad-walk/test/tools/prod.cjs desktop && node node_modules/wwwad-walk/test/tools/prod.cjs touch && node node_modules/wwwad-walk/test/tools/live.cjs desktop && node node_modules/wwwad-walk/test/tools/live.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
-    "test:walk": "node node_modules/wwwad-core/test/tools/shot.cjs walk.json",
-    "test:presence": "node node_modules/wwwad-walk/test/tools/presence.cjs",
-    "test:portal": "node node_modules/wwwad-walk/test/tools/portal.cjs",
+    "test:page": "node build.mjs && node node_modules/wwwad-walk/test/tools/prod.cjs desktop && node node_modules/wwwad-walk/test/tools/prod.cjs touch && node node_modules/wwwad-walk/test/tools/live.cjs desktop && node node_modules/wwwad-walk/test/tools/live.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
+    "test:walk": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs walk.json",
+    "test:presence": "node build.mjs && node node_modules/wwwad-walk/test/tools/presence.cjs",
+    "test:portal": "node build.mjs && node node_modules/wwwad-walk/test/tools/portal.cjs",
     "test": "npm run check && npm run test:page && npm run test:walk && npm run test:presence && npm run test:portal",
-    "shot": "node node_modules/wwwad-core/test/tools/shot.cjs"
+    "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs"
   },
   "dependencies": {
     "three": "0.185.1",
