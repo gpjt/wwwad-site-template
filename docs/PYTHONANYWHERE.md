@@ -22,7 +22,10 @@ Status, as of 17 December 2026.
   agent that was new to the project; that site was signed in to from a
   desktop and from an Android phone.
 - **Not tried:** updating, bots, a private repository, and how a free
-  account's limits bear on a site like this.
+  account's limits bear on a site like this. Nor the picture in the
+  portal's doorway, which is a file served beside the page and was
+  added to the template after those trials: step 7 has the check for
+  it.
 
 Each step says what to expect, so that you can tell where it went
 wrong.
@@ -172,6 +175,38 @@ is PythonAnywhere's own, while the site comes up: wait and try again.
 Then open `https://<your username>.pythonanywhere.com/` in a browser:
 you should be standing in your site.
 
+The site's own server also serves the files beside the page: the
+folders that `place.json` lists under `static`, of which the template
+has one, holding the picture in the portal's doorway. PythonAnywhere
+needs no setting for them. To check them, this asks the site for a
+file from each folder and compares it with the one in your clone:
+
+```
+cd ~/$WWWAD_SITE && NODE_USE_ENV_PROXY=1 node node_modules/wwwad-core/scripts/static.cjs check https://$USER.pythonanywhere.com
+```
+
+It should say `ok` for each, with its type and size, and who sent it.
+(`NODE_USE_ENV_PROXY=1` is for a free account, whose consoles reach
+the web only through PythonAnywhere's proxy: Node goes past a proxy
+unless told to use it, and then gets no answer. It does no harm on a
+paid account.)
+
+If it prints `no answer`, ask with `curl`, which is what this step's
+first command used:
+
+```
+cd ~/$WWWAD_SITE
+curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/amagasa-street.jpg
+cmp /tmp/arrived static/pictures/amagasa-street.jpg && echo "the same as the file here"
+```
+
+That should print `200 image/jpeg` and then `the same as the file
+here`. Neither check has been tried on PythonAnywhere yet.
+
+In the browser, the doorway in the east wall should have a picture of
+a street in the rain in it. A plain sheet of moving colour there means
+the picture is not arriving.
+
 The server's own account of itself is in two logs. Its first line can
 take a minute to appear after the site has started:
 
@@ -180,9 +215,10 @@ tail -5 /var/log/$USER.pythonanywhere.com.server.log
 tail -20 /var/log/$USER.pythonanywhere.com.error.log
 ```
 
-The first should say `listening on the socket`. If the site does not
-come up, the second says why: most often a path in the command that
-does not exist.
+The first should say `listening on the socket`, and, for a site with
+files beside its page, `serving /static/pictures/ from` and the folder.
+If the site does not come up, the second says why: most often a path
+in the command that does not exist.
 
 ## 8. Sign-in, so that people can join in
 
@@ -332,3 +368,13 @@ the site; that need not be PythonAnywhere.
 - The site must run as one process, because who is present is kept in
   its memory. The command above starts one. Nothing here has checked
   what PythonAnywhere does when a site is busy.
+- Whether files beside the page reach visitors here at all: nobody has
+  yet run a site with one on PythonAnywhere. Step 7's check is how to
+  find out.
+- Whether a big file reaches a visitor on a slow connection. The
+  site's server sends a file whole and gives it ten seconds to go.
+  That does not matter if PythonAnywhere's own web server takes the
+  file from it at once and feeds the visitor itself, and it is not
+  known whether it does. wwwad-core's `docs/STATIC.md` ("Checking")
+  has a command that asks for a file slowly and shows which. The
+  template's picture is 44 kilobytes and is not at risk.

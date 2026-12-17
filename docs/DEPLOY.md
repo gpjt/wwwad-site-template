@@ -21,7 +21,10 @@ Status, as of 17 December 2026.
   included, from a desktop and from a phone.
 - **Not tried:** "Setting up the machine" on a new machine; its Debian
   and Ubuntu lines; and the certificate in step 5. If one of them
-  fails, the tool's own documentation is the authority.
+  fails, the tool's own documentation is the authority. Nor the
+  picture in the portal's doorway, which is a file served beside the
+  page and was added to the template after that trial: see "The
+  picture, and other files beside the page".
 
 **Is the machine already set up?** If it already runs a World-wide WAD
 site, skip "Setting up the machine, once" and start at "Installing":
@@ -53,10 +56,12 @@ nginx in "Setting up the machine" before running anything there.
 | Settings | `/etc/wwwad/courtyard.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
 | nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
+| Files beside the page | `/opt/courtyard/static/pictures`, at `/static/pictures/` |
 
-One process serves everything: the page, the WebSocket and sign-in. It
-is wwwad-core's server, which `npm ci` fetches at the commit
-`package.json` names. nginx stands in front of it and provides `https`.
+One process serves everything: the page, the WebSocket, sign-in, and
+the files in `static/` that `place.json` lists. It is wwwad-core's
+server, which `npm ci` fetches at the commit `package.json` names.
+nginx stands in front of it and provides `https`.
 
 ## Setting up the machine, once
 
@@ -207,7 +212,8 @@ and in `deploy/nginx.conf`.
    ```
 
    The log should say `listening on http://127.0.0.1:8780/` and should
-   not carry a warning that no sign-in is set up.
+   not carry a warning that no sign-in is set up. It should also say
+   `serving /static/pictures/ from /opt/courtyard/static/pictures`.
 
 5. **nginx, and `https`.** First the site's file:
 
@@ -262,6 +268,16 @@ file (step 5). (Where certbot has set nginx to send `http` on to
 `https`, the second should print `301` instead. That has not been
 tried.)
 
+The picture, from the site's own server:
+
+```
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/amagasa-street.jpg
+```
+
+It should print `200 image/jpeg`. If it prints `404`, look in the
+service's log for the line about `/static/pictures/`: it says where
+the server is looking, or that it has been told not to serve them.
+
 Then from anywhere, the site as the world sees it:
 
 ```
@@ -284,9 +300,22 @@ command shows only that one part of the address the server sends
 people to. The rest carries your client ID, which nobody helping you
 needs to see.)
 
+And the files beside the page, as the world gets them. On the machine,
+where the files are to compare with:
+
+```
+sudo -u wwwad -H bash -c "cd /opt/courtyard && node node_modules/wwwad-core/scripts/static.cjs check https://courtyard.example.org"
+```
+
+It asks the site for a file from each folder and should say `ok` for
+each, with its type and size, and who sent it.
+
 Then in a browser:
 
-1. The page loads and you are walking in the courtyard.
+1. The page loads and you are walking in the courtyard. The doorway
+   in the east wall has a picture of a street in the rain in it. If
+   it is a plain sheet of moving colour, the picture is not arriving:
+   the check above says what the site answers for it.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
 3. Open the site in a second browser, or on a phone, and see yourself;
    say something.
@@ -312,12 +341,34 @@ environment with it; that is why `uv sync` runs every time, and why the
 service is restarted. A restart drops everyone for a few seconds; pages
 reconnect by themselves.
 
-When only the page has changed (`package.json` and `place.json`
-untouched), this is enough, with no restart:
+When only the page or the files in `static/` have changed
+(`package.json` and `place.json` untouched), this is enough, with no
+restart:
 
 ```
 sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm run build"
 ```
+
+## The picture, and other files beside the page
+
+The site's own server serves them, and nothing needs setting up: what
+`place.json` lists under `static` is served from the site's folder at
+the address given there. Adding a picture is a `git pull` on the
+machine, with no restart; adding a folder to the list in `place.json`
+needs the restart.
+
+Everything in a listed folder is sent to anyone who asks. The server
+sends nothing from outside those folders and nothing whose name starts
+with a dot.
+
+The server sends a file whole and gives it ten seconds to go, which
+suits pictures and small models. For bigger files, nginx can serve
+them in the server's place: wwwad-core's `docs/STATIC.md` says how
+(`node_modules/wwwad-core/docs/STATIC.md`, "A web server in front:
+nginx"), and what to check. **That way has not been tried by anyone.**
+
+Status of this section: the server serving the template's picture was
+tried on a developer's machine only.
 
 ## Bots
 

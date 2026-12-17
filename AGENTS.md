@@ -15,8 +15,8 @@ here.
 
 ## What you may change freely, and what you may not
 
-- **Yours to change:** everything in `src/`, `place.json`, `test/`,
-  `deploy/`, `docs/` and the files at the top.
+- **Yours to change:** everything in `src/`, `static/`, `place.json`,
+  `test/`, `deploy/`, `docs/` and the files at the top.
 - **Not yours to change:** anything under `node_modules/`. The page
   code for presence and chat (`wwwad-core`) and for walking
   (`wwwad-walk`) are shared with other sites. They are pinned to a
@@ -89,7 +89,13 @@ here.
   heavy (pictures, models, a large library), consider what it does to
   that wait, and do not leave visitors looking at nothing for long:
   show the place early and bring the heavy things in afterwards, or
-  show that something is coming.
+  show that something is coming. Pictures, models and sounds are kept
+  as files beside the page, which is how they come in afterwards: see
+  "Pictures, models and sounds" below.
+- **Everything in a folder that `place.json` lists under `static` is
+  public**, sent to anyone who asks, signed in or not. Put nothing
+  there that is not meant to be published, and never list the site's
+  own folder (the server refuses to start if you do).
 - **Do not add a bot's code here.** A bot is a separate program with a
   repository of its own; the site's part is one line in a file on the
   machine (`docs/DEPLOY.md`, "Bots").
@@ -114,6 +120,7 @@ One part at a time:
 npm run check            # build, and check the script parses
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
+npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 ```
@@ -165,6 +172,60 @@ To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
 A line at the top gives `x, y, z yaw degrees`.
 
+## Pictures, models and sounds
+
+The page is one file, and what would make it heavy is kept out of it:
+a picture, a model or a sound is an ordinary file beside the page,
+which the page asks for once it has started. The template has one, as
+the example to copy: the picture of Amagasa Street in the portal's
+doorway. The whole account is
+`node_modules/wwwad-core/docs/STATIC.md`. In short:
+
+- **Where the files go.** `static/pictures/`, which `place.json` lists
+  under `"static"` with the name `pictures` and the address
+  `/static/pictures/`. For another kind of file, add a folder and an
+  entry of its own (`static/models`, say, named `models`, at
+  `/static/models/`). They are committed with the rest.
+- **How the code asks for one.** For a picture to put on a surface,
+  `picture('name.jpg')` in `src/00-setup.js` gives a promise of a
+  texture. For anything else, `wwwadStatic('models', 'hall.glb')` gives
+  the file's address, for whatever loads it. Never write the address
+  out by hand: the build puts the addresses from `place.json` into the
+  page, and they are relative to the page on purpose.
+- **A file arrives after the page, or never.** Draw what uses it
+  without it first, and leave it all right like that: the doorway is a
+  sheet of light until its picture comes. Whatever loads a file must
+  add a promise to `arriving` (as `picture` does) that settles when the
+  file has come or been given up, and must not let a failure go
+  uncaught.
+- **Opened straight from disk, the page gets none of them.**
+  `dist/index.html` opened as a file, with no web server, starts and
+  can be walked, and the doorway stays a sheet of light: a browser will
+  not let a page opened from disk read other files into its scene
+  (seen in Chromium). To see a file in its place, serve the site:
+  `npm run serve`.
+- **The tests.** A file that the page asks for and does not get fails
+  `npm test`, so a name typed wrongly is found there. The tests also
+  hold every file back, and the place must still start
+  (`npm run test:page`). `test/door.json` and `test/door-without.json`
+  are the two specs to copy for something new: each asserts what the
+  page reports and takes pictures, the second with `"noStatic": true`.
+- **Look at it both ways**: with the file, and with `"noStatic":true`
+  in the spec, which is what a visitor sees until it arrives.
+
+  ```
+  npm run shot -- '{"shots":[{"out":"shots/door.jpg","walk":[4.5,0],"yaw":270}]}'
+  npm run shot -- '{"noStatic":true,"shots":[{"out":"shots/door_without.jpg","walk":[4.5,0],"yaw":270}]}'
+  ```
+- **Size.** A file is downloaded by every visitor, often on a phone.
+  The site's own server also sends each file whole and gives it ten
+  seconds to go, which suits pictures and small models and not big
+  files (`STATIC.md`, "What the server is not good at"). Say so to the
+  owner before adding anything of more than a megabyte or two.
+- **What is already there.** `static/pictures/amagasa-street.jpg` was
+  made in Amagasa Street's own repository; `docs/DESIGN.md` says how.
+  A picture of someone else's place is theirs: ask before using one.
+
 ## How the code is laid out
 
 `build.mjs` joins the shared code and `src/*.js`, in name order, into
@@ -174,7 +235,8 @@ uses what an earlier one defines.
 
 - `src/page.html` the page: its elements, its styles, the log shown on
   a black screen while the place is made.
-- `src/00-setup.js` the renderer, the camera, the lights.
+- `src/00-setup.js` the renderer, the camera, the lights, and
+  `picture()`, which fetches a picture from `static/pictures/`.
 - `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
   `standOn`. Read its top: it says what makes a thing solid and what
   makes it a floor.
@@ -185,6 +247,8 @@ uses what an earlier one defines.
   shared visitors code.
 - `src/90-walk.js` the places, the join to the walking library, the
   frame loop, and the hooks the tests use.
+- `static/` files served beside the page, each folder listed in
+  `place.json`. They are not built into `dist/index.html`.
 
 The tests need the page to keep certain elements and hooks
 (`node_modules/wwwad-core/docs/TESTING.md` and
@@ -228,6 +292,13 @@ their own). Read the whole of the one they choose before starting.
 - **Where a guide says something is untried or not known, say so** to
   the owner before they rely on it, and if a step turns out wrong,
   correct the guide in the same piece of work.
+- **Have the owner check the static files for real, once the site is
+  up.** The tests here serve them from this machine and prove nothing
+  about the deployed site. Each guide has the check: a command that
+  asks the site for a file from each folder and compares it with the
+  one in the repository, and then a look at the place in a browser, on
+  a phone too. The portal's doorway shows a street in the rain when its
+  picture has come, and a plain sheet of moving colour when it has not.
 
 ## Things that are easy to get wrong
 
@@ -273,6 +344,14 @@ their own). Read the whole of the one they choose before starting.
   same rule wherever else it shows.
 - Two boxes of different colours that meet edge to edge can show a
   hairline of sky between them. Let one lap a little into the other.
+- A static file's name must be right to the letter, capitals included.
+  `Sign.PNG` is not `sign.png` on the machines sites are served from,
+  whatever the machine it was made on says. A file or folder whose
+  name starts with a dot is never served.
+- A picture's colours come out wrong unless the texture is marked as
+  holding screen colours (`texture.colorSpace = THREE.SRGBColorSpace`,
+  which `picture()` does). A picture that is not lit, like the one in
+  the doorway, goes on a `MeshBasicMaterial`.
 - three.js is loaded from a CDN at the version in `src/page.html`'s
   import map. Keep it the same as `three` in `package.json`: the tests
   serve it from `node_modules`.

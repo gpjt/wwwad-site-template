@@ -36,3 +36,19 @@ sun.position.set(6, 12, 4);
 scene.add(sun);
 
 const animated = [];                                 // functions run every frame: (seconds since the page opened, seconds since the last frame)
+
+// --- pictures --------------------------------------------------------------------
+// A picture is a file beside the page, in static/pictures (place.json lists that folder as "pictures", and docs in
+// wwwad-core, docs/STATIC.md, say how files like it are served). It is asked for after the page has started and arrives
+// when it arrives, or never: on a poor connection, or if whoever set the site up left the files out. So whatever uses one
+// must be drawn first without it, and must be all right left like that.
+//   picture('amagasa-street.jpg').then((texture) => { ...use it... }, () => { ...it never came: nothing to do... });
+const arriving = [];                                 // one promise a file, settled when it has come or been given up: the tests wait for these
+function picture(file) {
+  // The file's address, from the name place.json gives its folder. A name that is not listed there stops the page here, with
+  // a message that says so: that is a mistake in the code, to be seen at once, and not a file that failed to arrive.
+  const address = wwwadStatic('pictures', file);
+  const loading = new Promise((came, lost) => new THREE.TextureLoader().load(address, came, undefined, lost));
+  arriving.push(loading.then(() => true, () => false));
+  return loading.then((texture) => { texture.colorSpace = THREE.SRGBColorSpace; return texture; });       // its colours are as a screen shows them, like the colours in 40-scene.js
+}

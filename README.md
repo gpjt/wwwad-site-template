@@ -94,7 +94,12 @@ two browsers against the real server.
 3. **Keep the three lists of places in step**: `PLACES` in
    `src/90-walk.js`, `arrivals` in `place.json`, and the spots in
    `test/site.cjs`.
-4. **Write down what the place is** in `docs/DESIGN.md`, and keep
+4. **Add pictures, models or sounds as files beside the page.** The
+   picture in the portal's doorway is the example:
+   `static/pictures/amagasa-street.jpg`, asked for by
+   `src/60-portal.js`. `AGENTS.md` says how ("Pictures, models and
+   sounds"). Everything in `static/` is sent to anyone who asks for it.
+5. **Write down what the place is** in `docs/DESIGN.md`, and keep
    `AGENTS.md` true as the project grows.
 
 To find the coordinates of a spot, stand on it with `#position=on`
@@ -104,7 +109,10 @@ after the address: `http://localhost:8780/#position=on`.
 
 The portal here leads to Amagasa Street. A portal is only a link, so
 you can point it, or more of them, at any World-wide WAD site
-(`src/60-portal.js`).
+(`src/60-portal.js`). The picture in its doorway is of the street, and
+was made in that site's repository; for a portal to somewhere else,
+ask that site's owner for one, or leave the doorway as a sheet of
+light, which is what it is without a picture.
 
 A portal back to your site has to be added to the other site by its
 owner. For Amagasa Street, open an issue on
@@ -125,7 +133,9 @@ Two ways, both with Google sign-in so that you choose who may join in:
 
 - `src/` the site: `page.html` and the script, in parts that
   `build.mjs` joins into one page, `dist/index.html`.
-- `place.json` what the server is told about the place.
+- `place.json` what the server is told about the place, and which
+  folders of files it serves beside the page.
+- `static/` those files: one picture, for the portal's doorway.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for
