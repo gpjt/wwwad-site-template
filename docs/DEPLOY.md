@@ -208,7 +208,14 @@ and in `deploy/nginx.conf`.
    sudo cp /opt/courtyard/deploy/courtyard.service /etc/systemd/system/
    sudo systemctl daemon-reload
    sudo systemctl enable --now courtyard
-   sudo journalctl -u courtyard -n 20
+   ```
+
+   Give the server a few seconds, then read its log. `systemctl` comes
+   back as soon as the server has been started, before it has written
+   anything: read in the same breath, the log stops at "Started".
+
+   ```
+   sudo journalctl -u courtyard -n 20 --no-pager
    ```
 
    The log should say `listening on http://127.0.0.1:8780/` and should
@@ -365,10 +372,12 @@ The server sends a file whole and gives it ten seconds to go, which
 suits pictures and small models. For bigger files, nginx can serve
 them in the server's place: wwwad-core's `docs/STATIC.md` says how
 (`node_modules/wwwad-core/docs/STATIC.md`, "A web server in front:
-nginx"), and what to check. **That way has not been tried by anyone.**
+nginx"), in what order, and what to check. That way has been tried
+once, on another site, on 17 December 2026.
 
 Status of this section: the server serving the template's picture was
-tried on a developer's machine only.
+tried on a developer's machine only. A site built on the same
+wwwad-core has been deployed with pictures served both ways.
 
 ## Bots
 
