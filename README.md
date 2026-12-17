@@ -28,14 +28,38 @@ npx playwright install chromium
 npm run serve
 ```
 
+(npm 11 and older warn about a setting they do not know, `allow-git`.
+That is expected and harmless: `.npmrc` says why it is there.)
+
 Then open `http://localhost:8780/`. You are standing in the courtyard:
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 
-Without sign-in set up you are a watcher: you can walk, but nobody sees
-you and there is no chat. That is enough to build the place. To see
-yourself from a second browser and talk, set up sign-in for
-development: `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, Part 1.
+**There is no sign-in button yet, and that is as it should be.**
+Without sign-in set up, everyone is a watcher: you can walk, but nobody
+sees you, there is no chat, and the page offers no way to sign in. The
+server says so as it starts ("no sign-in is set up"). That is enough to
+build the place.
+
+To see yourself from a second browser and talk, set up sign-in for
+development with `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`: its
+Part 1, then, skipping Part 2, from "What to do with the keys" to
+"Checking it works". The addresses to give Google for this site are:
+
+```
+http://localhost:8780/auth/google/callback
+http://127.0.0.1:8780/auth/google/callback
+```
+
+Then start the server again, and open the site at one of those two
+addresses and no other: Google sends people back only to an address it
+has been given. If the site is being built on another machine than the
+one your browser is on, that guide says how to reach it ("If the
+development server is on another machine").
+
+The tests cannot tell you whether sign-in works where you are looking.
+They start a server of their own, with a stand-in for Google, so they
+pass whether or not yours has sign-in.
 
 Check that all is well before you change anything:
 
@@ -50,7 +74,13 @@ two browsers against the real server.
 ## Making it yours
 
 1. **Change the place.** `src/40-scene.js` is the courtyard. Move a
-   wall, change a colour, run `npm run serve` again and look.
+   wall or change a colour, then build the page again and reload it in
+   the browser. The server can be left running: it reads the page
+   afresh each time it is asked for.
+
+   ```
+   npm run build
+   ```
 2. **Name it.** The template calls itself "The Courtyard" and
    `courtyard`. The names are in:
    - `src/page.html`: the title, the mark in the corner, the first
@@ -114,6 +144,10 @@ tests:
 ```
 npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"
 ```
+
+Use that command. Changing the commit in `package.json` by hand and
+then running `npm install` leaves the old version in `node_modules`
+and says "up to date".
 
 ## Licence
 

@@ -42,6 +42,22 @@ here.
   decide otherwise). With no server answering, it still loads and can
   be walked, just without other people. `npm run test:page` checks
   this, so if the owner drops it, change that test with them.
+- **Do not tell the owner that people can sign in until you have
+  checked the server they are looking at.** The tests cannot tell you:
+  `npm run test:presence` starts a server of its own, with a stand-in
+  for Google, and passes whether or not theirs has sign-in. A server
+  with no sign-in settings says so as it starts ("no sign-in is set
+  up"), every visitor to it is a watcher, and its page shows no
+  sign-in button and nothing to say why. To ask a running server
+  (with its own address in place of this one):
+
+  ```
+  node -e "const ws = new WebSocket('ws://127.0.0.1:8780/ws'); ws.onmessage = (e) => { console.log('sign-in is set up:', JSON.parse(e.data).sign_in); ws.close(); }; ws.onerror = () => console.log('no server answered there');"
+  ```
+
+  Setting it up for development is in `README.md`, "Starting". The
+  settings must be on the machine the server runs on, which may not be
+  the machine the owner's browser is on.
 - **Names and chat are untrusted text.** They come from strangers, and
   perhaps from a hostile server. Never put them into `innerHTML`, a
   shader, a URL or a style without cleaning. Use `wwwadCleanName`,
@@ -105,6 +121,11 @@ npm run test:portal      # this site's side of its portals
 Run browser tests one at a time. Several at once, drawing without a
 graphics card, make each other time out.
 
+Every one of these builds the page first, and so does `npm run shot`:
+what is tested or pictured is what is in `src/` now. `npm run serve`
+builds once, as it starts. After an edit, `npm run build` and a reload
+in the browser show the change; the server need not be restarted.
+
 Pictures, written to `shots/` (which is not committed):
 
 ```
@@ -116,6 +137,29 @@ facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
 `look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
 same tool runs expressions in the page: see the top of
 `node_modules/wwwad-core/test/tools/shot.cjs`.
+
+Each picture's line of output ends with what that frame cost to draw:
+`"calls"` is draw calls and `"tris"` triangles. Note them for one fixed
+view before and after adding something heavy. They say how much is
+drawn, which is the nearest thing to a measure of speed to be had
+here: the tests' browser draws in software, and its phone is a
+phone-sized window, which shows whether the page fits and works by
+touch and nothing about how fast a real phone is.
+"ready" in the output is when the page's script had finished, which is
+before the first frame is drawn.
+
+To see how visitors are drawn, without a server or anyone signed in,
+draw some yourself. The `"cfg"` here tells the page it has no server.
+Leave it out and the page keeps trying to connect, every second or
+few, and each time it fails the figures are cleared away: in a scene
+that takes a while to draw, they are gone by the second picture.
+
+```
+npm run shot -- '{"cfg":{"manual":true,"server":null},"eval":["__dbg.drawVisitors([{x:-1,y:0,z:2,yaw:0.4,s:1,tall:1,bob:0,colour:\"#ff2e88\"},{x:1,y:0,z:1.5,yaw:2.6,s:1.03,tall:0.98,bob:0,colour:\"#2ee6ff\"}])"],"shots":[{"out":"shots/visitors.jpg","pos":[0,1.7,6],"look":[0,1,0],"ui":0}]}'
+```
+
+An entry is what `src/80-visitors.js` draws from: where the figure
+stands, the way it faces in radians, its size, and its colour.
 
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
@@ -165,6 +209,15 @@ their own). Read the whole of the one they choose before starting.
 - **Never ask to see a secret**, the API token included, and never ask
   for a command's output when that output would show one. The guides'
   commands write secrets to files without showing them; keep it so.
+- **A command that waits for something to be typed gets a command
+  block to itself**, as the guides' prompts for the Google keys have.
+  Pasted together with the lines after it, such a prompt can take the
+  next line as its answer.
+- **Ask whether the machine already runs a World-wide WAD site, or
+  anything else behind nginx,** before starting `docs/DEPLOY.md`. Its
+  first section is for a new machine and replaces nginx's
+  configuration. A site added to a machine that is already set up
+  starts at "Installing", with a port of its own.
 - **Where a guide says something is untried or not known, say so** to
   the owner before they rely on it, and if a step turns out wrong,
   correct the guide in the same piece of work.
@@ -176,6 +229,41 @@ their own). Read the whole of the one they choose before starting.
   `standOn` and `stepsNorth` add floors.
 - A visitor cannot go where there is no floor under them. Leaving the
   floor out is how the template keeps people from under the steps.
+- Where one floor is above another (a bridge over a path, an upstairs
+  room), putting a visitor at a spot puts them on the highest floor
+  there. To mean a lower one, give its height: a sixth value in a
+  place in `PLACES`, `"under"` in a picture
+  (`{"walk":[4,-3],"under":0}`), the fourth argument of `__dbg.walk`
+  in a route (`__dbg.walk([4,-3],[4,2],undefined,0)`). Give routes
+  both over and under.
+- A collider stops anyone whose body is level with it, whichever floor
+  they are on: it is passed over or under only if its top is no more
+  than 0.3 m above their feet, or its bottom more than 1.75 m above
+  them. So a rail on a bridge must not reach down to the path beneath,
+  and the path's own floor must still be there under the bridge.
+- A doorway is narrower to walk through than it looks. A visitor is a
+  circle 0.38 m in radius, so an opening 1.6 m wide leaves their
+  middle 0.84 m of room. Give a route that comes at it from an angle
+  and one that hits the jamb, not only one down the middle.
+- A portal's test for "walked in" must end on the far side of the
+  doorway as well as the near (`src/60-portal.js`). In the courtyard
+  nothing is behind the wall. Once something is, a test with no far
+  side takes whoever walks past behind it.
+- A watcher (someone who has not signed in) is not shown people as
+  they are. The server gives each person a number for a name and a
+  colour picked at random, and picks again whenever that person joins
+  in afresh, which changing their name or colour does. So check how
+  visitors look to each other from two browsers that have both joined
+  in. From a signed-out window the colours look wrong, and are meant
+  to.
+- A visitor's `id` is theirs for one stay: it is new when they come
+  back, and when they change their name or colour. So is the number
+  handed to `dress`, which is made from it (`dress` is where a site
+  gives each new visitor what its figures need: see the top of
+  `node_modules/wwwad-core/client/wwwad-visitors.js`). If a figure has
+  something that should belong to the person, such as which of several
+  characters they are, take it from their colour or name, and by the
+  same rule wherever else it shows.
 - Two boxes of different colours that meet edge to edge can show a
   hairline of sky between them. Let one lap a little into the other.
 - three.js is loaded from a CDN at the version in `src/page.html`'s

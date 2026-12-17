@@ -12,12 +12,27 @@ template as it comes, called `courtyard`, at `courtyard.example.org`,
 on port 8780. **Change those three to your own throughout**, here and
 in the two files in `deploy/`.
 
-Status: written for the template in December 2026. The steps are the
-ones four other sites are deployed by, on Arch Linux, with the names
-changed. Two parts have **not** been tried by the template's authors:
-the Debian and Ubuntu lines under "Setting up the machine", and the
-certificate in step 5 (their machine gets `https` another way). If one
-of them fails, the tool's own documentation is the authority.
+Status, as of 17 December 2026.
+
+- **Tried:** a site made from this template, under another name and on
+  another port, added by the steps from "Installing" on to a machine
+  that already ran sites of this kind; on Arch Linux, with a web
+  server in front of nginx providing `https`. It worked, sign-in
+  included, from a desktop and from a phone.
+- **Not tried:** "Setting up the machine" on a new machine; its Debian
+  and Ubuntu lines; and the certificate in step 5. If one of them
+  fails, the tool's own documentation is the authority.
+
+**Is the machine already set up?** If it already runs a World-wide WAD
+site, skip "Setting up the machine, once" and start at "Installing":
+the user, the settings folder and nginx's part are all there. Two
+things to watch for there. Choose a port that nothing else on the
+machine uses, as "Installing" says. And if `/etc/wwwad/allowed.txt`
+exists, the other sites are using it as their list of who may join
+in, and this site will share it; to give this one a list of its own,
+use another file name wherever step 3 has that one. If the machine
+runs nginx for other things and no site of this kind, read the note on
+nginx in "Setting up the machine" before running anything there.
 
 ## What you need
 
@@ -34,7 +49,7 @@ of them fails, the tool's own documentation is the authority.
 | Address | `https://courtyard.example.org` |
 | Folder | `/opt/courtyard` |
 | Service | `courtyard`, from `deploy/courtyard.service` |
-| Port | 8780, on `127.0.0.1` |
+| Port | 8780, on `127.0.0.1` (need not be the one `npm run serve` uses on your own machine) |
 | Settings | `/etc/wwwad/courtyard.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
 | nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
@@ -74,11 +89,13 @@ sudo mkdir /etc/wwwad
 (On Arch the shell is `/usr/bin/nologin`.)
 
 nginx, set up to pass requests on as the server needs (the `Host`
-header unchanged, the WebSocket upgrade, long timeouts). This replaces
-the configuration the package installed, keeping a copy:
+header unchanged, the WebSocket upgrade, long timeouts). **This
+replaces nginx's whole configuration, so do it only on an nginx that
+serves nothing else.** The first line keeps the configuration that was
+there, and does nothing if a copy has been kept already:
 
 ```
-sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
+[ -e /etc/nginx/nginx.conf.orig ] || sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
 sudo curl -fsS -o /etc/nginx/nginx.conf https://raw.githubusercontent.com/gpjt/wwwad-core/main/deploy/nginx.conf
 sudo mkdir -p /etc/nginx/wwwad
 sudo nginx -t && sudo systemctl reload nginx
@@ -87,7 +104,22 @@ sudo nginx -t && sudo systemctl reload nginx
 On Debian and Ubuntu, change that file's `user` line first, as the file
 itself says.
 
+If this machine's nginx already serves other things, leave its
+configuration alone. wwwad-core's `docs/DEPLOY.md` says what to add to
+it ("Setting up the machine, once", at the end). That way has not been
+tried.
+
 ## Installing
+
+The site's server needs a port to itself. This guide uses 8780. Check
+that nothing on the machine has it:
+
+```
+ss -ltn | grep -w 8780 || echo "port 8780 is free"
+```
+
+If something does, choose another, and use it for `PORT=` in step 3
+and in `deploy/nginx.conf`.
 
 1. **The code, the page and the server.** Use your own repository's
    address:
@@ -113,9 +145,23 @@ itself says.
    not show them, straight into the file. They are never put in the
    repository, and never given to a coding agent.
 
+   **Run these three blocks one at a time**, answering each prompt
+   before going on. Pasted together, a prompt can take the line after
+   it as its answer. First the client ID:
+
    ```
    read -r -p "Google client ID: " CID
+   ```
+
+   Then the client secret, which is not shown as you paste it:
+
+   ```
    read -rs -p "Google client secret: " CSECRET && echo
+   ```
+
+   Then write the file, in the same terminal:
+
+   ```
    F=/etc/wwwad/courtyard.env
    echo "PORT=8780" | sudo tee $F > /dev/null
    echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
@@ -126,6 +172,19 @@ itself says.
    unset CID CSECRET
    sudo chown root:wwwad /etc/wwwad/courtyard.env
    sudo chmod 640 /etc/wwwad/courtyard.env
+   ```
+
+   To see that the client ID went in whole, without showing anything:
+
+   ```
+   sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/courtyard.env
+   ```
+
+   It should print `1`. If it prints `0`, a prompt took the wrong
+   thing. Remove the file and do this step again:
+
+   ```
+   sudo rm /etc/wwwad/courtyard.env
    ```
 
    Then the people who may join in, one Google account's address to a

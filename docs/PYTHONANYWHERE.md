@@ -13,15 +13,19 @@ the authority if something here no longer matches:
 [the command line](https://help.pythonanywhere.com/pages/ASGICommandLine/)
 and [Node](https://help.pythonanywhere.com/pages/Node/).
 
-Status: written on 15 December 2026. **Only part of this has been
-run.** On a new free account that day, the server was installed as in
-step 4, a site was created as in step 6 (without a page or settings),
-and a browser opened a WebSocket to it and was answered. The whole
-guide as far as step 8 was then followed on that account, with the
-template as the site, and worked, sign-in included. Updating, bots, and
-how a free account's limits bear on a site like this have not been
-tried; nor has a name other than `courtyard`. Each
-step says what to expect, so that you can tell where it went wrong.
+Status, as of 17 December 2026.
+
+- **Tried:** steps 1 to 8, twice, each time on a new account, and each
+  time they worked, sign-in included. Once with the template as it
+  comes, on a free account. Once for a site made from it under another
+  name (the same name as the account's), by someone guided by a coding
+  agent that was new to the project; that site was signed in to from a
+  desktop and from an Android phone.
+- **Not tried:** updating, bots, a private repository, and how a free
+  account's limits bear on a site like this.
+
+Each step says what to expect, so that you can tell where it went
+wrong.
 
 Everything below is typed into a **Bash console** on PythonAnywhere
 ("Consoles", then "Bash"), except where it says otherwise. `$USER` in a
@@ -50,8 +54,10 @@ open another.
 
 Then give the site a short name of your own, in place of `courtyard`
 below: letters, digits and hyphens only. It names a folder and three
-files in your account and nothing else; visitors never see it. Every
-command in this guide uses it as `$WWWAD_SITE`.
+files in your account and nothing else; visitors never see it. It may
+be the same as your username: the folder is then
+`/home/<name>/<name>`, which is fine. Every command in this guide uses
+it as `$WWWAD_SITE`.
 
 ```
 echo 'export WWWAD_SITE=courtyard' >> ~/.bashrc
@@ -76,8 +82,9 @@ nvm alias default 22
 node --version
 ```
 
-The last line should print a version beginning `v22`. If `nvm install
-22` fails, try `nvm install 20`: the build needs nothing newer.
+`nvm install 22` can take a few minutes. The last line should print a
+version beginning `v22`. If `nvm install 22` fails, try
+`nvm install 20`: the build needs nothing newer.
 
 ## 3. Your site's code, and its page
 
@@ -192,14 +199,41 @@ does not exist.
    prompts that do not show the secret, straight into the file. Never
    put them in the repository, and never give them to a coding agent.
 
+   **Run these three blocks one at a time**, answering each prompt
+   before going on. Pasted together, a prompt can take the line after
+   it as its answer. First the client ID:
+
    ```
    read -r -p "Google client ID: " CID
+   ```
+
+   Then the client secret, which is not shown as you paste it:
+
+   ```
    read -rs -p "Google client secret: " CSECRET && echo
+   ```
+
+   Then write them to the file, in the same console:
+
+   ```
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" >> ~/$WWWAD_SITE.env
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" >> ~/$WWWAD_SITE.env
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> ~/$WWWAD_SITE.env
    echo "WWWAD_ALLOWED_EMAILS=/home/$USER/$WWWAD_SITE-allowed.txt" >> ~/$WWWAD_SITE.env
    unset CID CSECRET
+   ```
+
+   To see that the client ID went in whole, without showing anything:
+
+   ```
+   grep -c 'apps.googleusercontent.com$' ~/$WWWAD_SITE.env
+   ```
+
+   It should print `1`. If it prints `0`, a prompt took the wrong
+   thing. Put the file back as step 5 left it and do this part again:
+
+   ```
+   echo "WWWAD_PUBLIC_URL=https://$USER.pythonanywhere.com" > ~/$WWWAD_SITE.env
    ```
 
 3. **Say who may join in**: one Google account's address to a line,
