@@ -209,30 +209,80 @@ and in `deploy/nginx.conf`.
    The log should say `listening on http://127.0.0.1:8780/` and should
    not carry a warning that no sign-in is set up.
 
-5. **nginx, and a certificate.** The site's file, then `https` from
-   Let's Encrypt with certbot, which edits that file to add the
-   certificate and to send `http` to `https`:
+5. **nginx, and `https`.** First the site's file:
 
    ```
    sudo cp /opt/courtyard/deploy/nginx.conf /etc/nginx/wwwad/courtyard.conf
    sudo nginx -t && sudo systemctl reload nginx
+   ```
+
+   Then `https`. If another web server in front of this nginx provides
+   it, which is the arrangement this guide was tried in, see that it
+   does so for this site's name, and leave out the rest of this step.
+
+   Otherwise nginx provides it, with a certificate from Let's Encrypt.
+   certbot fetches one, and edits the site's file to use it and to
+   send `http` on to `https`. None of this has been tried. certbot
+   comes from the system's packages. On Debian or Ubuntu:
+
+   ```
    sudo apt install -y certbot python3-certbot-nginx
+   ```
+
+   On Arch Linux:
+
+   ```
+   sudo pacman -S --needed certbot certbot-nginx
+   ```
+
+   Then, on either:
+
+   ```
    sudo certbot --nginx -d courtyard.example.org
    ```
 
-   (On Arch: `sudo pacman -S --needed certbot certbot-nginx`.)
-
 ## Checking it
 
-From anywhere:
+From the inside outwards, so that a failure says which part is at
+fault. On the machine, the site's own server:
+
+```
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8780/
+```
+
+Then nginx, asked for the site by name:
+
+```
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: courtyard.example.org' http://127.0.0.1/
+```
+
+Each should print `200`. If the first does not, look at the service
+and its log (step 4); if only the second does not, at the site's nginx
+file (step 5). (Where certbot has set nginx to send `http` on to
+`https`, the second should print `301` instead. That has not been
+tried.)
+
+Then from anywhere, the site as the world sees it:
 
 ```
 curl -s -o /dev/null -D - https://courtyard.example.org/ | head -5
-curl -s -o /dev/null -D - https://courtyard.example.org/auth/google/login | grep -i '^location'
+curl -s -o /dev/null -D - https://courtyard.example.org/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
 ```
 
-The first should answer `200` with `text/html`. The second should name
-`accounts.google.com`, with your site's address in `redirect_uri`.
+The first should answer `200` with `text/html`. The second should
+print this, which is the address you gave Google in step 2 with `%3A`
+for its colon and `%2F` for each slash:
+
+```
+redirect_uri=https%3A%2F%2Fcourtyard.example.org%2Fauth%2Fgoogle%2Fcallback
+```
+
+If it starts `http%3A`, `WWWAD_PUBLIC_URL` is not reaching the server:
+look at the settings file of step 3. If it prints nothing, the server
+has no sign-in settings, and its log says so as it starts. (The
+command shows only that one part of the address the server sends
+people to. The rest carries your client ID, which nobody helping you
+needs to see.)
 
 Then in a browser:
 

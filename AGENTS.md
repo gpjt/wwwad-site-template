@@ -217,7 +217,14 @@ their own). Read the whole of the one they choose before starting.
   anything else behind nginx,** before starting `docs/DEPLOY.md`. Its
   first section is for a new machine and replaces nginx's
   configuration. A site added to a machine that is already set up
-  starts at "Installing", with a port of its own.
+  starts at "Installing", with a port of its own. Ask too what
+  provides `https` there: where a web server in front of nginx does,
+  step 5 ends after the site's file.
+- **When something does not answer, find which part.** "Checking it"
+  in `docs/DEPLOY.md` asks the site's server, then nginx, then the
+  public address, and its check of sign-in prints the address Google
+  will send people back to and nothing else. Ask for that, not for the
+  whole address the server sends people to.
 - **Where a guide says something is untried or not known, say so** to
   the owner before they rely on it, and if a step turns out wrong,
   correct the guide in the same piece of work.
