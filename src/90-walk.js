@@ -22,7 +22,7 @@ const OFF_MENU = ['Amagasa door'];
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
-  start: { x: 0, z: 6, yaw: 0 },
+  start: { x: PLACES[0][1], z: PLACES[0][2], yaw: PLACES[0][3] * PI / 180 },       // where the body is before anyone has entered: the first place (whose heading is in degrees; this one is in radians)
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },

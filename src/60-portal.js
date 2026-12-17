@@ -6,9 +6,12 @@
 // says when the visitor is near it or in it, and names where it leads.
 //
 // To add a portal: another entry in PORTALS, something drawn for it, and its
-// own "near" and "through" in portalFrame. To have people arrive here from
-// another site, that site's portal asks for one of this site's places by
-// name: here, 'Amagasa door' (see PLACES in 90-walk.js and place.json).
+// own "near" and "through" in portalFrame. Say where "through" ends on every
+// side, the far side of the doorway too: a test that only asks "have they
+// come this close?" also takes whoever is walking past behind the wall. To
+// have people arrive here from another site, that site's portal asks for one
+// of this site's places by name: here, 'Amagasa door' (see PLACES in
+// 90-walk.js and place.json).
 // ===========================================================================
 
 // Where each portal leads, written here as a link's address is written in a page. A test can name other addresses (portalHref).
@@ -39,12 +42,14 @@ function buildPortal() {
 // Called every frame while walking: say where the portal leads as the visitor comes up to it, and take them there when they walk in.
 function portalFrame() {
   if (portalWays.leaving) return;
-  const { x, z, w } = PORTAL_AT, out = x - P.x;            // out: how far in front of the doorway they are
+  const { x, z, w } = PORTAL_AT, out = x - P.x;            // out: how far in front of the doorway they are. Less than nothing is behind it.
   const facingIt = -Math.sin(P.yaw) > 0.2;                 // looking east, more or less. Someone who has just arrived through it has their back to it, and is not told about it.
-  const onTheGround = P.gy < 0.5;
+  // On the ground, and on the yard's side of the doorway. Nobody can get behind it here, because the courtyard ends at this wall.
+  // If you build on beyond the wall, someone behind it and in line with the doorway must not be taken through it: hence out >= 0.
+  const inFront = P.gy < 0.5 && out >= 0;
   let near = null, through = null;
-  if (onTheGround && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
-  if (onTheGround && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];
+  if (inFront && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
+  if (inFront && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];
   portalWays.frame(near, through);
 }
 

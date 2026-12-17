@@ -16,9 +16,11 @@
 //     +-----------------------+   z = 10
 //    x = -10                x = 10
 //
-// If you move or add a place that visitors can be put at, change PLACES in
-// 90-walk.js and the arrivals in place.json to match, and the routes in
-// test/walk.json.
+// If you move or add a place that visitors can be put at, change it in three
+// files together: PLACES in 90-walk.js, the arrivals in place.json, and the
+// spots in test/site.cjs, where the tests stand visitors. The routes in
+// test/walk.json are another matter: add or change one of those when what can
+// be walked on or bumped into changes.
 // ===========================================================================
 
 const YARD = 10;               // the yard runs from -YARD to YARD, east to west and north to south
