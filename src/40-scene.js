@@ -50,7 +50,7 @@ function buildScene() {
   standOn(-YARD, YARD, -YARD, TERRACE_Z, TERRACE_Y);
 
   // The steps, and a low wall down each side of them to keep people from walking off the edge or in from the side.
-  stepsNorth(COLOUR.steps, STEPS.x0, STEPS.x1, STEPS.z0, STEPS.z1, 0, TERRACE_Y, 10);
+  steps(COLOUR.steps, STEPS.x0, STEPS.x1, STEPS.z0, STEPS.z1, 0, TERRACE_Y, 10, 'north');
   block(COLOUR.cheek, STEPS.x0 - 0.3, STEPS.x0, 0, TERRACE_Y + 0.5, STEPS.z0, STEPS.z1);
   block(COLOUR.cheek, STEPS.x1, STEPS.x1 + 0.3, 0, TERRACE_Y + 0.5, STEPS.z0, STEPS.z1);
 

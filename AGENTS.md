@@ -13,6 +13,15 @@ This file is for any coding agent. If the owner gives you a rule for
 this project, or you learn something the next agent will need, add it
 here.
 
+`TEMPLATE-NOTES.md` is a different thing: notes for whoever keeps the
+template this site began as, about what the template got wrong. Its
+top says what goes in it, and "Rules" below says when.
+
+`CHANGES.md` is the template's own history, as it stood when this copy
+was made. It is not this site's: do not add to it. To see what the
+template has gained since, read its current one (the address is at the
+top of the file).
+
 ## What you may change freely, and what you may not
 
 - **Yours to change:** everything in `src/`, `static/`, `place.json`,
@@ -116,11 +125,27 @@ here.
     bots, or a character that a visitor's colour picks, which the bot
     can pick too. The bot is told where the bar is, not the bar about
     the bot.
+- **If the owner's brief promises something that has not arrived**
+  (pictures to work from, a list of places, a file), say so before you
+  start, and say what you will assume meanwhile. Do not build a whole
+  first version on a guess and mention it at the end.
+- **When the template lets you down, write it in `TEMPLATE-NOTES.md`
+  at the time**: an instruction here, a step in a guide, a test, a
+  tool or a piece of the code that was wrong, misleading or missing.
+  That file goes back to the template's keeper, if the owner chooses,
+  so that the next site starts from something better. Notes written
+  afterwards from memory are thinner and less sure. Keep out of it
+  every key, and whatever is true only of the owner's own machines,
+  addresses and people.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
-- Commit or push only when the owner asks.
+- Commit or push only when the owner asks. Before the first commit,
+  ask which branch it should go to. For a site that one person is
+  building that is usually the main one; a habit of your own, such as
+  a new branch for each piece of work, is not the owner's wish until
+  they say so.
 
 ## Commands
 
@@ -145,6 +170,23 @@ npm run test:portal      # this site's side of its portals
 Run browser tests one at a time. Several at once, drawing without a
 graphics card, make each other time out.
 
+A new walking route goes into `test/walk.json` as a line with no
+expectation: a string holding the expression, like the `js` of the
+routes already there. Say where it should end, then record it and
+compare:
+
+```
+RECORD=new npm run test:walk
+```
+
+That writes down where each new route ended, checks every route that
+already had an expectation, and writes nothing if one of those fails.
+`RECORD=all` is another thing altogether: it rewrites every
+expectation in the file, a route that has quietly broken along with
+the rest. Keep it for a change that was meant to move many routes, and
+look at each one it changes (`git diff test/walk.json`). (`RECORD=1`,
+which older notes give, was the same thing and is now refused.)
+
 Every one of these builds the page first, and so does `npm run shot`:
 what is tested or pictured is what is in `src/` now. `npm run serve`
 builds once, as it starts. After an edit, `npm run build` and a reload
@@ -153,14 +195,22 @@ in the browser show the change; the server need not be restarted.
 Pictures, written to `shots/` (which is not committed):
 
 ```
-npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5,0],"yaw":270},{"out":"shots/above.jpg","ui":0,"pos":[0,26,16],"look":[0,0,-1]}]}'
+npm run shot -- '{"w":1000,"h":640,"shots":[{"out":"shots/a.jpg","place":0},{"out":"shots/b.jpg","walk":[5,0],"yaw":270},{"out":"shots/above.jpg","ui":0,"pos":[0,26,16],"look":[0,0,0]}]}'
 ```
 
 `place` is an index into `PLACES`; `walk` puts the visitor at `[x, z]`
-facing `yaw` degrees (0 north, 90 west, 180 south, 270 east); `pos` and
-`look` put a free camera anywhere. `"ui":0` leaves the buttons out. The
-same tool runs expressions in the page: see the top of
-`node_modules/wwwad-core/test/tools/shot.cjs`.
+facing `yaw` degrees (0 north, 90 west, 180 south, 270 east). `pos` and
+`look` put a free camera anywhere: `pos` is where the camera is, and
+`look` is the point it looks at. `look` is a spot in the place, not a
+direction: `[0,0,0]` above is the middle of the yard's floor, and
+`[0,0,-1]` would be a spot a metre north of that, not "northward".
+`"ui":0` leaves the buttons out. The same tool runs expressions in the
+page: see the top of `node_modules/wwwad-core/test/tools/shot.cjs`.
+
+Look at every picture at its full size before it is used for anything,
+its corners too. A picture that will be seen by visitors (one made
+here for another site's portal, say) is worth a second look by the
+owner.
 
 Each picture's line of output ends with what that frame cost to draw:
 `"calls"` is draw calls and `"tris"` triangles. Note them for one fixed
@@ -243,6 +293,37 @@ doorway. The whole account is
   made in Amagasa Street's own repository; `docs/DESIGN.md` says how.
   A picture of someone else's place is theirs: ask before using one.
 
+## Sound
+
+The template makes no sound. If the place is to have some, played from
+files in `static/` or made in the page:
+
+- **You cannot hear it, and must say so.** The owner's ears are the
+  only test of whether a sound is any good, or can be heard at all.
+- **Ask the owner to listen three ways before calling a sound done:**
+  on a phone's own speaker, on a desktop, and through headphones. A
+  small speaker gives almost nothing low and is loud in the middle;
+  headphones show low tones that no speaker did. Ask what they hear
+  of each sound by name, the ones they cannot hear included: two
+  sounds playing together are easily taken for one.
+- **Change one sound at a time**, and give the owner each change as
+  before and after.
+- **A browser plays nothing before the visitor's first key, click or
+  touch.** Start sound then. Under test, make none unless the test
+  asks for it.
+- **Some of it can be measured between listenings.** The tests'
+  browser does run sound: an expression in a spec for `npm run shot`
+  can put an `AnalyserNode` on any part of it and read how loud that
+  part is and which pitch is strongest. That compares one sound with
+  another and shows that a sound is there, and says nothing about
+  whether it is good. A spec runs with the page's own frame loop
+  stopped, so one that measures sound over time has to drive the
+  page's frame itself.
+
+(That the tests' browser runs sound and an analyser reads it was seen
+with this template in December 2026. The rest is what one site made
+from it learned by doing, over about ten rounds with its owner.)
+
 ## How the code is laid out
 
 `build.mjs` joins the shared code and `src/*.js`, in name order, into
@@ -254,9 +335,9 @@ uses what an earlier one defines.
   a black screen while the place is made.
 - `src/00-setup.js` the renderer, the camera, the lights, and
   `picture()`, which fetches a picture from `static/pictures/`.
-- `src/20-build.js` the shapes: `block`, `post`, `stepsNorth`,
-  `standOn`. Read its top: it says what makes a thing solid and what
-  makes it a floor.
+- `src/20-build.js` the shapes: `block`, `post`, `steps` (a flight
+  rising north, south, east or west), `standOn`. Read its top: it says
+  what makes a thing solid and what makes it a floor.
 - `src/40-scene.js` **the place itself. Start here.**
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
@@ -266,6 +347,10 @@ uses what an earlier one defines.
   frame loop, and the hooks the tests use.
 - `static/` files served beside the page, each folder listed in
   `place.json`. They are not built into `dist/index.html`.
+- `leftovers.mjs` lists what is left of the template's own names
+  (`npm run leftovers`): for after the site has been named.
+- `TEMPLATE-NOTES.md` notes for the template's keeper (see the top of
+  this file).
 
 The tests need the page to keep certain elements and hooks
 (`node_modules/wwwad-core/docs/TESTING.md` and
@@ -285,8 +370,13 @@ their own). Read the whole of the one they choose before starting.
 - **Follow the guide; do not improvise a different way.** The steps
   were tried in that order. If one fails, ask for the exact output and
   work from that and from the logs the guide names.
-- **Push first.** The guide clones the owner's repository, so what is
-  not pushed is not deployed.
+- **Push first, with the site's real name and port in it.** The guide
+  clones the owner's repository, so what is not pushed is not
+  deployed, and it copies `deploy/nginx.conf` and the service file
+  straight out of the clone: the address, the port and the site's
+  name in `deploy/` and in the guide must be the real ones, committed
+  and pushed, before the first command is run on the machine.
+  `npm run leftovers` lists any of the template's that remain.
 - **Never ask to see a secret**, the API token included, and never ask
   for a command's output when that output would show one. The guides'
   commands write secrets to files without showing them; keep it so.
@@ -300,7 +390,26 @@ their own). Read the whole of the one they choose before starting.
   configuration. A site added to a machine that is already set up
   starts at "Installing", with a port of its own. Ask too what
   provides `https` there: where a web server in front of nginx does,
-  step 5 ends after the site's file.
+  step 5 ends after the site's file. The guide has commands that show
+  what such a machine has, and print no secret: start with those.
+- **Ask who is to serve the static files, every time, before the
+  settings are written.** On a machine of the owner's there are two
+  ways (`docs/DEPLOY.md`, "The picture, and other files beside the
+  page"), and the choice is theirs, not yours. If they do not know
+  what is being asked, explain it and say what each costs:
+  - *The site's own server.* Nothing to set up, and nothing that can
+    be set up wrongly. It sends each file whole and gives it ten
+    seconds to go: fine for pictures and small models, not for big
+    files.
+  - *nginx, in the server's place.* What a web server is for: it
+    sends big files well, and part of one when asked. It costs a line
+    in the settings file and a block in the site's nginx file, and the
+    user nginx runs as must be able to read the folder.
+
+  Say which the machine's other sites use, if it has any (the guide's
+  commands for looking at the machine show it), and which you would
+  choose. On PythonAnywhere there is nothing to ask: that guide has
+  the site's own server send them.
 - **When something does not answer, find which part.** "Checking it"
   in `docs/DEPLOY.md` asks the site's server, then nginx, then the
   public address, and its check of sign-in prints the address Google
@@ -316,12 +425,18 @@ their own). Read the whole of the one they choose before starting.
   one in the repository, and then a look at the place in a browser, on
   a phone too. The portal's doorway shows a street in the rain when its
   picture has come, and a plain sheet of moving colour when it has not.
+- **When the site is up and checked, tell the owner about
+  `TEMPLATE-NOTES.md`**: that it is there, what you have written in
+  it, and that the template's keeper would be glad of it (the file's
+  top says where to send it). Go through it with them first for
+  anything of theirs that should not leave. You ask; the owner
+  decides, and the owner sends it.
 
 ## Things that are easy to get wrong
 
 - Drawing a thing does not make it solid, and does not make it a floor.
   `block` adds a collider unless told `{ solid: false }`; only
-  `standOn` and `stepsNorth` add floors.
+  `standOn` and `steps` add floors.
 - A visitor cannot go where there is no floor under them. Leaving the
   floor out is how the template keeps people from under the steps.
 - Where one floor is above another (a bridge over a path, an upstairs
@@ -331,6 +446,15 @@ their own). Read the whole of the one they choose before starting.
   (`{"walk":[4,-3],"under":0}`), the fourth argument of `__dbg.walk`
   in a route (`__dbg.walk([4,-3],[4,2],undefined,0)`). Give routes
   both over and under.
+- Building a floor over something changes the meaning of what is under
+  it. Every place, route and picture at that spot that gave no height
+  now means the new floor: a place moves up a storey, and a route sets
+  off from the wrong level and ends somewhere odd though nothing on
+  its way has changed. When you add a floor above anything, give the
+  height to each place, route and picture beneath it in the same piece
+  of work. Two things are there to catch it: a route's result has
+  `y0`, the height it set off from, and `npm run test:page` checks
+  each place's height against `place.json`.
 - A collider stops anyone whose body is level with it, whichever floor
   they are on: it is passed over or under only if its top is no more
   than 0.3 m above their feet, or its bottom more than 1.75 m above

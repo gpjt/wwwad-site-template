@@ -35,6 +35,13 @@ Then open `http://localhost:8780/`. You are standing in the courtyard:
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 
+If something else on your machine has port 8780, give another for this
+one run. (The site's usual port is the one in `package.json`.)
+
+```
+npm run serve -- --port 8790
+```
+
 **There is no sign-in button yet, and that is as it should be.**
 Without sign-in set up, everyone is a watcher: you can walk, but nobody
 sees you, there is no chat, and the page offers no way to sign in. The
@@ -82,15 +89,27 @@ two browsers against the real server.
    npm run build
    ```
 2. **Name it.** The template calls itself "The Courtyard" and
-   `courtyard`. The names are in:
+   `courtyard`, at the made-up address `courtyard.example.org`. The
+   names that matter to how the site runs are in:
    - `src/page.html`: the title, the mark in the corner, the first
-     line of the log
+     line of the log, and the label of the view
    - `place.json`: `name`
    - `package.json`: `name`, `description`, and the port in `serve`
    - `test/site.cjs`: `name` and `called`
    - `deploy/courtyard.service` (and its file name) and
      `deploy/nginx.conf`
-   - `docs/DEPLOY.md` and `docs/DESIGN.md`
+   - `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` and `docs/DESIGN.md`
+
+   The word is in other places too: this file, `AGENTS.md`, the
+   comment at the top of each file in `src/`, the names of the routes
+   in `test/walk.json`. To list every line that still has it, and any
+   file in `static/` that is still named after it has gone:
+
+   ```
+   npm run leftovers
+   ```
+
+   It only lists. Run it again before the site goes on the web.
 3. **Keep the three lists of places in step**: `PLACES` in
    `src/90-walk.js`, `arrivals` in `place.json`, and the spots in
    `test/site.cjs`.
@@ -103,7 +122,8 @@ two browsers against the real server.
    `AGENTS.md` true as the project grows.
 
 To find the coordinates of a spot, stand on it with `#position=on`
-after the address: `http://localhost:8780/#position=on`.
+after the address: `http://localhost:8780/#position=on`. (`npm run
+serve` says so each time it starts, since it is easy to forget.)
 
 ## Portals
 
@@ -143,6 +163,13 @@ Two ways, both with Google sign-in so that you choose who may join in:
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
   to it.
+- `leftovers.mjs` lists what is left of the template's names
+  (`npm run leftovers`).
+- `TEMPLATE-NOTES.md` notes for the template's keeper, kept by your
+  coding agent as it works: what in the template was wrong, misleading
+  or missing. Yours to send or not.
+- `CHANGES.md` what has changed in the template, by date: for seeing
+  what a newer copy would have that yours does not.
 
 The code for presence, chat, sign-in and the server is
 [wwwad-core](https://github.com/gpjt/wwwad-core), and for walking

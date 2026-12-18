@@ -47,11 +47,20 @@ function post(colour, cx, cz, r, y0, y1) {
   return mesh;
 }
 
-// A flight of steps running north to south between z0 and z1, rising toward the north (-Z) from yLow to yHigh.
-// What is drawn is n separate steps. What is walked on is one slope over them: a body that climbed real steps would
-// jolt at each one.
-function stepsNorth(colour, x0, x1, z0, z1, yLow, yHigh, n) {
-  const tread = (z1 - z0) / n, rise = (yHigh - yLow) / n;
-  for (let i = 0; i < n; i++) block(colour, x0, x1, yLow - 0.2, yLow + (i + 1) * rise, z1 - (i + 1) * tread, z1 - i * tread, { solid: false });
-  floors.push({ x0, x1, z0, z1, y: (x, z) => yLow + (yHigh - yLow) * clamp((z1 - z) / (z1 - z0), 0, 1) });
+// A flight of n steps filling the rectangle x0..x1, z0..z1, rising from yLow to yHigh toward `rising`: 'north' (-Z), 'south' (+Z),
+// 'east' (+X) or 'west' (-X). What is drawn is n separate steps. What is walked on is one slope over them: a body that climbed
+// real steps would jolt at each one. Nothing here is solid, and the only floor added is the slope: the courtyard's own flight
+// (40-scene.js) shows how the sides are closed, and how the ground beneath is left out so that nobody walks in under it.
+function steps(colour, x0, x1, z0, z1, yLow, yHigh, n, rising = 'north') {
+  if (!['north', 'south', 'east', 'west'].includes(rising)) throw new Error("steps: rising is 'north', 'south', 'east' or 'west', not " + rising);
+  const alongX = rising === 'east' || rising === 'west';       // the axis the flight runs along
+  const up = rising === 'south' || rising === 'east';          // whether it rises as that axis grows
+  const a0 = alongX ? x0 : z0, a1 = alongX ? x1 : z1, tread = (a1 - a0) / n, rise = (yHigh - yLow) / n;
+  for (let i = 0; i < n; i++) {                                // step i, counted from the bottom
+    const lo = up ? a0 + i * tread : a1 - (i + 1) * tread, hi = up ? a0 + (i + 1) * tread : a1 - i * tread;
+    if (alongX) block(colour, lo, hi, yLow - 0.2, yLow + (i + 1) * rise, z0, z1, { solid: false });
+    else block(colour, x0, x1, yLow - 0.2, yLow + (i + 1) * rise, lo, hi, { solid: false });
+  }
+  const along = (x, z) => { const a = alongX ? x : z; return clamp((up ? a - a0 : a1 - a) / (a1 - a0), 0, 1); };       // 0 at the foot, 1 at the head
+  floors.push({ x0, x1, z0, z1, y: (x, z) => yLow + (yHigh - yLow) * along(x, z) });
 }
