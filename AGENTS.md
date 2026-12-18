@@ -96,9 +96,26 @@ here.
   public**, sent to anyone who asks, signed in or not. Put nothing
   there that is not meant to be published, and never list the site's
   own folder (the server refuses to start if you do).
-- **Do not add a bot's code here.** A bot is a separate program with a
-  repository of its own; the site's part is one line in a file on the
-  machine (`docs/DEPLOY.md`, "Bots").
+- **Do not add a bot's code here, or anything that knows one
+  particular bot.** A bot is a separate program with a repository of
+  its own, perhaps somebody else's; the site's part is one line in a
+  file on the machine (`docs/DEPLOY.md`, "Bots"). Two things are easy
+  to run together:
+  - *Bots as a kind are the place's to handle, and it is welcome to.*
+    `dress` and `draw` are told which visitors are bots (`bot: true`,
+    described at the top of
+    `node_modules/wwwad-core/client/wwwad-visitors.js`). Giving every
+    bot a figure of its own, or treating bots differently in some
+    other way, is a fine thing to build. The BOT mark is there
+    whatever the place does.
+  - *One particular bot is not.* The place must not name a bot, give
+    one a spot, or recognise one by its name, colour or position: a
+    new bot must never need a change here. If the owner asks for one
+    character with a look of its own (a landlord behind the bar),
+    offer what works for every bot or for any visitor: a look for all
+    bots, or a character that a visitor's colour picks, which the bot
+    can pick too. The bot is told where the bar is, not the bar about
+    the bot.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
