@@ -8,7 +8,8 @@ and a portal from one world to another is a plain link.
 
 This repository is a working site to make your own from: a courtyard in
 flat colours with steps, a terrace, a wall and a pillar to walk round,
-and one portal, to [Amagasa Street](https://amagasa.gpjt.dev/). It is
+and one portal, to [the Interstice](https://interstice.gpjt.dev/), the
+place that joins every World-wide WAD site to the others. It is
 deliberately plain, so that there is nothing to tear out.
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
@@ -115,7 +116,7 @@ two browsers against the real server.
    `test/site.cjs`.
 4. **Add pictures, models or sounds as files beside the page.** The
    picture in the portal's doorway is the example:
-   `static/pictures/amagasa-street.jpg`, asked for by
+   `static/pictures/interstice.jpg`, asked for by
    `src/60-portal.js`. `AGENTS.md` says how ("Pictures, models and
    sounds"). Everything in `static/` is sent to anyone who asks for it.
 5. **Write down what the place is** in `docs/DESIGN.md`, and keep
@@ -127,18 +128,37 @@ serve` says so each time it starts, since it is easy to forget.)
 
 ## Portals
 
-The portal here leads to Amagasa Street. A portal is only a link, so
-you can point it, or more of them, at any World-wide WAD site
-(`src/60-portal.js`). The picture in its doorway is of the street, and
-was made in that site's repository; for a portal to somewhere else,
-ask that site's owner for one, or leave the doorway as a sheet of
-light, which is what it is without a picture.
+The portal here leads to the Interstice: a tower with a doorway to
+every World-wide WAD site. It is there so that sites need not all be
+joined to each other. One portal to it, which you have, and one
+doorway in it that leads to you, put your site two steps from every
+other.
 
-A portal back to your site has to be added to the other site by its
-owner. For Amagasa Street, open an issue on
-[gpjt/amagasa](https://github.com/gpjt/amagasa) giving the address of
-your site and the name of the place people should arrive at (here,
-"Amagasa door").
+**To ask for that doorway**, once your site is on the internet, open
+an issue on [gpjt/interstice](https://github.com/gpjt/interstice)
+giving:
+
+- the address of your site;
+- the name of the place people should arrive at (here, "Interstice
+  door");
+- a picture of your place for the doorway, if you can: that
+  repository's `docs/DESIGN.md`, "The portal pictures", says what
+  shape it wants and gives the command, which works here too. Without
+  one the doorway there is a sheet of moving colour.
+
+The answer will name the place in the Interstice that is beside your
+doorway. Put it in `arrive` in `src/60-portal.js` and `asks` in
+`test/site.cjs`, in place of `concourse`, so that people who leave
+here step out of your own doorway there. Until then they arrive at
+its first place, the Concourse, which works.
+
+A portal is only a link, so you can point this one, or more of them,
+at any World-wide WAD site (`src/60-portal.js`). The picture in the
+doorway is of the Interstice, and was made in that site's repository;
+for a portal to somewhere else, ask that site's owner for one, or
+leave the doorway as a sheet of light, which is what it is without a
+picture. A portal back from any other site has to be added there by
+its owner.
 
 ## Putting it on the internet
 

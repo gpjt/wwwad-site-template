@@ -196,15 +196,15 @@ first command used:
 
 ```
 cd ~/$WWWAD_SITE
-curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/amagasa-street.jpg
-cmp /tmp/arrived static/pictures/amagasa-street.jpg && echo "the same as the file here"
+curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/interstice.jpg
+cmp /tmp/arrived static/pictures/interstice.jpg && echo "the same as the file here"
 ```
 
 That should print `200 image/jpeg` and then `the same as the file
 here`. Neither check has been tried on PythonAnywhere yet.
 
 In the browser, the doorway in the east wall should have a picture of
-a street in the rain in it. A plain sheet of moving colour there means
+a tower drawn in ink in it. A plain sheet of moving colour there means
 the picture is not arriving.
 
 The server's own account of itself is in two logs. Its first line can

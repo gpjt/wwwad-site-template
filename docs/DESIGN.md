@@ -9,8 +9,9 @@ to learn what was meant.
 A walled courtyard, twenty metres square, open to a plain sky. At the
 north end a terrace a metre and a half up, reached by a flight of
 steps. A yellow wall and a blue pillar to walk round. In the east wall,
-a doorway of moving colour with a picture of a street in the rain in
-it: a portal to Amagasa Street.
+a doorway of moving colour with a picture of a tower drawn in ink in
+it: a portal to the Interstice, the site whose doorways lead to all
+the others.
 
 Everything is a flat colour but that one picture. That is by decision:
 this is a template, and anything with a look of its own would have to
@@ -31,7 +32,7 @@ is whenever the picture has not arrived.
 | Courtyard | the middle of the yard, facing the steps | yes; where visitors start |
 | Terrace | on the terrace, looking back down | yes |
 | Far corner | the south-west corner, looking across | yes |
-| Amagasa door | just inside the portal | no: it is where a portal from the street would put people |
+| Interstice door | just inside the portal | no: it is where the Interstice's doorway to this site would put people |
 
 ## How it is built
 
@@ -44,19 +45,21 @@ is whenever the picture has not arrived.
   code in `wwwad-core`, and so is the server. This site supplies how a
   visitor is drawn: a plain figure in their own colour.
 - The steps are drawn as ten steps and walked as one slope.
-- The picture in the doorway is `static/pictures/amagasa-street.jpg`,
+- The picture in the doorway is `static/pictures/interstice.jpg`,
   320 by 440, the shape of the doorway less a rim of 0.1 m. It is not
   in the page: the page asks for it once the place is up, and the
-  doorway is drawn without it until it comes. It was made on 17
-  December 2026 from Amagasa Street's own scene, in that site's
-  repository (`gpjt/amagasa`), with:
+  doorway is drawn without it until it comes. It was made on 19
+  December 2026 from the Interstice's own scene, in a copy of that
+  site's repository (`gpjt/interstice`, at its commit `8fe6e01`),
+  with:
 
   ```
-  npm run build
-  npm run shot -- '{"w":320,"h":440,"shots":[{"out":"shots/portal_view_for_template.jpg","ui":0,"walk":[0.8,30],"yaw":0,"pitch":14,"t":4}]}'
+  npm run shot -- '{"w":320,"h":440,"shots":[{"out":"shots/portal_view_for_template.jpg","ui":0,"place":0,"pitch":7,"fov":60,"t":3}]}'
   ```
 
-  and copied here. Nothing remakes it when the street changes.
+  and copied here. It is the view from the Interstice's first place,
+  the Concourse, which is where the portal puts people. Nothing
+  remakes it when the Interstice changes.
 - Under the steps and the terrace there is no floor, which is what
   keeps people out from under them.
 
@@ -74,6 +77,10 @@ checked.
   web server, the page starts and the doorway has no picture (seen in
   headless Chromium). It has not been seen on a deployed site, on a
   real phone or on a real graphics card.
+- The portal turned to the Interstice (19 December 2026): the new
+  picture looked at in the doorway from in front and close to, in
+  headless Chromium. Nobody has walked through it to the real
+  Interstice from a deployed copy of the template.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 
@@ -84,6 +91,15 @@ wall is where it is, why a place is left out of the menu.
 
 - The portal's place is left out of the Places menu so that portals are
   found by walking.
+- The portal leads to the Interstice, and not to any one other site
+  (19 December 2026; until then it led to Amagasa Street). A site
+  joined to the Interstice is joined to all the rest, and its doorways
+  are made to be added to; a portal to one site asks that site's owner
+  to build a way back for every newcomer.
+- The portal asks the Interstice for `concourse`, its first place, by
+  name. A template cannot ask for a doorway of its own there, because
+  it has none until the site made from it asks for one (`README.md`,
+  "Portals").
 - The doorway's light shows as a rim round its picture, and is all
   there is until the picture has come: a visitor on a slow connection
   is in the courtyard at once, and the doorway reads as a way out

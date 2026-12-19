@@ -244,7 +244,7 @@ A line at the top gives `x, y, z yaw degrees`.
 The page is one file, and what would make it heavy is kept out of it:
 a picture, a model or a sound is an ordinary file beside the page,
 which the page asks for once it has started. The template has one, as
-the example to copy: the picture of Amagasa Street in the portal's
+the example to copy: the picture of the Interstice in the portal's
 doorway. The whole account is
 `node_modules/wwwad-core/docs/STATIC.md`. In short:
 
@@ -289,8 +289,8 @@ doorway. The whole account is
   seconds to go, which suits pictures and small models and not big
   files (`STATIC.md`, "What the server is not good at"). Say so to the
   owner before adding anything of more than a megabyte or two.
-- **What is already there.** `static/pictures/amagasa-street.jpg` was
-  made in Amagasa Street's own repository; `docs/DESIGN.md` says how.
+- **What is already there.** `static/pictures/interstice.jpg` was
+  made in the Interstice's own repository; `docs/DESIGN.md` says how.
   A picture of someone else's place is theirs: ask before using one.
 
 ## Sound
@@ -423,7 +423,7 @@ their own). Read the whole of the one they choose before starting.
   about the deployed site. Each guide has the check: a command that
   asks the site for a file from each folder and compares it with the
   one in the repository, and then a look at the place in a browser, on
-  a phone too. The portal's doorway shows a street in the rain when its
+  a phone too. The portal's doorway shows a tower drawn in ink when its
   picture has come, and a plain sheet of moving colour when it has not.
 - **When the site is up and checked, tell the owner about
   `TEMPLATE-NOTES.md`**: that it is there, what you have written in
@@ -431,6 +431,14 @@ their own). Read the whole of the one they choose before starting.
   top says where to send it). Go through it with them first for
   anything of theirs that should not leave. You ask; the owner
   decides, and the owner sends it.
+- **When the site is up and checked, tell the owner how it gets
+  joined to the others.** The portal leads to the Interstice, which
+  has a doorway to every site; a doorway there to this site is asked
+  for with an issue on `gpjt/interstice` (`README.md`, "Portals", has
+  what to put in it). Offer to take the picture it asks for and to
+  write the issue's text. The owner opens it: it is their address
+  and their name. When the answer comes, put the place it names in
+  `arrive` (`src/60-portal.js`) and in `asks` (`test/site.cjs`).
 
 ## Things that are easy to get wrong
 

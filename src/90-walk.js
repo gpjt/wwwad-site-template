@@ -13,11 +13,11 @@ const PLACES = [
   ['Courtyard', 0, 6, 0, 0],
   ['Terrace', 0, -7.5, 180, -8],
   ['Far corner', -7, 7, 315, 0],
-  ['Amagasa door', 8, 0, 90, 0],                           // just inside the portal, with their back to it, as if having stepped out of it
+  ['Interstice door', 8, 0, 90, 0],                        // just inside the portal, with their back to it, as if having stepped out of it
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
 // the other end asks for it by name.
-const OFF_MENU = ['Amagasa door'];
+const OFF_MENU = ['Interstice door'];
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,

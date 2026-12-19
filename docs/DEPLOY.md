@@ -384,7 +384,7 @@ tried.)
 The picture, from the site's own server:
 
 ```
-curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/amagasa-street.jpg
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/interstice.jpg
 ```
 
 It should print `200 image/jpeg`. If it prints `404`, look in the
@@ -431,7 +431,7 @@ send part of one.
 Then in a browser:
 
 1. The page loads and you are walking in the courtyard. The doorway
-   in the east wall has a picture of a street in the rain in it. If
+   in the east wall has a picture of a tower drawn in ink in it. If
    it is a plain sheet of moving colour, the picture is not arriving:
    the check above says what the site answers for it.
 2. "Sign in with Google", then "Join in": choose a name and a colour.

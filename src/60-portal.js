@@ -5,9 +5,13 @@
 // walking in is wwwad-core's (wwwad-links.js); this file draws the doorway,
 // says when the visitor is near it or in it, and names where it leads.
 //
+// It leads to the Interstice: a tower with a doorway to every World-wide WAD
+// site, so that this one portal, and a doorway there to here, join this site
+// to all the others. README.md, "Portals", says how to ask for that doorway.
+//
 // In the doorway is a picture of the place it leads to. This page cannot draw
 // another site's scene, so the picture is a file: static/pictures/
-// amagasa-street.jpg, made in that site's own repository (docs/DESIGN.md here
+// interstice.jpg, made in that site's own repository (docs/DESIGN.md here
 // says how). It is the template's one example of a static file: a picture
 // served beside the page and not built into it.
 //
@@ -16,7 +20,7 @@
 // side, the far side of the doorway too: a test that only asks "have they
 // come this close?" also takes whoever is walking past behind the wall. To
 // have people arrive here from another site, that site's portal asks for one
-// of this site's places by name: here, 'Amagasa door' (see PLACES in
+// of this site's places by name: here, 'Interstice door' (see PLACES in
 // 90-walk.js and place.json).
 // ===========================================================================
 
@@ -25,7 +29,8 @@ const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
   // key: this page's name for it. label: what the visitor is told. href: the other site. arrive: the place there to appear at
   // (one of that site's arrival points, by name). back: the place here to come back to when the visitor presses Back.
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'the-street', back: 'Amagasa door' },
+  // 'concourse' is the Interstice's first place. Once it has a doorway to your site, ask here for the place by that doorway instead.
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'concourse', back: 'Interstice door' },
 ];
 const PORTAL_AT = { x: YARD, z: 0, w: 1.8, h: 2.4 };       // the doorway: in the east wall, this wide and this high
 const PORTAL_RIM = 0.1;                                    // how much of the light shows round the picture in it. The picture is made to fit: 1.6 m by 2.2 m, so 320 by 440
@@ -48,7 +53,7 @@ function buildPortal() {
   // The view through it: the picture, a little smaller than the doorway and just in front of the light, which is left
   // showing as a rim round it. Until the picture has come the doorway is the sheet of light alone, and it stays so if the
   // picture never comes. The picture is as it is: not lit, and not tinted by the light behind it.
-  picture('amagasa-street.jpg').then((texture) => {
+  picture('interstice.jpg').then((texture) => {
     const view = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * PORTAL_RIM, h - 2 * PORTAL_RIM), new THREE.MeshBasicMaterial({ map: texture }));
     view.rotation.y = -PI / 2; view.position.set(x + 0.28, h / 2, z);
     scene.add(view); portalView = view;

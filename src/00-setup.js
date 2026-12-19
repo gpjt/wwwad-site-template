@@ -42,7 +42,7 @@ const animated = [];                                 // functions run every fram
 // wwwad-core, docs/STATIC.md, say how files like it are served). It is asked for after the page has started and arrives
 // when it arrives, or never: on a poor connection, or if whoever set the site up left the files out. So whatever uses one
 // must be drawn first without it, and must be all right left like that.
-//   picture('amagasa-street.jpg').then((texture) => { ...use it... }, () => { ...it never came: nothing to do... });
+//   picture('interstice.jpg').then((texture) => { ...use it... }, () => { ...it never came: nothing to do... });
 const arriving = [];                                 // one promise a file, settled when it has come or been given up: the tests wait for these
 function picture(file) {
   // The file's address, from the name place.json gives its folder. A name that is not listed there stops the page here, with

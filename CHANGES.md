@@ -16,6 +16,30 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 19 December 2026
+
+**In this repository's own files:**
+
+- **The portal leads to the Interstice**, where it led to Amagasa
+  Street. The Interstice (`gpjt/interstice`, `interstice.gpjt.dev`)
+  is a tower with a doorway to every site: a site with a portal to
+  it, and a doorway in it, is two steps from all the others, and no
+  other site's owner has to build anything. Changed with it: the
+  picture in the doorway (`static/pictures/interstice.jpg`, in place
+  of `amagasa-street.jpg`), the place by it ("Interstice door", in
+  `src/90-walk.js`, `place.json` and `test/site.cjs`), and what
+  `README.md` ("Portals") says about asking for a way back: an issue
+  on `gpjt/interstice`, not on `gpjt/amagasa`.
+- **`AGENTS.md`**: once the site is up, tell the owner how to ask for
+  that doorway.
+
+**What to do in an earlier copy.** Nothing has stopped working. If
+your site still has the template's portal to Amagasa Street, it
+works, but the street will not be given a gate back to each new site:
+point the portal at `https://interstice.gpjt.dev/`, asking for
+`concourse`, and ask for a doorway there as `README.md` here says.
+If your portal already leads where you want, there is nothing to do.
+
 ## 18 December 2026
 
 From what the second site made from the template found: a hub of
