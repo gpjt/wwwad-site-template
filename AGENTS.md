@@ -458,8 +458,13 @@ works.** Say so to the owner, and ask them to try it:
 
 - on a server with sign-in set up, since only someone who has joined
   in can speak or hear. On `npm run serve` with no sign-in settings
-  everyone is a watcher, and no loudspeaker or microphone is shown at
-  all: that is not a fault.
+  everyone is a watcher. In a place with no sound of its own, a
+  watcher is shown no loudspeaker and no microphone. In a place with
+  a sound of its own, a watcher has the loudspeaker, for that sound,
+  and its menu holds the one slider for it: no "Voices", no
+  "Advanced" and no microphone. Neither is a fault, and neither is a
+  trial of voice: tell the owner which they will see, or the menu
+  looks as if half of it is missing.
 - at an `https` address (or `localhost`). A browser gives a microphone
   to no other kind of page.
 - with a second person, or a second device in another room. Two
@@ -470,6 +475,26 @@ works.** Say so to the owner, and ask them to try it:
 Ask what they heard by name: the other voice at all; quieter as they
 walked away, and gone by the radius; from the left when the other
 person was on their left.
+
+**Say, in the same message, how their settings get back to you.** The
+trial is when the owner can set how the place sounds ("What is yours
+to change", above), and they will not know that the menu can hand
+you its numbers unless you say so. Something like this, with the
+part in brackets for a place with a sound of its own:
+
+> Both of you sign in and join in, at the site's `https` address (or
+> `localhost`). Turn the sound on, and open the menu with the arrow
+> beside the loudspeaker. While the other person talks, set how loud
+> voices are with the "Voices" slider [and how loud the place's own
+> sound is with the slider above it], and open "Advanced" to set the
+> reverb. When it sounds right, press "Copy settings as JSON" at the
+> bottom of "Advanced", and send me all of what it copies. Someone
+> who has not joined in sees no "Voices" and no "Advanced".
+
+What they send goes into `SOUND_SETTINGS`, whole. Once the site is
+running with it, ask everyone who moved a slider during the trial to
+load the page again and press "Reset the mix" (it reads "Reset the
+volume" in a place with no sound of its own) and "Reset advanced".
 
 ## How the code is laid out
 

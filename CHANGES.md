@@ -16,6 +16,41 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 22 December 2026, night: what to tell the owner at the listening trial
+
+From a third site given voice by the entries below: a town with
+music of its own, and the first whose coding agent was not the one
+that wrote these steps.
+
+**In the shared libraries** (`wwwad-walk` at the commit in
+`package.json` here; `wwwad-core` is unchanged, `97a417a`):
+
+- **The presence test gives a press on "Sign in with Google" two
+  minutes**, where it gave thirty seconds, as the voice test has
+  since it was written. With two browsers drawing a heavy scene in
+  software on a slow machine, thirty were not always enough.
+- wwwad-walk's `docs/TESTING.md`, "When two copies of the scene are
+  too much for the machine": what a site can do about it, among them
+  a test setting that makes the page draw less often.
+
+**In the template's own files:** words only, in `AGENTS.md`, "Voice".
+What someone who has not joined in is shown in a place with a sound
+of its own (the loudspeaker, and a menu with one slider), which the
+note gave only for a silent place. And what to say to the owner when
+you ask them to try voice with a second person: how to set the sound
+while they are at it, and how to send you the numbers.
+
+**What to do in a copy:** move the pin of `wwwad-walk`, `npm ci`,
+and run `npm test`. If you have already asked the owner for a trial
+and said nothing of settings, tell them now ("Say, in the same
+message, how their settings get back to you" in `AGENTS.md` has
+words for it). Nothing else.
+
+**Steps corrected in "22 December 2026" below:** step 9 says to tell
+the owner, when you ask for the trial, how to send you their
+settings, where only step 11, after deploying, mentioned them. Step
+11 is reworded to match.
+
 ## 22 December 2026, evening: small things, and what was corrected below
 
 From two sites that followed the entry below this one, one of which
@@ -255,17 +290,21 @@ the steps say what a thing is for, so that you can find yours.)
 9. Read "Voice" in `AGENTS.md` here and take it into your own notes
    for coding agents, whatever that file is called, with its rules
    about microphones. Then ask the owner to try it with a second
-   person, as it says: no test can hear.
+   person, as it says: no test can hear. Tell them in the same
+   message how to set the sound while they are at it and send you
+   their settings (the words are there): step 11 is what you do with
+   what they send.
 10. Deploying it is the whole of "Updating" in `docs/DEPLOY.md`
     (`npm ci`, `uv sync`, a restart), not the short form for a
     changed page: `package.json` and `place.json` have both changed,
     and the server is newer. `docs/DEPLOY.md`, "Voice", says what to
     look for afterwards. A site behind nginx set up as wwwad-core's
     needs nothing new. Nobody has tried voice on PythonAnywhere.
-11. When the owner has tried it with a second person, ask them for
-    their settings ("Copy settings as JSON" in the sound menu, under
-    "Advanced") and put them in `SOUND_SETTINGS`, whole: `AGENTS.md`,
-    "Voice", says how.
+11. When the owner has tried it with a second person, put the
+    settings they send you in `SOUND_SETTINGS`, whole (ask for them
+    if they have not come: "Copy settings as JSON" in the sound menu,
+    under "Advanced"). `AGENTS.md`, "Voice", says how, and what to
+    ask of everyone who moved a slider once the site runs with them.
 
 To have the pictures on the buttons and no voice: steps 1, 2 (the
 first file only) and 5.
