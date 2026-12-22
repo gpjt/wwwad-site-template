@@ -16,6 +16,33 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 22 December 2026, last: the view no longer takes hold of the mouse
+
+**In the shared libraries** (`wwwad-walk` at the commit in
+`package.json` here; `wwwad-core` is unchanged, `97a417a`):
+
+- **A plain click on the view no longer takes hold of the mouse**
+  (the browser's pointer lock, which let the mouse look around with
+  no button held until Escape was pressed). The project's owner had
+  only ever set it off by accident. Looking around with a mouse is
+  by dragging, as it always could be. The hint loses "(or click to
+  hold the view)".
+- wwwad-walk's `test/tools/prod.cjs` checks that a click does not
+  take the mouse, where it checked that it did. The library and its
+  tools come from one commit, so the two change together when the
+  pin moves.
+
+**In the template's own files:** `src/60-portal.js` and
+`src/80-visitors.js` no longer let the mouse go on leaving through a
+portal and on opening the chat box: nothing holds it.
+
+**What to do in a copy:** move the pin of `wwwad-walk`, `npm ci`, and
+run `npm test`. The two calls of `document.exitPointerLock()` in your
+portal and chat options may come out; they do no harm if they stay.
+If your site says anything of its own about clicking to hold the
+view (a help panel, a README), change it. Tell the owner: a visitor
+who used the click now drags.
+
 ## 22 December 2026, night: what to tell the owner at the listening trial
 
 From a third site given voice by the entries below: a town with
