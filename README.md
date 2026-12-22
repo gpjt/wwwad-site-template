@@ -9,8 +9,10 @@ and a portal from one world to another is a plain link.
 This repository is a working site to make your own from: a courtyard in
 flat colours with steps, a terrace, a wall and a pillar to walk round,
 and one portal, to [the Interstice](https://interstice.gpjt.dev/), the
-place that joins every World-wide WAD site to the others. It is
-deliberately plain, so that there is nothing to tear out.
+place that joins every World-wide WAD site to the others. People who
+have joined in can chat in writing and talk aloud, each voice quieter
+with distance. It is deliberately plain, so that there is nothing to
+tear out.
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
@@ -173,8 +175,10 @@ Two ways, both with Google sign-in so that you choose who may join in:
 
 - `src/` the site: `page.html` and the script, in parts that
   `build.mjs` joins into one page, `dist/index.html`.
-- `place.json` what the server is told about the place, and which
-  folders of files it serves beside the page.
+- `place.json` what the server is told about the place, which
+  folders of files it serves beside the page, and whether it has
+  voice chat and how far a voice carries (take `"voice"` out and it
+  has none).
 - `static/` those files: one picture, for the portal's doorway.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
@@ -191,7 +195,7 @@ Two ways, both with Google sign-in so that you choose who may join in:
 - `CHANGES.md` what has changed in the template, by date: for seeing
   what a newer copy would have that yours does not.
 
-The code for presence, chat, sign-in and the server is
+The code for presence, chat, voice, sign-in and the server is
 [wwwad-core](https://github.com/gpjt/wwwad-core), and for walking
 [wwwad-walk](https://github.com/gpjt/wwwad-walk). Both are fetched by
 `npm install`, pinned to a commit in `package.json`. To take a newer

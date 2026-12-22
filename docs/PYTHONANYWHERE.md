@@ -371,6 +371,15 @@ the site; that need not be PythonAnywhere.
 - The site must run as one process, because who is present is kept in
   its memory. The command above starts one. Nothing here has checked
   what PythonAnywhere does when a site is busy.
+- **Whether voice chat works here at all.** Nobody has tried it on
+  PythonAnywhere. It needs a second WebSocket from each page, at
+  `/voice`, carrying a few kilobytes a second for each voice heard,
+  for as long as someone is listening (wwwad-core's `docs/VOICE.md`,
+  "What it costs"). To try it: two people signed in and joined in,
+  near each other, the loudspeaker on in both and the microphone on
+  in one. If it does not work, or you would rather not carry it, take
+  `"voice"` out of `place.json`: the buttons go and nothing else
+  changes.
 - Whether files beside the page reach visitors here at all: nobody has
   yet run a site with one on PythonAnywhere. Step 7's check is how to
   find out.

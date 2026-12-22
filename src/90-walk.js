@@ -19,6 +19,10 @@ const PLACES = [
 // the other end asks for it by name.
 const OFF_MENU = ['Interstice door'];
 
+// Places and Full screen are buttons of words in src/page.html. Here each is given its picture, and its words become its name
+// for a screen reader (wwwad-core's wwwad-icons.js). What they do is the walking library's.
+wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');
+
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
   body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
@@ -66,7 +70,7 @@ async function main() {
   await stage('lighting the portal', () => buildPortal());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
-  walker.bind(); net.bind();
+  walker.bind(); net.bind(); bindSound();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
@@ -97,6 +101,7 @@ function installDebug() {
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
+    voice, sound,                                            // voice chat and the sound controls (85-sound.js), for the voice test
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list) => drawVisitors(list),              // for a picture with figures in it and no server
     // The files that arrive after the page (00-setup.js): settled when every one has come or been given up. The tools that

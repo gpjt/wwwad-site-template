@@ -165,6 +165,7 @@ npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
+npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
@@ -295,9 +296,17 @@ doorway. The whole account is
 
 ## Sound
 
-The template makes no sound. If the place is to have some, played from
-files in `static/` or made in the page:
+The template makes no sound of its own. (It has voice chat, which is
+people's own voices: "Voice", below.) If the place is to have some,
+played from files in `static/` or made in the page:
 
+- **Give it to the sound controls; do not add a button for it.** The
+  loudspeaker at the top right is the one switch for everything a
+  visitor hears, and its menu gains a slider for the place's sound
+  beside the one for voices. `src/85-sound.js` has the two lines to
+  fill in (`background`, `backgroundLabel`), and
+  `node_modules/wwwad-core/docs/VOICE.md`, "A site with a sound of its
+  own", says exactly when your function is called and with what.
 - **You cannot hear it, and must say so.** The owner's ears are the
   only test of whether a sound is any good, or can be heard at all.
 - **Ask the owner to listen three ways before calling a sound done:**
@@ -324,6 +333,105 @@ files in `static/` or made in the page:
 with this template in December 2026. The rest is what one site made
 from it learned by doing, over about ten rounds with its owner.)
 
+## Voice
+
+People who have joined in can talk: each hears the others nearby,
+quieter with distance and from the side they are on. It is
+`wwwad-core`'s shared code, and
+`node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The page's
+side" before changing anything here. What this site holds of it:
+
+- `place.json`: `"voice": {"radius": 12}` turns it on, and says how
+  many metres a voice carries. Take the entry out and there is no
+  voice: the loudspeaker and the microphone are then not shown (unless
+  the place has a sound of its own, when the loudspeaker stays for
+  that). The guide lists the other settings and what voice costs the
+  server in traffic.
+- `src/85-sound.js`: tells the shared code about this place. Where
+  the visitor is, where the others are, which way is the visitor's
+  right, and, when you have them, the numbers for how the place sounds
+  and the place's own sound.
+- `src/page.html`: two empty elements, `#sound` in the row of buttons
+  and `#soundBox` under it, which the shared code fills.
+- `build.mjs`: lists `wwwad-icons.js`, `wwwad-voice.js` and
+  `wwwad-sound.js`, in that order.
+- `test/site.cjs`: `voice`, where the test's two visitors stand.
+
+**Rules for voice.** These are about people's microphones, so they are
+not the owner's to waive lightly: raise it with them if a change would
+touch one.
+
+- **Only the visitor turns their microphone on, by pressing its
+  button, in this visit.** Never from a setting remembered from last
+  time, never from anything in a link, never from your own code. The
+  shared code keeps to this; do not write anything that presses the
+  button for them or calls `sound.microphone(true)` or
+  `voice.speak(true)` unasked.
+- **Nothing a microphone picks up is kept, logged or sent anywhere
+  but to the people nearby.** Do not add code that records, measures
+  or forwards it.
+- **Do not change how the buttons and the menu behave**, and do not
+  patch the shared files. If something about them seems wrong, tell
+  the owner, and note it in `TEMPLATE-NOTES.md`.
+
+**What is yours to change:**
+
+- The radius, in `place.json`. A visitor hears a voice at full within
+  a metre and a half, fading evenly to nothing at the radius.
+  `fullWithin` in `src/85-sound.js` changes the first number, for a
+  place whose visitors are usually further apart.
+- How the place sounds: `tune` in `src/85-sound.js`. **You cannot hear
+  it, so these numbers are the owner's.** They move the sliders under
+  "Advanced" in the sound menu while someone talks to them, press
+  "Copy settings as JSON", and give you what it copied; you write its
+  `tune` into the file. Do not choose reverb numbers yourself and call
+  them good.
+- Where the notice and the menu sit, and the colours: rules for
+  `#soundBox` in `src/page.html`, and the `--wwwad-...` colours there,
+  which the chat box shares.
+- Whether the site has voice at all (above).
+
+**The buttons at the top are pictures.** The sound controls draw
+theirs. Places and Full screen are this page's own buttons, written
+in `src/page.html` as buttons of words, and `src/90-walk.js` gives
+each its picture with `wwwadIcon` (from `wwwad-core`'s
+`wwwad-icons.js`; its top lists the pictures there are). The words
+become the button's name for a screen reader. A button of your own in
+that row wants a picture too, or it will look odd beside the rest: if
+none of the pictures fits, tell the owner, and keep words for now.
+Code that changes what such a button says must set its `aria-label`,
+not its text, or the picture is wiped.
+
+**Testing it, and what the test cannot tell you.** `npm run
+test:voice` starts the real server and two browsers, one with a sound
+file for a microphone. It shows that a voice gets from one page to the
+other, is played, and comes from the correct side, and it takes two
+pictures of the controls (`shots/voice_desktop_menu.jpg`,
+`shots/voice_phone.jpg`): look at them. When the place changes, the
+spots in `voice` in `test/site.cjs` must still be on open floor,
+within the radius of each other, with nothing said there about which
+way is right that is no longer true. If "which side" fails after you
+changed the camera, `right` in `src/85-sound.js` is the place to
+look.
+
+**It cannot tell you how anything sounds, or that a real microphone
+works.** Say so to the owner, and ask them to try it:
+
+- on a server with sign-in set up, since only someone who has joined
+  in can speak or hear. On `npm run serve` with no sign-in settings
+  everyone is a watcher, and no loudspeaker or microphone is shown at
+  all: that is not a fault.
+- at an `https` address (or `localhost`). A browser gives a microphone
+  to no other kind of page.
+- with a second person, or a second device in another room. Two
+  devices in one room hear each other through the air as well, which
+  muddles what is being judged.
+- on a phone as well as a desktop.
+
+Ask what they heard by name: the other voice at all; quieter as they
+walked away, and gone by the radius; from the left when the other
+person was on their left.
+
 ## How the code is laid out
 
 `build.mjs` joins the shared code and `src/*.js`, in name order, into
@@ -343,8 +451,11 @@ uses what an earlier one defines.
   in it.
 - `src/80-visitors.js` how other people are drawn, and the join to the
   shared visitors code.
+- `src/85-sound.js` the join to the shared voice chat and sound
+  controls ("Voice", above).
 - `src/90-walk.js` the places, the join to the walking library, the
-  frame loop, and the hooks the tests use.
+  pictures on the Places and Full screen buttons, the frame loop, and
+  the hooks the tests use.
 - `static/` files served beside the page, each folder listed in
   `place.json`. They are not built into `dist/index.html`.
 - `leftovers.mjs` lists what is left of the template's own names

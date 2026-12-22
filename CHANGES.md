@@ -16,6 +16,87 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 22 December 2026
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here; `wwwad-walk` is unchanged):
+
+- **Voice chat.** People who have joined in can talk: each hears the
+  others nearby, quieter with distance and from the side they are on.
+  The server's side and the page's side are both in `wwwad-core`, and
+  its `docs/VOICE.md` is the guide.
+- **Pictures for the round buttons at the top** (`wwwad-icons.js`):
+  the sound controls' own, and a pin and a full-screen picture for a
+  site's Places and Full screen buttons.
+- **A test of voice for any site** (`test/tools/voice.cjs`).
+- A place file's `"height_counts"` is now called
+  `"max_speed_counts_height"`, and a server refuses to start with the
+  old name, saying so. The template never had it; a site that added
+  it must rename it.
+
+**In this repository's own files:**
+
+- `place.json`: `"voice": {"radius": 12}`.
+- `src/85-sound.js`, new: the join to the shared voice code and sound
+  controls. `src/90-walk.js` calls its `bindSound()`, gives the
+  Places and Full screen buttons their pictures, and hands the tests
+  `voice` and `sound`.
+- `src/page.html`: `#sound` in the row of buttons, `#soundBox` under
+  it, and one rule to hide the box when not walking.
+- `build.mjs`: three more of wwwad-core's files in the list.
+- `test/site.cjs`: `voice`. `package.json`: `test:voice`, and in
+  `npm test`.
+- `AGENTS.md`: "Voice", and a first point under "Sound". `README.md`,
+  `docs/DESIGN.md`, `docs/DEPLOY.md` ("Voice") and
+  `docs/PYTHONANYWHERE.md` ("Not known") say what there is to say.
+
+**What to do in an earlier copy.** Nothing has stopped working, and a
+site that does not want voice need do nothing. To add it, in this
+order, with this repository open beside yours to copy from:
+
+1. Move the pin of `wwwad-core` to the commit in `package.json` here
+   (`README.md`, "What is here", has the command), then
+   `npm ci` and `uv sync --project node_modules/wwwad-core/server --no-dev`.
+   Run `npm test` before changing anything else, so that what fails
+   later is known to be yours.
+2. `build.mjs`: add `wwwad-icons.js`, `wwwad-voice.js` and
+   `wwwad-sound.js` to the list of wwwad-core's files, in that order.
+3. `src/page.html`: add `<span id="sound"></span>` to the row of
+   buttons and `<div id="soundBox" class="ui"></div>` after it, as
+   here, with the rule for `#soundBox`.
+4. Copy `src/85-sound.js`, and call `bindSound()` where your page
+   binds its visitors code (`net.bind()`). Check its three functions
+   against your own page: `me` must give the same spot that
+   `wwwadVisitors` is given, `where` the spot each visitor is drawn
+   at, and `right` the right-hand side of your own camera.
+5. `src/90-walk.js`: the line that calls `wwwadIcon` for the Places
+   and Full screen buttons, before `wwwadWalk` is called. If your
+   site lights the Full screen button while the page is full screen
+   (`#fsBtn[aria-pressed="true"]` in the template's styles), keep
+   that rule: the walking library's test looks for it.
+6. `place.json`: `"voice": {"radius": 12}`, or the distance that
+   suits your place.
+7. The tests: `voice` and `sound` among the hooks in `installDebug`
+   (`src/90-walk.js`), a `voice` entry in `test/site.cjs` with spots
+   on your own open floor, and `test:voice` in `package.json`. Run
+   it, and look at the two pictures it takes.
+8. **If your site already makes a sound and has a button for it**,
+   take the button out and give the sound to the controls instead
+   (`background` in `src/85-sound.js`; wwwad-core's `docs/VOICE.md`,
+   "A site with a sound of its own", says when your function is
+   called and with what). One thing changes for visitors: someone
+   who has never been to the site finds the sound off, and what they
+   chose under your old button is not carried over. Tell the owner.
+9. Read "Voice" in `AGENTS.md` here and take it into your own, with
+   its rules about microphones. Then ask the owner to try it with a
+   second person, as it says: no test can hear.
+10. When it is deployed, `docs/DEPLOY.md`, "Voice", says what to look
+    for. A site behind nginx set up as wwwad-core's needs nothing
+    new. Nobody has tried voice on PythonAnywhere.
+
+To have the pictures on the buttons and no voice: steps 1, 2 (the
+first file only) and 5.
+
 ## 19 December 2026
 
 **In this repository's own files:**

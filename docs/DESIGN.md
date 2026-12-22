@@ -44,6 +44,13 @@ is whenever the picture has not arrived.
 - Seeing other people, their names, sign-in and chat are the shared
   code in `wwwad-core`, and so is the server. This site supplies how a
   visitor is drawn: a plain figure in their own colour.
+- Voice chat is `wwwad-core`'s too (22 December 2026): the microphone,
+  playing the people nearby, and the loudspeaker, microphone button
+  and menu at the top right. `place.json` turns it on with a radius
+  of 12 m; `src/85-sound.js` tells the shared code where people are
+  and which way is the visitor's right. The reverb is the shared
+  code's own: nobody has tuned it for this place. The pictures on
+  all the round buttons at the top are the shared code's as well.
 - The steps are drawn as ten steps and walked as one slope.
 - The picture in the doorway is `static/pictures/interstice.jpg`,
   320 by 440, the shape of the doorway less a rim of 0.1 m. It is not
@@ -81,6 +88,12 @@ checked.
   picture looked at in the doorway from in front and close to, in
   headless Chromium. Nobody has walked through it to the real
   Interstice from a deployed copy of the template.
+- Voice (22 December 2026): `npm run test:voice` passes, in two
+  headless browsers with a sound file for a microphone, and the two
+  pictures it takes were looked at. **Nobody has spoken or listened
+  in the template itself.** The same shared code is in use in two
+  deployed sites, where people have talked through it on desktops, an
+  Android phone and an iPhone.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 
