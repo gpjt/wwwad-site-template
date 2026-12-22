@@ -18,8 +18,8 @@ nothing here replaces them.
 
 ## 22 December 2026
 
-**In the shared libraries** (`wwwad-core` at the commit in
-`package.json` here; `wwwad-walk` is unchanged):
+**In the shared libraries** (`wwwad-core` and `wwwad-walk` at the
+commits in `package.json` here):
 
 - **Voice chat.** People who have joined in can talk: each hears the
   others nearby, quieter with distance and from the side they are on.
@@ -29,6 +29,11 @@ nothing here replaces them.
   the sound controls' own, and a pin and a full-screen picture for a
   site's Places and Full screen buttons.
 - **A test of voice for any site** (`test/tools/voice.cjs`).
+- **A test of a site's own sound** under the sound controls, as part
+  of that tool, for a site that has one (`ownSound`).
+- `wwwad-walk` refuses, in words, an entry of `alsoButtons` that is
+  not in the page, where the page used to stop with an error that
+  named nothing. Nothing else in it has changed.
 - A place file's `"height_counts"` is now called
   `"max_speed_counts_height"`, and a server refuses to start with the
   old name, saying so. The template never had it; a site that added
@@ -46,16 +51,26 @@ nothing here replaces them.
 - `build.mjs`: three more of wwwad-core's files in the list.
 - `test/site.cjs`: `voice`. `package.json`: `test:voice`, and in
   `npm test`.
+- `src/page.html`, apart from voice: on a screen narrower than 700 px
+  the walking hint sits higher (`bottom: 126px`), clear of the chat's
+  newest lines, which it used to lie across on a phone. An earlier
+  copy with the template's rule for `#hint` can take the rule that
+  now follows it.
 - `AGENTS.md`: "Voice", and a first point under "Sound". `README.md`,
   `docs/DESIGN.md`, `docs/DEPLOY.md` ("Voice") and
   `docs/PYTHONANYWHERE.md` ("Not known") say what there is to say.
 
 **What to do in an earlier copy.** Nothing has stopped working, and a
 site that does not want voice need do nothing. To add it, in this
-order, with this repository open beside yours to copy from:
+order, with this repository open beside yours to copy from. (The
+steps were tried on two sites that were not made from the template,
+by two coding agents, on 22 December 2026, and what each found is
+worked in. Where your files have other names than the template's,
+the steps say what a thing is for, so that you can find yours.)
 
-1. Move the pin of `wwwad-core` to the commit in `package.json` here
-   (`README.md`, "What is here", has the command), then
+1. Move the pins of `wwwad-core` and `wwwad-walk` to the commits in
+   `package.json` here (`README.md`, "What is here", has the
+   command, once for each), then
    `npm ci` and `uv sync --project node_modules/wwwad-core/server --no-dev`.
    Run `npm test` before changing anything else, so that what fails
    later is known to be yours.
@@ -71,7 +86,10 @@ order, with this repository open beside yours to copy from:
    moves the title down below 460 px. Look at the phone's picture
    from step 7 for this.
 4. Copy `src/85-sound.js`, and call `bindSound()` where your page
-   binds its visitors code (`net.bind()`). Check its three functions
+   binds its visitors code (`net.bind()`). The file may have any
+   name that puts it after the file that makes `net` and before the
+   one that calls `bindSound()`: if you have a file about sound
+   already, leave that one as it is and add this beside it. Check its three functions
    against your own page: `me` must give the same spot that
    `wwwadVisitors` is given, `where` the spot each visitor is drawn
    at, and `right` the right-hand side of your own camera.
@@ -83,23 +101,37 @@ order, with this repository open beside yours to copy from:
 6. `place.json`: `"voice": {"radius": 12}`, or the distance that
    suits your place.
 7. The tests: `voice` and `sound` among the hooks in `installDebug`
-   (`src/90-walk.js`), a `voice` entry in `test/site.cjs` with spots
-   on your own open floor, and `test:voice` in `package.json`. If
+   (`src/90-walk.js`), written as there, so that they are read when
+   a test asks and not when the hooks are made; a `voice` entry in
+   `test/site.cjs` with spots on your own open floor; and
+   `test:voice` in `package.json`. If
    `presence` in your `test/site.cjs` has a `cfg` to thin a heavy
    scene out, or a `phoneDensity`, give `voice` the same: it too
    runs two copies of the place at once. Run it, and look at the two
    pictures it takes: the phone's shows the row of buttons at its
    widest.
 8. **If your site already makes a sound and has a button for it**,
-   take the button out and give the sound to the controls instead
-   (`background` in `src/85-sound.js`; wwwad-core's `docs/VOICE.md`,
-   "A site with a sound of its own", says when your function is
-   called and with what). One thing changes for visitors: someone
-   who has never been to the site finds the sound off, and what they
-   chose under your old button is not carried over. Tell the owner.
-9. Read "Voice" in `AGENTS.md` here and take it into your own, with
-   its rules about microphones. Then ask the owner to try it with a
-   second person, as it says: no test can hear.
+   give the sound to the controls instead (`background` in
+   `src/85-sound.js`; wwwad-core's `docs/VOICE.md`, "A site with a
+   sound of its own", says when your function is called and with
+   what, and how loud to make it beside voices). Then take the old
+   button out: search your source for its id and remove every use.
+   That is its markup, its style rule, its click handler, and its
+   entry in `alsoButtons` if you gave it to `wwwadWalk`, which
+   refuses to start with a button that is no longer in the page.
+   Add `ownSound` to `voice` in `test/site.cjs` (the top of
+   `node_modules/wwwad-core/test/tools/voice.cjs` says what it is),
+   and `npm run test:voice` then checks your sound under the new
+   controls as well. Three things change for visitors, and the
+   owner should be told each: someone who has never been to the
+   site finds the sound off; what they chose under your old button
+   is not carried over; and their choice is now remembered, so for
+   someone who left the sound on it starts at their first press or
+   key on a later visit.
+9. Read "Voice" in `AGENTS.md` here and take it into your own notes
+   for coding agents, whatever that file is called, with its rules
+   about microphones. Then ask the owner to try it with a second
+   person, as it says: no test can hear.
 10. When it is deployed, `docs/DEPLOY.md`, "Voice", says what to look
     for. A site behind nginx set up as wwwad-core's needs nothing
     new. Nobody has tried voice on PythonAnywhere.

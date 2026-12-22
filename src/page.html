@@ -65,6 +65,9 @@ body[data-mode="walk"] .hud { display: flex; }
 body:not([data-mode="walk"]) #soundBox { display: none; }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
+/* On a narrow screen the hint, in the middle, and the chat's newest lines, at the left, want the same strip above the chat's
+   buttons: there the hint sits higher, clear of two lines. */
+@media (max-width: 700px) { body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 126px; } }
 /* Names over heads and the chat box come from wwwad-core with their own layout. Here: the colours of what is said, and only while walking. */
 #labels { display: none; --wwwad-bubble: rgba(244, 244, 240, 0.94); --wwwad-bubble-text: var(--ink); }
 body[data-mode="walk"] #labels { display: block; }

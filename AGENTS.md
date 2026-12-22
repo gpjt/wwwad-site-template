@@ -306,7 +306,10 @@ played from files in `static/` or made in the page:
   beside the one for voices. `src/85-sound.js` has the two lines to
   fill in (`background`, `backgroundLabel`), and
   `node_modules/wwwad-core/docs/VOICE.md`, "A site with a sound of its
-  own", says exactly when your function is called and with what.
+  own", says exactly when your function is called and with what, and
+  how loud to make it beside people's voices. Then add `ownSound` to
+  `voice` in `test/site.cjs`, and `npm run test:voice` checks that
+  the loudspeaker and the slider work your sound.
 - **You cannot hear it, and must say so.** The owner's ears are the
   only test of whether a sound is any good, or can be heard at all.
 - **Ask the owner to listen three ways before calling a sound done:**
@@ -377,7 +380,11 @@ touch one.
 **What is yours to change:**
 
 - The radius, in `place.json`. A visitor hears a voice at full within
-  a metre and a half, fading evenly to nothing at the radius.
+  a metre and a half, fading evenly to nothing at the radius. The
+  distance is a straight line and knows nothing of walls or floors:
+  someone in a room is heard by someone on its roof, or outside its
+  wall, if they are that near. Tell the owner so when they choose a
+  radius for a place with rooms above or beside one another.
   `fullWithin` in `src/85-sound.js` changes the first number, for a
   place whose visitors are usually further apart.
 - How the place sounds: `tune` in `src/85-sound.js`. **You cannot hear
