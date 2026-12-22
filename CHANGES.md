@@ -63,7 +63,13 @@ order, with this repository open beside yours to copy from:
    `wwwad-sound.js` to the list of wwwad-core's files, in that order.
 3. `src/page.html`: add `<span id="sound"></span>` to the row of
    buttons and `<div id="soundBox" class="ui"></div>` after it, as
-   here, with the rule for `#soundBox`.
+   here, with the rule for `#soundBox`. **The row is wider now**:
+   five round buttons for someone who has joined in, about 235 px
+   with their gaps, where two buttons of words were. Whatever shares
+   the top of the page with it (the template's title, at the left)
+   must get out of its way on a narrow screen: the template's rule
+   moves the title down below 460 px. Look at the phone's picture
+   from step 7 for this.
 4. Copy `src/85-sound.js`, and call `bindSound()` where your page
    binds its visitors code (`net.bind()`). Check its three functions
    against your own page: `me` must give the same spot that
@@ -78,8 +84,12 @@ order, with this repository open beside yours to copy from:
    suits your place.
 7. The tests: `voice` and `sound` among the hooks in `installDebug`
    (`src/90-walk.js`), a `voice` entry in `test/site.cjs` with spots
-   on your own open floor, and `test:voice` in `package.json`. Run
-   it, and look at the two pictures it takes.
+   on your own open floor, and `test:voice` in `package.json`. If
+   `presence` in your `test/site.cjs` has a `cfg` to thin a heavy
+   scene out, or a `phoneDensity`, give `voice` the same: it too
+   runs two copies of the place at once. Run it, and look at the two
+   pictures it takes: the phone's shows the row of buttons at its
+   widest.
 8. **If your site already makes a sound and has a button for it**,
    take the button out and give the sound to the controls instead
    (`background` in `src/85-sound.js`; wwwad-core's `docs/VOICE.md`,

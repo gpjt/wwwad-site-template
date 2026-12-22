@@ -400,7 +400,11 @@ become the button's name for a screen reader. A button of your own in
 that row wants a picture too, or it will look odd beside the rest: if
 none of the pictures fits, tell the owner, and keep words for now.
 Code that changes what such a button says must set its `aria-label`,
-not its text, or the picture is wiped.
+not its text, or the picture is wiped. For someone who has joined in
+the row is five buttons, about 235 px wide: on a narrow phone the
+title at the top left moves down out of its way (the rule for `#mark`
+in `src/page.html`). A longer title needs that rule to start at a
+wider screen: `shots/voice_phone.jpg` shows the row at its widest.
 
 **Testing it, and what the test cannot tell you.** `npm run
 test:voice` starts the real server and two browsers, one with a sound
