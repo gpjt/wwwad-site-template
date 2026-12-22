@@ -387,15 +387,27 @@ touch one.
   radius for a place with rooms above or beside one another.
   `fullWithin` in `src/85-sound.js` changes the first number, for a
   place whose visitors are usually further apart.
-- How the place sounds: `tune` in `src/85-sound.js`. **You cannot hear
-  it, so these numbers are the owner's.** They move the sliders under
-  "Advanced" in the sound menu while someone talks to them, press
-  "Copy settings as JSON", and give you what it copied; you write its
-  `tune` into the file. Do not choose reverb numbers yourself and call
-  them good.
+- How the place sounds, and how loud people's voices are in it:
+  `SOUND_SETTINGS` at the top of `src/85-sound.js`. **You cannot hear
+  it, so these numbers are the owner's.** They move the sliders in
+  the sound menu while someone talks to them (the two at the top for
+  how loud voices and the place's own sound are, the ones under
+  "Advanced" for the reverb), press "Copy settings as JSON", and give
+  you what it copied. You put it into `SOUND_SETTINGS` whole, as it
+  came: every number in it has a use, and the file gives it to both
+  pieces of shared code. Then ask the owner to press "Reset the mix"
+  and "Reset advanced" in their own browser, or they hear their
+  changes twice over. Do not choose these numbers yourself and call
+  them good, and do not make a quiet place louder to meet voices:
+  `voicesPercent` is what brings voices down to it.
 - Where the notice and the menu sit, and the colours: rules for
   `#soundBox` in `src/page.html`, and the `--wwwad-...` colours there,
-  which the chat box shares.
+  which the chat box shares. To colour the sound controls and not the
+  chat box, set those variables on `#sound` and `#soundBox`, not on
+  `body`. On a narrow screen the menu opens just under the row of
+  buttons, over the title where it has moved down: that is as the
+  template has it. If your title is more than bare words (a plaque, a
+  picture), move `#soundBox` down below it on a narrow screen.
 - Whether the site has voice at all (above).
 
 **The buttons at the top are pictures.** The sound controls draw
@@ -416,9 +428,9 @@ wider screen: `shots/voice_phone.jpg` shows the row at its widest.
 **Testing it, and what the test cannot tell you.** `npm run
 test:voice` starts the real server and two browsers, one with a sound
 file for a microphone. It shows that a voice gets from one page to the
-other, is played, and comes from the correct side, and it takes two
+other, is played, and comes from the correct side, and it takes three
 pictures of the controls (`shots/voice_desktop_menu.jpg`,
-`shots/voice_phone.jpg`): look at them. When the place changes, the
+`shots/voice_phone.jpg`, `shots/voice_phone_menu.jpg`): look at them. When the place changes, the
 spots in `voice` in `test/site.cjs` must still be on open floor,
 within the radius of each other, with nothing said there about which
 way is right that is no longer true. If "which side" fails after you

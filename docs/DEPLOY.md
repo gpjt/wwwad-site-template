@@ -566,6 +566,8 @@ near each other, both joined in:
 
 Someone who has not joined in sees neither button: that is as it
 should be, since only people who have joined in can speak or hear.
+(A site with a sound of its own shows its loudspeaker to everyone,
+for that sound, and the microphone only to those who have joined in.)
 
 **If the sound and a microphone are on and nothing is heard**, open
 the browser's developer tools on the listening page, on its Network

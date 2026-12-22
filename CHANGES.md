@@ -16,6 +16,59 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 22 December 2026, later: the owner's mix
+
+Found when a second site, a quiet one, was given voice by the steps
+below and tried by two people: its owner turned voices down to 65% by
+ear, and there was nowhere in a site to write that.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here; `wwwad-walk` is unchanged):
+
+- **A site can say how loud voices are**, and its own sound, for a
+  visitor who has touched nothing: `mix`, given to `wwwadSound`. It
+  takes what "Copy settings as JSON" copies, whole, and so does the
+  voice code's `tune`. wwwad-core's `docs/VOICE.md`, "How loud to
+  make it: the mix".
+- "Copy settings as JSON" now gives what is being heard, of full,
+  where it gave the sliders' own figures. For a site with no mix
+  they are the same.
+- `volume` in `tune` is no longer silently replaced by the slider.
+- The voice test takes a third picture, of the phone with its menu
+  open, and checks that voices are played at the site's level. Its
+  check of a site's own sound (`ownSound`) waits for a sound that
+  fades in, and says what is likely wrong when the sound does not
+  start.
+
+**In the template's own files:**
+
+- `src/85-sound.js`: `SOUND_SETTINGS`, one place for the owner's
+  copied settings, given to both `wwwadVoice` and `wwwadSound`.
+- `AGENTS.md`, "Voice": where the owner's numbers go, and how to
+  colour the controls apart from the chat box.
+
+**What to do in a copy that already has voice:**
+
+1. Move the pin of `wwwad-core` to the commit in `package.json` here,
+   then `npm ci` and
+   `uv sync --project node_modules/wwwad-core/server --no-dev`. Run
+   `npm test`: nothing should have changed.
+2. If the owner has given you copied settings, put them in one
+   constant, whole, and give it to both `tune` and `mix`, as
+   `src/85-sound.js` does here. If they have not, or their two
+   percentages were both 100, there is nothing to give: with no
+   `mix` the place's sound and voices are at full, as they were. A
+   `tune` you wrote out by hand can stay as it is, with or without
+   a `mix` beside it.
+3. If the owner's copied settings had a `voicesPercent` or a
+   `backgroundPercent` other than 100 and you could not use it, or
+   you changed your own sound's loudness to make up for it, undo
+   that and use `mix`. Tell the owner, and ask them to press "Reset
+   the mix" in their own browser afterwards.
+4. Look at the new picture, `shots/voice_phone_menu.jpg`.
+5. Deploying it changes `package.json`, so it is the whole of
+   "Updating" in `docs/DEPLOY.md`, not the short form.
+
 ## 22 December 2026
 
 **In the shared libraries** (`wwwad-core` and `wwwad-walk` at the
@@ -84,12 +137,18 @@ the steps say what a thing is for, so that you can find yours.)
    the top of the page with it (the template's title, at the left)
    must get out of its way on a narrow screen: the template's rule
    moves the title down below 460 px. Look at the phone's picture
-   from step 7 for this.
+   from step 7 for this. The notice and the menu open just under the
+   row, which is where a title that has moved down now is: see in
+   step 7's picture of the phone's menu that it may cover the title,
+   or move `#soundBox` down by the same rule.
 4. Copy `src/85-sound.js`, and call `bindSound()` where your page
    binds its visitors code (`net.bind()`). The file may have any
    name that puts it after the file that makes `net` and before the
    one that calls `bindSound()`: if you have a file about sound
-   already, leave that one as it is and add this beside it. Check its three functions
+   already, leave that one as it is and add this beside it. The
+   file declares `voice`, `sound`, `voiceRight` and `SOUND_SETTINGS`
+   for the whole page: if your site already has one of those names,
+   rename the file's, not yours. Check its three functions
    against your own page: `me` must give the same spot that
    `wwwadVisitors` is given, `where` the spot each visitor is drawn
    at, and `right` the right-hand side of your own camera.
@@ -104,12 +163,14 @@ the steps say what a thing is for, so that you can find yours.)
    (`src/90-walk.js`), written as there, so that they are read when
    a test asks and not when the hooks are made; a `voice` entry in
    `test/site.cjs` with spots on your own open floor; and
-   `test:voice` in `package.json`. If
+   `test:voice` in `package.json`. `__dbg.sound` must be the shared
+   controls, whatever your code calls them: if your tests already
+   have a hook of that name for your own sound, that one moves. If
    `presence` in your `test/site.cjs` has a `cfg` to thin a heavy
    scene out, or a `phoneDensity`, give `voice` the same: it too
-   runs two copies of the place at once. Run it, and look at the two
-   pictures it takes: the phone's shows the row of buttons at its
-   widest.
+   runs two copies of the place at once. Run it, and look at the
+   three pictures it takes: the phone's shows the row of buttons at
+   its widest, and the phone's menu what the menu covers.
 8. **If your site already makes a sound and has a button for it**,
    give the sound to the controls instead (`background` in
    `src/85-sound.js`; wwwad-core's `docs/VOICE.md`, "A site with a
@@ -122,7 +183,11 @@ the steps say what a thing is for, so that you can find yours.)
    Add `ownSound` to `voice` in `test/site.cjs` (the top of
    `node_modules/wwwad-core/test/tools/voice.cjs` says what it is),
    and `npm run test:voice` then checks your sound under the new
-   controls as well. Three things change for visitors, and the
+   controls as well. If your site makes no sound under test unless
+   a test asks for it, ask for it in `cfg` under `voice` there. If
+   the old button kept the visitor's choice in their browser
+   (`localStorage`), remove that key as the page starts. Three
+   things change for visitors, and the
    owner should be told each: someone who has never been to the
    site finds the sound off; what they chose under your old button
    is not carried over; and their choice is now remembered, so for
@@ -132,9 +197,16 @@ the steps say what a thing is for, so that you can find yours.)
    for coding agents, whatever that file is called, with its rules
    about microphones. Then ask the owner to try it with a second
    person, as it says: no test can hear.
-10. When it is deployed, `docs/DEPLOY.md`, "Voice", says what to look
-    for. A site behind nginx set up as wwwad-core's needs nothing
-    new. Nobody has tried voice on PythonAnywhere.
+10. Deploying it is the whole of "Updating" in `docs/DEPLOY.md`
+    (`npm ci`, `uv sync`, a restart), not the short form for a
+    changed page: `package.json` and `place.json` have both changed,
+    and the server is newer. `docs/DEPLOY.md`, "Voice", says what to
+    look for afterwards. A site behind nginx set up as wwwad-core's
+    needs nothing new. Nobody has tried voice on PythonAnywhere.
+11. When the owner has tried it with a second person, ask them for
+    their settings ("Copy settings as JSON" in the sound menu, under
+    "Advanced") and put them in `SOUND_SETTINGS`, whole: `AGENTS.md`,
+    "Voice", says how.
 
 To have the pictures on the buttons and no voice: steps 1, 2 (the
 first file only) and 5.

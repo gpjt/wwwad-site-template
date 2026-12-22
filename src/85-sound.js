@@ -12,6 +12,16 @@
 // none of this shows.
 // ===========================================================================
 
+// How this place sounds and how loud people's voices are in it: the owner's numbers, set by ear, and nobody else's. The
+// owner moves the sliders in the sound menu while someone talks to them, opens "Advanced", presses "Copy settings as JSON"
+// and gives you what it copied. Put that here whole, in place of the {}. The voice code takes its own numbers from it
+// (`tune`: the reverb, and how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`:
+// voicesPercent, and backgroundPercent if the place has a sound of its own). Empty, the shared code's own numbers are
+// used, which suit a small open space, with voices at full. Afterwards the owner presses "Reset the mix" and "Reset
+// advanced" in their own browser, which still remembers their sliders.
+//   const SOUND_SETTINGS = {"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":1.1,"reverbBright":2200,"reverbDelayMs":15,"reverbFar":0.25};
+const SOUND_SETTINGS = {};
+
 let voice = null;                                          // voice chat, once the page has a connection to ask
 let sound = null;                                          // the sound controls
 const voiceRight = new THREE.Vector3();
@@ -23,18 +33,16 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },       // where someone else is, as they are drawn
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
-    // How this place sounds: its reverb, and how much the far ear hears of someone to one side. Without `tune` the shared
-    // code's own numbers are used, which suit a small open space. The owner tunes them by ear in the sound menu, under
-    // "Advanced", presses "Copy settings as JSON", and gives you what it copied: write its "tune" here.
-    //   tune: { reverb: 0.15, reverbSeconds: 1.1, reverbBright: 2200, reverbDelayMs: 15, reverbFar: 0.25 },
+    tune: SOUND_SETTINGS,                                   // how this place sounds: the owner's numbers, at the top of this file
     changed: (what) => { if (sound) sound.voiceChanged(what); },
     notice: (text) => { if (sound) sound.note(text); },
   });
   sound = wwwadSound({
     buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip', voice,
+    mix: SOUND_SETTINGS,                                    // how loud voices are, and the place's own sound: the owner's, from the same numbers
     // A place with a sound of its own (wind, rain, a fountain) gives it to the controls here, and the loudspeaker then works
     // it and voices together, with a slider for each in the menu. `play` says whether it should be heard at all; `level` is
-    // 1 for your own mix, and anything from 0 to 2 once the visitor has moved the slider.
+    // what to multiply your own loudness by: 1 as your code makes it, and otherwise the owner's mix times the visitor's slider.
     //   background: (play, level) => { ... }, backgroundLabel: 'Wind',
     wake: () => { if (voice) voice.wake(); },
     closeOthers: closePlaces,                               // the sound menu and the Places menu open in the same corner: one at a time
