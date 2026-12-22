@@ -331,10 +331,24 @@ played from files in `static/` or made in the page:
   whether it is good. A spec runs with the page's own frame loop
   stopped, so one that measures sound over time has to drive the
   page's frame itself.
+- **A test that listens at set moments must not set its timers in
+  the turn that makes the sound.** Making many sounds can take the
+  tests' browser most of a second, and moments reckoned in that same
+  turn, from the sound's clock, come out late by as long as the turn
+  took: one site's test heard the second note of a phrase for its
+  first, about one run in three. What cured it there: make
+  everything first; start the sound a second or two ahead, in a turn
+  of its own; arrange the listening in the turn after; have each
+  listener wait by the sound's clock (`currentTime`), looking again
+  when its timer fires, and not trust one `setTimeout`; and count a
+  reading that still came late as late, not as a wrong note.
 
 (That the tests' browser runs sound and an analyser reads it was seen
 with this template in December 2026. The rest is what one site made
-from it learned by doing, over about ten rounds with its owner.)
+from it learned by doing, over about ten rounds with its owner. Why
+the timers came late was not proved: what fits what was measured is
+that the sound's clock, as a page reads it, does not move during one
+turn of script.)
 
 ## Voice
 
@@ -396,8 +410,10 @@ touch one.
   you what it copied. You put it into `SOUND_SETTINGS` whole, as it
   came: every number in it has a use, and the file gives it to both
   pieces of shared code. Then ask the owner to press "Reset the mix"
-  and "Reset advanced" in their own browser, or they hear their
-  changes twice over. Do not choose these numbers yourself and call
+  in their own browser, or they hear the mix twice over (and so does
+  anyone else who moved those two sliders while it was tuned); and
+  "Reset advanced", so that their browser follows the site from now
+  on. Do not choose these numbers yourself and call
   them good, and do not make a quiet place louder to meet voices:
   `voicesPercent` is what brings voices down to it.
 - Where the notice and the menu sit, and the colours: rules for

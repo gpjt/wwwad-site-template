@@ -17,8 +17,9 @@
 // and gives you what it copied. Put that here whole, in place of the {}. The voice code takes its own numbers from it
 // (`tune`: the reverb, and how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`:
 // voicesPercent, and backgroundPercent if the place has a sound of its own). Empty, the shared code's own numbers are
-// used, which suit a small open space, with voices at full. Afterwards the owner presses "Reset the mix" and "Reset
-// advanced" in their own browser, which still remembers their sliders.
+// used, which suit a small open space, with voices at full. Afterwards the owner presses two buttons in their own browser,
+// which still remembers their sliders: "Reset the mix", or they hear the mix twice over, their own on top of the site's;
+// and "Reset advanced", so that their browser follows the site's numbers from now on.
 //   const SOUND_SETTINGS = {"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":1.1,"reverbBright":2200,"reverbDelayMs":15,"reverbFar":0.25};
 const SOUND_SETTINGS = {};
 
@@ -43,6 +44,7 @@ function bindSound() {
     // A place with a sound of its own (wind, rain, a fountain) gives it to the controls here, and the loudspeaker then works
     // it and voices together, with a slider for each in the menu. `play` says whether it should be heard at all; `level` is
     // what to multiply your own loudness by: 1 as your code makes it, and otherwise the owner's mix times the visitor's slider.
+    // The first call may already carry a level other than 1: make the sound at that level, not at full and then changed.
     //   background: (play, level) => { ... }, backgroundLabel: 'Wind',
     wake: () => { if (voice) voice.wake(); },
     closeOthers: closePlaces,                               // the sound menu and the Places menu open in the same corner: one at a time

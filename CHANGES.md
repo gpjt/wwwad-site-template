@@ -16,14 +16,65 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 22 December 2026, evening: small things, and what was corrected below
+
+From two sites that followed the entry below this one, one of which
+had taken voice from the entry below that when it was new.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here; `wwwad-walk` is unchanged, `d1e4746`):
+
+- **A number in `tune` that does not fit its range is named in a
+  console warning**, where it was dropped without a word. The page
+  still runs, with the shared code's own number, and the voice test
+  fails on the warning. It matters when you move a pin: settings
+  copied under an older range may stop fitting.
+- The voice test also prints the site's own sound's share of the
+  owner's mix, beside the figure for voices.
+- `"reduced": true` in a spec for `npm run shot` makes the browser a
+  visitor whose device asks for less motion, so that what a page
+  leaves out for them can be pictured and tested.
+- wwwad-core's `docs/VOICE.md`: `background` may be called the first
+  time with a `level` other than 1, and the sound is to be made at
+  that level; and what "Reset the mix" and "Reset advanced" are each
+  pressed for.
+
+**In the template's own files:** words only. `AGENTS.md`, "Sound":
+what a test that listens at set moments must do about its timers.
+`AGENTS.md`, "Voice", and `src/85-sound.js`: the two resets.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`,
+`uv sync --project node_modules/wwwad-core/server --no-dev`, and run
+`npm test`. If your place has a sound of its own, see that your
+`background` function makes the sound at the `level` of its first
+call. Nothing else.
+
+**Steps corrected in the two entries below since they were first
+published**, for a copy that followed them early. From now on a
+correction to a published step is listed like this, in a newer
+entry, and not only made in place.
+
+- *If you added voice from the template before `7c02f45`*, also
+  take: the rule that lifts `#hint` on a
+  screen narrower than 700 px, clear of the chat's newest line
+  (`src/page.html`); `ownSound` in `voice` in `test/site.cjs`, if
+  your site has a sound of its own; the hooks `voice` and `sound`
+  written as getters; and read steps 1, 4, 7, 8 and 9 of "22
+  December 2026" again, which gained sentences.
+- *If you added voice before `38cd362`*: steps 3, 4, 7, 8 and 10
+  gained sentences and step 11 is new; the entry "later" is the rest
+  of it.
+- *In the entry "later"*, corrected with this one: step 1 moves both
+  pins; step 3 says which loudness to undo and which may stay.
+
 ## 22 December 2026, later: the owner's mix
 
 Found when a second site, a quiet one, was given voice by the steps
 below and tried by two people: its owner turned voices down to 65% by
 ear, and there was nowhere in a site to write that.
 
-**In the shared libraries** (`wwwad-core` at the commit in
-`package.json` here; `wwwad-walk` is unchanged):
+**In the shared libraries** (`wwwad-core` `2d7a06a`; `wwwad-walk`
+is as it was for the entry below, `d1e4746`):
 
 - **A site can say how loud voices are**, and its own sound, for a
   visitor who has touched nothing: `mix`, given to `wwwadSound`. It
@@ -49,8 +100,9 @@ ear, and there was nowhere in a site to write that.
 
 **What to do in a copy that already has voice:**
 
-1. Move the pin of `wwwad-core` to the commit in `package.json` here,
-   then `npm ci` and
+1. Move both pins to the commits in `package.json` here (the
+   walking library's may not have moved, and will have if you took
+   voice from the entry below when it was new), then `npm ci` and
    `uv sync --project node_modules/wwwad-core/server --no-dev`. Run
    `npm test`: nothing should have changed.
 2. If the owner has given you copied settings, put them in one
@@ -60,11 +112,18 @@ ear, and there was nowhere in a site to write that.
    `mix` the place's sound and voices are at full, as they were. A
    `tune` you wrote out by hand can stay as it is, with or without
    a `mix` beside it.
-3. If the owner's copied settings had a `voicesPercent` or a
-   `backgroundPercent` other than 100 and you could not use it, or
-   you changed your own sound's loudness to make up for it, undo
-   that and use `mix`. Tell the owner, and ask them to press "Reset
-   the mix" in their own browser afterwards.
+3. If the owner's copied settings had a `voicesPercent` other than
+   100 and you made your own sound louder or quieter to make up for
+   it, undo that and use `mix`: a quiet place made louder to meet
+   voices is louder for everyone, with or without anyone to talk
+   to. A sound of your own that you turned down in your own code
+   for the owner's `backgroundPercent` may stay there, with that
+   figure left out of `mix` or at 100, or go into `mix` with your
+   code put back: it sounds the same, and wwwad-core's
+   `docs/VOICE.md` allows both. Not both at once, which would turn
+   it down twice. Tell the owner what you did, and ask them to
+   press "Reset the mix" in their own browser afterwards, as anyone
+   else who moved those sliders should.
 4. Look at the new picture, `shots/voice_phone_menu.jpg`.
 5. Deploying it changes `package.json`, so it is the whole of
    "Updating" in `docs/DEPLOY.md`, not the short form.
