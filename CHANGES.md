@@ -16,6 +16,47 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 23 December 2026: a microphone turned off and on is heard again
+
+**A fault in voice, in every site that has it. Worth taking at
+once.**
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323`;
+`wwwad-walk` is unchanged):
+
+- **Someone who turned their microphone off and on again was not
+  heard again by anyone who had heard them before**, until some
+  twenty-two minutes after they first turned it on. (Their page
+  loaded again, or the listener's sound turned off and on, brought
+  them back.) The count in each message of sound begins again when
+  the microphone is opened again, and the listening page took that
+  for a very long pause. One line in `client/wwwad-voice.js`; what
+  is sent has not changed, and neither has the server.
+- It was found by a new test in wwwad-core, of four people speaking
+  at once, which a site does not run: your `npm run test:voice` is
+  as it was, and still has one speaker and one listener.
+- Nothing holds down how loud several voices are together: they are
+  added. Nobody has yet heard whether that matters
+  (`node_modules/wwwad-core/docs/VOICE.md`, "Not done").
+
+**In the template's own files:** nothing but the pin.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`,
+and run `npm test`.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+Then tell the owner that the site needs building again where it is
+deployed, and why. Only the page has changed: the server need not be
+started again, though it does no harm.
+
 ## 22 December 2026, last: the view no longer takes hold of the mouse
 
 **In the shared libraries** (`wwwad-walk` at the commit in
