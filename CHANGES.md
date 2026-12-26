@@ -23,7 +23,7 @@ exactly as it did.**
 
 **In the shared libraries** (`wwwad-core` at the commit in
 `package.json` here,
-`ee5e0f08f190e8eff7228ee3896886f4dbb94a37882e69a38fa956bcdb2acb13`;
+`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`;
 `wwwad-walk` is unchanged):
 
 - **A site may tell the voice code what lies between two people.**
@@ -45,6 +45,9 @@ exactly as it did.**
 - `test/tools/voice.cjs` (your `npm run test:voice`) checks pairs of
   spots, for a site that lists them. With none listed it is as it
   was.
+- The guide was corrected the same day from two sites' plans, and
+  the pin here is the corrected one (the first was `ee5e0f0`: if you
+  took that, move again).
 
 **In the template's own files:** words only. `AGENTS.md`, "Voice": a
 rule (a voice made quieter is not made private), and a point under
@@ -57,7 +60,7 @@ and run `npm test`. There is no hurry, and nothing changes for your
 visitors when you do.
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#ee5e0f08f190e8eff7228ee3896886f4dbb94a37882e69a38fa956bcdb2acb13"
+npm install "git+https://github.com/gpjt/wwwad-core.git#a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
 npm test
