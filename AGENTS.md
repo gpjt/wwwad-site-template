@@ -318,8 +318,42 @@ played from files in `static/` or made in the page:
   headphones show low tones that no speaker did. Ask what they hear
   of each sound by name, the ones they cannot hear included: two
   sounds playing together are easily taken for one.
-- **Change one sound at a time**, and give the owner each change as
-  before and after.
+- **To balance several sounds against each other, give the owner a
+  slider for each, for a while.** When the place has more than one
+  sound of its own (wind, gulls and a band; footsteps, a choir and a
+  building that creaks), do not guess how loud each should be, and
+  do not go round after round of "a little quieter". Add a temporary
+  panel with one slider for each sound, each multiplying how loud
+  that one sound is, and each starting where your code now has it.
+  The owner walks the place with it and sets them by ear, on the
+  three kinds of device above, then tells you the numbers. You write
+  those into the code as the levels, and take the panel out or hide
+  it. **Suggest this yourself:** the owner may not think to ask.
+  Four sites made from this template set their mix this way in
+  December 2026, and their owner asked for it to be written here.
+  - Each slider works one part inside your sound. The whole still
+    goes through `background` and the `level` it is given, so the
+    loudspeaker and the menu's slider for the place's sound work as
+    they did. Do not put your sliders into the shared menu, and do
+    not change it.
+  - Show its number beside each slider, and give one button that
+    copies them all, so that none is misread on the way to you.
+  - Show the panel only when it is asked for (by something in the
+    address, say), so that the owner can use it on the deployed site
+    and on a phone, and no visitor meets it. Under test it is not
+    shown and changes nothing.
+  - Do not keep what the sliders were set to between visits. The
+    numbers belong in the code. A slider remembered in the owner's
+    browser would be applied on top of them afterwards, and the
+    owner would hear a mix that nobody else does.
+  - This is the balance among your own sounds. How loud they are
+    together beside people's voices comes after, and is the shared
+    menu's own two sliders and "Copy settings as JSON": "Voice",
+    below.
+- **Change the sound itself one sound at a time** (its pitch, its
+  rhythm, what it is made of), and give the owner each change as
+  before and after. Sliders settle how loud; they do not say whether
+  a sound is any good.
 - **A browser plays nothing before the visitor's first key, click or
   touch.** Start sound then. Under test, make none unless the test
   asks for it.

@@ -16,6 +16,24 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 26 December 2026, later: sliders for the owner to balance a place's sounds
+
+**Advice only. Nothing in the code or the pins has changed.**
+
+**In the template's own files:** words only. `AGENTS.md`, "Sound": a
+new point. When a place has several sounds of its own, give the
+owner a temporary slider for each, let them set the balance by ear
+while they walk the place, write the numbers they report into the
+code, and take the sliders away. Four sites made from this template
+set their mix this way, and their owner found it very useful and
+asked for it to be written down. The point says how to do it
+without touching the shared sound menu, and what not to remember
+between visits.
+
+**What to do in a copy:** if your place has more than one sound of
+its own, take that point into your own instructions, and suggest it
+to the owner the next time the balance comes up.
+
 ## 26 December 2026: a site may say what a wall does to a voice
 
 **New, and for a site that wants it. A site that does nothing sounds
