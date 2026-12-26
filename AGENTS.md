@@ -387,6 +387,12 @@ touch one.
 - **Nothing a microphone picks up is kept, logged or sent anywhere
   but to the people nearby.** Do not add code that records, measures
   or forwards it.
+- **A voice you make quieter or silent is not made private.** If
+  you tell the shared code about your walls ("What is yours to
+  change", below), the voice is still sent to every page within the
+  radius, and a page that is not ours could play it. Never say or
+  suggest to a visitor, in the page or in the place's own story,
+  that a wall, a door or a room keeps what they say from anyone.
 - **Do not change how the buttons and the menu behave**, and do not
   patch the shared files. If something about them seems wrong, tell
   the owner, and note it in `TEMPLATE-NOTES.md`.
@@ -398,9 +404,26 @@ touch one.
   distance is a straight line and knows nothing of walls or floors:
   someone in a room is heard by someone on its roof, or outside its
   wall, if they are that near. Tell the owner so when they choose a
-  radius for a place with rooms above or beside one another.
+  radius for a place with rooms above or beside one another, and
+  that the next point is what can be done about it.
   `fullWithin` in `src/85-sound.js` changes the first number, for a
   place whose visitors are usually further apart.
+- What a wall, a floor or a door does to a voice. The template has
+  none of this, and a place of open ground needs none. A place with
+  rooms may give `wwwadVoice`, in `src/85-sound.js`, a function
+  called `between`. It is asked about each voice being played, with
+  where the listener and the speaker are, and answers with up to six
+  numbers that make that one voice quieter, duller, centred or dry:
+  a wall, a floor, a shut door, a place with no air, a radio.
+  `node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
+  people", is the guide, with an example, what each number does,
+  and how soon a change is heard. Read all of it first: it is short.
+  The geometry is yours: which rooms there are, and whether a line
+  from one person to another crosses a wall, the shared code cannot
+  know. Raise it with the owner before you build it, since it
+  changes who hears whom, and **the numbers are the owner's, by
+  ear**, as the reverb's are: start from the guide's and say that
+  you cannot hear them. Do not make it the only sign of a wall.
 - How the place sounds, and how loud people's voices are in it:
   `SOUND_SETTINGS` at the top of `src/85-sound.js`. **You cannot hear
   it, so these numbers are the owner's.** They move the sliders in
@@ -451,7 +474,10 @@ spots in `voice` in `test/site.cjs` must still be on open floor,
 within the radius of each other, with nothing said there about which
 way is right that is no longer true. If "which side" fails after you
 changed the camera, `right` in `src/85-sound.js` is the place to
-look.
+look. If you have given the shared code a `between`, list pairs of
+spots as `between` under `voice` there, with what should be heard at
+each (the same distance through a wall and through its door, say),
+and the same test checks them: the guide, "Testing it in your site".
 
 **It cannot tell you how anything sounds, or that a real microphone
 works.** Say so to the owner, and ask them to try it:

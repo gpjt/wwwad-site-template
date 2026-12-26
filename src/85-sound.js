@@ -35,6 +35,7 @@ function bindSound() {
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
     tune: SOUND_SETTINGS,                                   // how this place sounds: the owner's numbers, at the top of this file
+    // A place whose walls, floors or doors should change a voice gives a function, `between`, here: AGENTS.md, "Voice".
     changed: (what) => { if (sound) sound.voiceChanged(what); },
     notice: (text) => { if (sound) sound.note(text); },
   });

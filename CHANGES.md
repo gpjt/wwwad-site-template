@@ -16,6 +16,68 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 26 December 2026: a site may say what a wall does to a voice
+
+**New, and for a site that wants it. A site that does nothing sounds
+exactly as it did.**
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`ee5e0f08f190e8eff7228ee3896886f4dbb94a37882e69a38fa956bcdb2acb13`;
+`wwwad-walk` is unchanged):
+
+- **A site may tell the voice code what lies between two people.**
+  Until now a voice was the same through a wall as through an open
+  door, and someone in a room was heard on its roof. A site may give
+  `wwwadVoice` a function, `between`, which is asked about each
+  voice being played and answers with up to six numbers that make
+  that one voice quieter, duller, centred or dry: a wall, a floor, a
+  shut door, a place with no air, a radio.
+  `node_modules/wwwad-core/docs/VOICE.md`, "What lies between two
+  people", is the guide.
+- It is in the listening page alone. The server, what is sent and
+  `place.json` have not changed. A voice a page silences is still
+  sent to it, and **it keeps nothing private**: no site may say or
+  suggest that it does.
+- Under "Advanced" in the sound menu, the line about the nearest
+  voice has changed its words a little, and tells the site's part
+  from distance's where a site has one.
+- `test/tools/voice.cjs` (your `npm run test:voice`) checks pairs of
+  spots, for a site that lists them. With none listed it is as it
+  was.
+
+**In the template's own files:** words only. `AGENTS.md`, "Voice": a
+rule (a voice made quieter is not made private), and a point under
+"What is yours to change" and a sentence under "Testing it" about
+`between`. A comment in `src/85-sound.js` and one in `test/site.cjs`
+say where each goes. The template's courtyard has no `between`.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`,
+and run `npm test`. There is no hurry, and nothing changes for your
+visitors when you do.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#ee5e0f08f190e8eff7228ee3896886f4dbb94a37882e69a38fa956bcdb2acb13"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+If your place has rooms, floors above one another or doors, tell
+the owner that this exists and ask whether they want it. If they do:
+
+1. Read the guide's section, all of it.
+2. Take the rule and the point from `AGENTS.md`, "Voice", here into
+   your own instructions.
+3. Give `wwwadVoice` a `between` in your `src/85-sound.js`. Which
+   rooms there are, and whether a wall lies between two points, is
+   your own code.
+4. List pairs of spots as `between` under `voice` in your
+   `test/site.cjs`, and run `npm run test:voice`.
+5. The numbers are the owner's, by ear, with a second person. Under
+   "Advanced" in the sound menu the line about the nearest voice
+   says what your function is doing to it while they listen.
+
 ## 23 December 2026: a microphone turned off and on is heard again
 
 **A fault in voice, in every site that has it. Worth taking at

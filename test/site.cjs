@@ -16,6 +16,8 @@ module.exports = {
   // Here the speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
   // A site that gives the sound controls a sound of its own (`background` in src/85-sound.js) adds `ownSound` here, and the
   // voice test then checks that sound under the controls too: the top of node_modules/wwwad-core/test/tools/voice.cjs says how.
+  // A site that tells the shared code what its walls do to a voice (`between` in src/85-sound.js) adds `between` here, a list
+  // of pairs of spots and what should be heard at each: the same place says how.
   voice: { speaker: { walk: [0.6, 3] }, listener: { walk: [1.0, 7.5] }, onRight: { walk: [1.0, 7.5], yaw: 90 }, onLeft: { walk: [1.0, 7.5], yaw: 270 }, phoneDensity: 2 },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
