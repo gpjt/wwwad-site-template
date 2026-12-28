@@ -37,6 +37,15 @@ function buildVisitors() {
   // owner's choice and are best kept.
   const worn = new Map();                                  // a visitor's id -> the mesh they are drawn with
   const wornMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });       // flat, so no normals are needed: the points move every frame
+  // The visitor's own figure, which they are shown while the You panel is open (v.self: `self: true`, below). The shared code
+  // stands it in front of them and knows nothing of walls, so it is drawn last of all and over everything: marked as
+  // see-through, which it is not, so that three.js leaves it until the rest is drawn, with what the rest left of how near
+  // things are wiped first, so that it still hides its own far side.
+  const ownMaterial = wornMaterial.clone(); ownMaterial.transparent = true;
+  const overAll = (mesh, order) => { mesh.renderOrder = 1e6 + order; if (!order) mesh.onBeforeRender = (renderer) => renderer.clearDepth(); mesh.matrixAutoUpdate = false; mesh.frustumCulled = false; return mesh; };
+  // And the courtyard's own figure, for a visitor who wears none: the same three shapes as everyone's, as meshes of their own,
+  // so that they too can be drawn over everything.
+  const ownPlain = meshes.map((mesh, i) => { const part = overAll(new THREE.Mesh(mesh.geometry, mesh.material.clone()), i); part.material.transparent = true; part.visible = false; scene.add(part); return part; });
   const inView = new THREE.Frustum(), viewMatrix = new THREE.Matrix4(), round = new THREE.Sphere();
   function wear(v) {
     const figure = v.avatar.figure, corners = wwwadAvatarCorners(figure), geometry = new THREE.BufferGeometry();
@@ -45,7 +54,8 @@ function buildVisitors() {
     for (let i = 0; i < corners.count; i++) { colour.setRGB(corners.colours[i * 3], corners.colours[i * 3 + 1], corners.colours[i * 3 + 2], THREE.SRGBColorSpace); colour.toArray(colours, i * 3); }      // the file's colours are as a screen shows them
     geometry.setAttribute('position', places); geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3));
     geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.6);       // a figure is at most 1 m wide, 2 m tall and 2 m long, about where it stands: this holds all of that
-    const mesh = new THREE.Mesh(geometry, wornMaterial);
+    const mesh = new THREE.Mesh(geometry, v.self ? ownMaterial : wornMaterial);
+    if (v.self) overAll(mesh, 0);
     mesh.matrixAutoUpdate = false; scene.add(mesh);
     return { mesh, corners, places, avatar: v.avatar };
   }
@@ -53,7 +63,7 @@ function buildVisitors() {
 
   drawVisitors = (list, dt = 0) => {
     const n = Math.min(list.length, VISITOR_MAX), kept = new Set();
-    let plain = 0;                                         // how many are drawn as this place's own figure
+    let plain = 0, ownIsPlain = false;                     // how many are drawn as this place's own figure, and whether the visitor's own is
     camera.updateMatrixWorld(); inView.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (let i = 0; i < n; i++) {
       const v = list[i];                                   // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
@@ -72,12 +82,14 @@ function buildVisitors() {
         }
       }
       M4.compose(at.set(v.x, v.y + v.bob, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(v.s, v.s * v.tall, v.s));
+      if (v.self) { for (const part of ownPlain) { part.matrix.copy(M4); part.matrixWorldNeedsUpdate = true; } ownPlain[0].material.color.set(v.colour); ownIsPlain = true; continue; }
       for (const mesh of meshes) mesh.setMatrixAt(plain, M4);
       bodies.setColorAt(plain, colour.set(v.colour));
       plain++;
     }
     for (const id of [...worn.keys()]) if (!kept.has(id)) takeOff(id);       // gone, or no longer wearing it
     for (const mesh of meshes) { mesh.count = plain; mesh.instanceMatrix.needsUpdate = true; }
+    for (const part of ownPlain) part.visible = ownIsPlain;
     if (plain) bodies.instanceColor.needsUpdate = true;
     return n;
   };
@@ -89,6 +101,7 @@ const net = wwwadVisitors({
   camera, view: canvas, headHeight: 1.9,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   draw: (list, dt) => drawVisitors(list, dt),
+  self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing

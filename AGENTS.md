@@ -253,15 +253,35 @@ goes, and everyone is drawn as the courtyard draws anyone.
 
 - **What a visitor does.** In the You panel there is a row: what
   they are wearing and how heavy it is ("Your avatar: walker.glb, 702
-  triangles", or "Your avatar: site default"), "Choose a file" and
-  "Take it off". A file chosen goes to this site's server at once,
-  which checks it, and the row says how heavy it is or why it was not
-  taken. They are seen in it when they press Change, as with a new
-  name or colour, and Cancel forgets it. Their browser keeps the
-  file, for this site, and sends it again by itself when the server
-  has forgotten it. They do not see their own figure yet: they see
-  everyone else's. What a visitor reads calls it an avatar; these
-  notes say "figure" for the thing you draw.
+  triangles", or "Your avatar: site default"), "Choose a file", "From
+  an address" and "Take it off". A file chosen goes to this site's
+  server at once, which checks it, and the row says how heavy it is
+  or why it was not taken. They are seen in it when they press
+  Change, as with a new name or colour, and Cancel forgets it. Their
+  browser keeps the file, for this site, and sends it again by
+  itself when the server has forgotten it. What a visitor reads
+  calls it an avatar; these notes say "figure" for the thing you
+  draw.
+- **A figure from an address.** "From an address" shows a box and a
+  "Fetch" button: the visitor's own page reads the file from where
+  they keep it, and then it is as a file from their device is. Only
+  `https`, and only from a host that lets other sites' pages read
+  from it. Your server is never told the address and asks nothing of
+  anywhere. Nothing of this is yours to build.
+- **Seeing themselves.** While the You panel is open, the list your
+  drawing is handed has one more in it: the visitor's own figure,
+  marked `v.self`, as the panel has it at that moment (the colour
+  picked and the avatar chosen, before Change), turning, and
+  standing, walking and running by turns. The shared code stands it
+  in the part of the view the panel leaves free and draws a frame
+  round it. This site asks for it with `self: true` where it calls
+  `wwwadVisitors`. **It is drawn over everything here**, walls
+  included, since the shared code does not know where a wall is:
+  see `ownMaterial`, `overAll` and `ownPlain` in
+  `src/80-visitors.js`. If your drawing does something to everyone
+  in the list (a light each, a count), decide what it does with
+  `v.self`. It is not in `net.visitors`, and nobody else is told of
+  it. To turn it off, take `self: true` out.
 - **What the server does.** It checks each file, keeps the figures it
   has taken in memory (at most a hundred, and none on disk), and
   serves each to the pages that are to draw it. A restart forgets
@@ -317,7 +337,9 @@ test figures, and writes `shots/avatars_standing.jpg`,
 `avatars_walking_from_the_side.jpg` and `avatars_two_without.jpg`.
 Its second part runs the real server: someone comes in wearing a
 figure (`shots/avatars_joined_up.jpg`), and a visitor puts one on
-through the You panel (`shots/avatars_you_panel.jpg`). **Look at
+through the You panel (`shots/avatars_you_panel.jpg` and
+`avatars_you_panel_phone.jpg`, in each of which the figure they have
+chosen should stand in its frame, clear of the panel). **Look at
 them** after any change to how figures are drawn, or to the panel:
 the checks count triangles and cannot tell a figure from a heap of
 them. `test/site.cjs` says where the four stand and where they are

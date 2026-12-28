@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#ddd4cc69b935719b7828cdd66e1f39f0a220a9b1aebcdc95da9cb3db71d901d8",
+    "wwwad-core": "github:gpjt/wwwad-core#2c21414615eb4a225007e58208665e4e8cc8a44c76d2efecc822bfff52cfac7c",
     "wwwad-walk": "github:gpjt/wwwad-walk#ebac33fb5d39432af8f8f3ebb7307d55f69c9043b2d042fd4851b2e76ba0da78"
   },
   "devDependencies": {

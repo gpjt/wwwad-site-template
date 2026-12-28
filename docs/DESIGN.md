@@ -103,6 +103,18 @@ checked.
   triangles" after a file was chosen through it. Headless Chromium.
   **No person has put a figure on in the template, on any device, and
   it has not been deployed with this.**
+- Seeing yourself, and an avatar from an address (28 December 2026):
+  `npm run test:avatar` passes and says the page shows the visitor
+  their own figure. Pictures looked at, in headless Chromium: the
+  chosen figure in its frame beside the panel on a desktop, above it
+  at a phone's width upright, and beside it at a phone's width on its
+  side; the courtyard's own figure in the frame, in the colour
+  picked; both of those a metre and a half from the south wall,
+  facing it, where each is drawn over the wall; and the address box
+  open, on a desktop and at a phone's width, with the words it gives
+  when a real host would not let the page read from it. **No person
+  has seen themselves or fetched a figure from an address in the
+  template, on any device.**
 - Figures of a visitor's own, the drawing (28 December 2026):
   `npm run test:avatar` passes, and its five pictures were looked at:
   the shared code's four test figures stand, walk and run in the

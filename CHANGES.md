@@ -16,6 +16,72 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 28 December 2026: seeing yourself, and an avatar from an address
+
+Two additions to figures of a visitor's own (the entry below, which
+comes first if your copy has not taken it). Neither changes the
+server, the protocol or `place.json`.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`2c21414615eb4a225007e58208665e4e8cc8a44c76d2efecc822bfff52cfac7c`;
+`wwwad-walk` is unchanged):
+
+- **An avatar from an address.** The row in the You panel has "From
+  an address": the visitor's own page reads the file from an `https`
+  address and sends it as it would a file from the device. **A copy
+  that takes avatars has this as soon as it moves its pin**, with
+  nothing to build.
+- **Seeing yourself.** A site that gives `wwwadVisitors` `self: true`
+  is handed the visitor's own figure to draw, while the You panel is
+  open, as one more in the list its `draw` already takes, marked
+  `v.self`. **Off unless asked for.**
+  `node_modules/wwwad-core/docs/AVATARS.md`, "Seeing yourself", is
+  the guide.
+- `test/tools/avatar.cjs` takes one more picture, at a phone's
+  width, and says whether the page shows the visitor their own
+  figure.
+
+**In the template's own files:** `src/80-visitors.js` gives
+`self: true`, and draws a visitor's own figure over everything, walls
+included (`ownMaterial`, `overAll`, `ownPlain`). `AGENTS.md`,
+"Figures of a visitor's own", has two new points.
+
+**What to do in a copy:**
+
+1. Move the pin of `wwwad-core` and run everything. The address box
+   is now there.
+
+   ```
+   npm install "git+https://github.com/gpjt/wwwad-core.git#2c21414615eb4a225007e58208665e4e8cc8a44c76d2efecc822bfff52cfac7c"
+   npm ci
+   uv sync --project node_modules/wwwad-core/server --no-dev
+   npm test
+   ```
+
+2. For seeing yourself, read the guide's section first. Then look at
+   what your drawing does with each entry of the list, and at your
+   `dress` if you have one (it is called for this entry too): a light
+   for each visitor, a figure drawn several times, anything counted.
+   Decide what each should do when `v.self` is true.
+3. Add `self: true` where you call `wwwadVisitors`.
+4. Decide about walls. The shared code stands the figure by the
+   screen and does not know where your walls are, so a wall nearer
+   than the figure hides it. Here it is drawn over everything: last,
+   and with what the scene left of how near things are wiped first.
+   That is three.js with ordinary materials; a site with shaders or
+   passes of its own must find its own way, or leave it hidden by
+   walls.
+5. `npm run test:avatar`, and look at `shots/avatars_you_panel.jpg`
+   and `shots/avatars_you_panel_phone.jpg`: the figure chosen stands
+   in its frame, clear of the panel, at both sizes. Then look for
+   yourself close to a wall, with an avatar on and with none.
+6. Take the two points from `AGENTS.md` here into your own
+   instructions.
+
+**Not tried by anyone yet:** either of these by a person, on a real
+device.
+
 ## 28 December 2026: figures of a visitor's own
 
 Someone who has joined in can bring a figure of their own, in a file,
