@@ -20,6 +20,10 @@ module.exports = {
   // of pairs of spots and what should be heard at each: the same place says how.
   voice: { speaker: { walk: [0.6, 3] }, listener: { walk: [1.0, 7.5] }, onRight: { walk: [1.0, 7.5], yaw: 90 }, onLeft: { walk: [1.0, 7.5], yaw: 270 }, phoneDensity: 2 },
 
+  // Figures of a visitor's own (the avatar test): the middle of a clear stretch of floor at least five metres wide, where
+  // four of them stand in a row, and a view from some five metres off that looks at them.
+  avatars: { at: [0, 0, 2.5], view: { walk: [0, 7.5], yaw: 0 } },
+
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [0, 6], named: ['terrace', [0, -7.5]] },
 

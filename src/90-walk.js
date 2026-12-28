@@ -103,7 +103,8 @@ function installDebug() {
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
     get voice() { return voice; }, get sound() { return sound; },       // voice chat and the sound controls (85-sound.js), for the voice test: read when asked for, so it does not matter that they are made after these hooks, if they are
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
-    drawVisitors: (list) => drawVisitors(list),              // for a picture with figures in it and no server
+    drawVisitors: (list, dt) => drawVisitors(list, dt),      // for a picture with figures in it and no server
+    avatar: (bytes) => wwwadAvatarBody(wwwadAvatarRead(new Uint8Array(bytes))),       // a figure of a visitor's own, for an entry of that list to wear ({ ..., speed, avatar }): the avatar test's
     // The files that arrive after the page (00-setup.js): settled when every one has come or been given up. The tools that
     // take pictures wait for this, so that a picture shows the same thing each time. It gives which came, in the order they
     // were asked for: [true] here, [false] if the one picture did not come.

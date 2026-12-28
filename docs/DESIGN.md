@@ -94,6 +94,16 @@ checked.
   in the template itself.** The same shared code is in use in two
   deployed sites, where people have talked through it on desktops, an
   Android phone and an iPhone.
+- Figures of a visitor's own (28 December 2026, a draft):
+  `npm run test:avatar` passes, and its five pictures were looked at:
+  the shared code's four test figures stand, walk and run in the
+  courtyard in flat colours, at the size they should be beside the
+  courtyard's own figure, and two who cannot wear theirs are drawn as
+  that figure. Headless Chromium, drawing in software, each picture a
+  still. **Nobody has seen one move in the template, on any device**,
+  and no real visitor can wear one: nothing sends a figure yet.
+  `npm run test:presence` still passes with the change to how people
+  are drawn.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 

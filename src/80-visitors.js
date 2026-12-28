@@ -9,6 +9,11 @@
 // way they face. All the figures are drawn as three instanced meshes, so
 // thirty people cost no more draw calls than one. Visitors are not colliders:
 // people walk through each other.
+//
+// A visitor may wear a figure of their own, from a file (wwwad-core's
+// docs/AVATARS.md). The shared code works out where its points are; this file
+// puts them in a mesh, in this place's manner: flat colours under the same two
+// lights as everything else. See "figures of a visitor's own" below.
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
@@ -23,16 +28,57 @@ function buildVisitors() {
   const M4 = new THREE.Matrix4(), turn = new THREE.Quaternion(), size = new THREE.Vector3(), at = new THREE.Vector3(), colour = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
   bodies.setColorAt(0, colour.set(0xffffff));              // so that the mesh has a colour for each figure from the start
   for (const mesh of meshes) { mesh.count = 0; mesh.frustumCulled = false; scene.add(mesh); }
-  drawVisitors = (list) => {
-    const n = Math.min(list.length, VISITOR_MAX);
+
+  // --- figures of a visitor's own -------------------------------------------------
+  // Someone wearing one has v.avatar, from the shared code: v.avatar.figure is what does not change (its triangles, and a
+  // colour for each part), and v.avatar.step(speed, dt) gives where every point is now, with its movements played to suit
+  // how fast they are going. Each wearer gets a mesh of their own, made when they are first drawn and thrown away when
+  // they go or take the figure off. Change the material to draw them in your place's manner; the figure's colours are its
+  // owner's choice and are best kept.
+  const worn = new Map();                                  // a visitor's id -> the mesh they are drawn with
+  const wornMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });       // flat, so no normals are needed: the points move every frame
+  const inView = new THREE.Frustum(), viewMatrix = new THREE.Matrix4(), round = new THREE.Sphere();
+  function wear(v) {
+    const figure = v.avatar.figure, corners = wwwadAvatarCorners(figure), geometry = new THREE.BufferGeometry();
+    const places = new THREE.BufferAttribute(new Float32Array(corners.count * 3), 3), colours = new Float32Array(corners.count * 3);
+    places.setUsage(THREE.DynamicDrawUsage);
+    for (let i = 0; i < corners.count; i++) { colour.setRGB(corners.colours[i * 3], corners.colours[i * 3 + 1], corners.colours[i * 3 + 2], THREE.SRGBColorSpace); colour.toArray(colours, i * 3); }      // the file's colours are as a screen shows them
+    geometry.setAttribute('position', places); geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+    geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 1.6);       // a figure is at most 1 m wide, 2 m tall and 2 m long, about where it stands: this holds all of that
+    const mesh = new THREE.Mesh(geometry, wornMaterial);
+    mesh.matrixAutoUpdate = false; scene.add(mesh);
+    return { mesh, corners, places, avatar: v.avatar };
+  }
+  function takeOff(id) { const w = worn.get(id); w.mesh.geometry.dispose(); scene.remove(w.mesh); worn.delete(id); }
+
+  drawVisitors = (list, dt = 0) => {
+    const n = Math.min(list.length, VISITOR_MAX), kept = new Set();
+    let plain = 0;                                         // how many are drawn as this place's own figure
+    camera.updateMatrixWorld(); inView.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (let i = 0; i < n; i++) {
       const v = list[i];                                   // v.colour has been through wwwadCleanColour: it is a plain #rrggbb and nothing else
+      if (v.avatar) {
+        // Nobody out of view is worked out: that is most of what a crowd costs. Their movement waits where it was.
+        if (!inView.intersectsSphere(round.set(at.set(v.x, v.y + 1, v.z), 1.6))) { const w = worn.get(v.id); if (w) { w.mesh.visible = false; kept.add(v.id); } continue; }
+        const points = v.avatar.step(v.speed, dt);         // null if the figure cannot be worked out: then they are drawn as anyone is
+        if (points) {
+          let w = worn.get(v.id);
+          if (w && w.avatar !== v.avatar) { takeOff(v.id); w = null; }       // they have changed into another figure
+          if (!w) worn.set(v.id, w = wear(v));
+          w.corners.lay(points, w.places.array); w.places.needsUpdate = true;
+          w.mesh.matrix.compose(at.set(v.x, v.y, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(1, 1, 1));       // not scaled by s and tall: it is already the size it is allowed
+          w.mesh.matrixWorldNeedsUpdate = true; w.mesh.visible = true; kept.add(v.id);
+          continue;
+        }
+      }
       M4.compose(at.set(v.x, v.y + v.bob, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(v.s, v.s * v.tall, v.s));
-      for (const mesh of meshes) mesh.setMatrixAt(i, M4);
-      bodies.setColorAt(i, colour.set(v.colour));
+      for (const mesh of meshes) mesh.setMatrixAt(plain, M4);
+      bodies.setColorAt(plain, colour.set(v.colour));
+      plain++;
     }
-    for (const mesh of meshes) { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; }
-    if (n) bodies.instanceColor.needsUpdate = true;
+    for (const id of [...worn.keys()]) if (!kept.has(id)) takeOff(id);       // gone, or no longer wearing it
+    for (const mesh of meshes) { mesh.count = plain; mesh.instanceMatrix.needsUpdate = true; }
+    if (plain) bodies.instanceColor.needsUpdate = true;
     return n;
   };
 }
@@ -42,7 +88,7 @@ const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
   camera, view: canvas, headHeight: 1.9,                   // names go this far above a figure's feet
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
-  draw: (list) => drawVisitors(list),
+  draw: (list, dt) => drawVisitors(list, dt),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing

@@ -166,6 +166,7 @@ npm run test:pictures    # the picture in the doorway: there when its file comes
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
+npm run test:avatar      # figures of a visitor's own, drawn here: pictures to look at, and checks (a draft: see "Figures of a visitor's own")
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
@@ -239,6 +240,55 @@ stands, the way it faces in radians, its size, and its colour.
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
 A line at the top gives `x, y, z yaw degrees`.
+
+## Figures of a visitor's own
+
+**A draft.** A visitor will be able to bring a figure of their own, in
+a file, and be seen in it in every site. Most of that is not built:
+nothing yet sends a file anywhere, so nobody visiting your site wears
+one, and what follows will change when the rest is decided. What is
+here is the part a site owns, which is how such a figure is drawn.
+`node_modules/wwwad-core/docs/AVATARS.md` has the whole of it.
+
+- **What the shared code does.** It reads the figure, picks its
+  movement from how fast its wearer is going (standing, walking,
+  running), plays it so that the feet keep step with the ground, and
+  works out where every point of the figure is, each frame. It puts
+  the wearer's name over the figure's own top.
+- **What this site does**, in `src/80-visitors.js`: someone wearing
+  one has `v.avatar`. The site asks it for the points
+  (`v.avatar.step(v.speed, dt)`), puts them in a mesh of that
+  wearer's own, and stands the mesh where they are, turned the way
+  they face. Everyone else is drawn as before. If the points come
+  back `null` the figure could not be worked out, and that person is
+  drawn as anyone is.
+- **What is yours to change:** the material. Here it is flat colours
+  under the place's two lights. A place drawn in ink, or in fog, or
+  lit from below, should draw these figures in its own manner too:
+  that is the point of handing a site the numbers and not a finished
+  picture. Keep the figure's colours unless your manner has none: they
+  are its owner's choice.
+- **What is not yours to change:** the figure's size and shape. It
+  arrives at the size it is allowed (at most a metre wide, two tall
+  and two long). Do not scale it, and not by `v.s` and `v.tall`
+  either, which are for your own figures.
+- **Do not work out figures nobody can see.** The points of someone
+  outside the camera's view are not asked for here, and that is most
+  of what a crowd costs. Keep that if you rewrite the drawing.
+- **A figure is a stranger's choice of shape and colours, and nothing
+  else.** It carries no text and no pictures, and the numbers have
+  been checked twice, by the site's server and in the page. A
+  wearer's name is still untrusted text, as ever.
+
+To see them: `npm run test:avatar` stands four made-up visitors in
+the courtyard, wearing the shared code's four test figures, and
+writes `shots/avatars_standing.jpg`, `avatars_walking.jpg`,
+`avatars_running.jpg`, `avatars_walking_from_the_side.jpg` and
+`avatars_two_without.jpg`. **Look at them** after any change to how
+figures are drawn: the checks count triangles and cannot tell a
+figure from a heap of them. `test/site.cjs` says where the four
+stand and where they are seen from (`avatars`): move those if your
+place has no clear floor there.
 
 ## Pictures, models and sounds
 
@@ -573,8 +623,9 @@ uses what an earlier one defines.
 - `src/40-scene.js` **the place itself. Start here.**
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
-- `src/80-visitors.js` how other people are drawn, and the join to the
-  shared visitors code.
+- `src/80-visitors.js` how other people are drawn, both as this
+  place's own figure and in a figure of their own ("Figures of a
+  visitor's own", above), and the join to the shared visitors code.
 - `src/85-sound.js` the join to the shared voice chat and sound
   controls ("Voice", above).
 - `src/90-walk.js` the places, the join to the walking library, the

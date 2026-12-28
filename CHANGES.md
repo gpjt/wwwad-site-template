@@ -16,6 +16,33 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 28 December 2026: a draft of drawing a visitor's own figure
+
+**A draft. Nothing for an earlier copy to take yet.** Visitors are
+to be able to bring a figure of their own in a file and be seen in it
+in every site. Nothing sends such a file yet, so no visitor wears
+one, and the steps for an earlier copy will be written here when
+that is built and decided. This entry says only what has appeared in
+the template, so that nobody is surprised by it.
+
+**In the template's own files:** `src/80-visitors.js` draws a visitor
+who has `v.avatar` as their own figure, a mesh in flat colours, and
+everyone else as before; `build.mjs` puts the shared
+`wwwad-avatar.js` in the page; `src/90-walk.js` has two hooks for the
+test; `test/site.cjs` says where the test's four figures stand
+(`avatars`); `package.json` has `npm run test:avatar`, which is part
+of `npm test`; `AGENTS.md` has a section, "Figures of a visitor's
+own".
+
+**In the shared code** (`wwwad-core` at the commit in `package.json`
+here,
+`36698c1e4c4650e25e2c4a88863a3b50a59429094c9231026f7c11bc783836ba`;
+`wwwad-walk` is unchanged): the page's side of avatars and a test of a
+site's drawing, both drafts (`node_modules/wwwad-core/docs/AVATARS.md`).
+The visitors code now hands a site's `draw` a second thing, the
+seconds since the last frame, and each visitor has `avatar`, which
+is `null`. A site that uses neither is not changed by them.
+
 ## 26 December 2026, later: sliders for the owner to balance a place's sounds
 
 **Advice only. Nothing in the code or the pins has changed.**
