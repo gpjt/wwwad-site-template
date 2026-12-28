@@ -166,7 +166,7 @@ npm run test:pictures    # the picture in the doorway: there when its file comes
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
-npm run test:avatar      # figures of a visitor's own, drawn here: pictures to look at, and checks (a draft: see "Figures of a visitor's own")
+npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fetched and put on against the real server. Pictures to look at, and checks
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
@@ -243,52 +243,86 @@ A line at the top gives `x, y, z yaw degrees`.
 
 ## Figures of a visitor's own
 
-**A draft.** A visitor will be able to bring a figure of their own, in
-a file, and be seen in it in every site. Most of that is not built:
-nothing yet sends a file anywhere, so nobody visiting your site wears
-one, and what follows will change when the rest is decided. What is
-here is the part a site owns, which is how such a figure is drawn.
-`node_modules/wwwad-core/docs/AVATARS.md` has the whole of it.
+Someone who has joined in may bring a figure of their own, in a file,
+and be seen in it here and in every site that takes them.
+`node_modules/wwwad-core/docs/AVATARS.md` has the whole of it: what a
+file must be, the limits, and what is known against it. This site
+takes them: `place.json` says `"avatars": true`. **To turn them off,
+take that line out** and update the site: the row in the You panel
+goes, and everyone is drawn as the courtyard draws anyone.
 
-- **What the shared code does.** It reads the figure, picks its
-  movement from how fast its wearer is going (standing, walking,
+- **What a visitor does.** In the You panel there is a row: what
+  they are wearing and how heavy it is ("Your avatar: walker.glb, 702
+  triangles", or "Your avatar: site default"), "Choose a file" and
+  "Take it off". A file chosen goes to this site's server at once,
+  which checks it, and the row says how heavy it is or why it was not
+  taken. They are seen in it when they press Change, as with a new
+  name or colour, and Cancel forgets it. Their browser keeps the
+  file, for this site, and sends it again by itself when the server
+  has forgotten it. They do not see their own figure yet: they see
+  everyone else's. What a visitor reads calls it an avatar; these
+  notes say "figure" for the thing you draw.
+- **What the server does.** It checks each file, keeps the figures it
+  has taken in memory (at most a hundred, and none on disk), and
+  serves each to the pages that are to draw it. A restart forgets
+  them all, and the pages send them again. Only people who have
+  joined in, and bots the owner has let in, can send one: five
+  straight away, then one every thirty seconds.
+- **What the shared code does in the page.** It learns from the
+  server who wears what, fetches each figure, checks it again, picks
+  its movement from how fast its wearer is going (standing, walking,
   running), plays it so that the feet keep step with the ground, and
   works out where every point of the figure is, each frame. It puts
-  the wearer's name over the figure's own top.
+  the wearer's name over the figure's own top. It makes the row in
+  the You panel.
 - **What this site does**, in `src/80-visitors.js`: someone wearing
   one has `v.avatar`. The site asks it for the points
   (`v.avatar.step(v.speed, dt)`), puts them in a mesh of that
   wearer's own, and stands the mesh where they are, turned the way
   they face. Everyone else is drawn as before. If the points come
   back `null` the figure could not be worked out, and that person is
-  drawn as anyone is.
+  drawn as anyone is. `v.avatar` is `null` for the first moments
+  after someone arrives, while their figure is fetched: they are
+  drawn as anyone is until it comes, and then change.
 - **What is yours to change:** the material. Here it is flat colours
   under the place's two lights. A place drawn in ink, or in fog, or
   lit from below, should draw these figures in its own manner too:
   that is the point of handing a site the numbers and not a finished
   picture. Keep the figure's colours unless your manner has none: they
-  are its owner's choice.
+  are its owner's choice. The row in the You panel takes its buttons'
+  looks from the class the chat's buttons have here (`chip`).
 - **What is not yours to change:** the figure's size and shape. It
   arrives at the size it is allowed (at most a metre wide, two tall
   and two long). Do not scale it, and not by `v.s` and `v.tall`
   either, which are for your own figures.
 - **Do not work out figures nobody can see.** The points of someone
   outside the camera's view are not asked for here, and that is most
-  of what a crowd costs. Keep that if you rewrite the drawing.
+  of what a crowd costs. Keep that if you rewrite the drawing. Nothing
+  limits how many are drawn.
 - **A figure is a stranger's choice of shape and colours, and nothing
   else.** It carries no text and no pictures, and the numbers have
   been checked twice, by the site's server and in the page. A
-  wearer's name is still untrusted text, as ever.
+  wearer's name is still untrusted text, as ever, and so is the name
+  of a file and anything the server says of one: the shared code
+  shows those as text.
+- **A figure is not private.** Who wears which is told only to people
+  who have joined in. But the server gives a figure to anyone who
+  asks for it by its address, signed in or not, and the address is
+  made from the file. Do not tell a visitor otherwise.
 
-To see them: `npm run test:avatar` stands four made-up visitors in
-the courtyard, wearing the shared code's four test figures, and
-writes `shots/avatars_standing.jpg`, `avatars_walking.jpg`,
-`avatars_running.jpg`, `avatars_walking_from_the_side.jpg` and
-`avatars_two_without.jpg`. **Look at them** after any change to how
-figures are drawn: the checks count triangles and cannot tell a
-figure from a heap of them. `test/site.cjs` says where the four
-stand and where they are seen from (`avatars`): move those if your
-place has no clear floor there.
+To see them: `npm run test:avatar`. Its first part stands four
+made-up visitors in the courtyard, wearing the shared code's four
+test figures, and writes `shots/avatars_standing.jpg`,
+`avatars_walking.jpg`, `avatars_running.jpg`,
+`avatars_walking_from_the_side.jpg` and `avatars_two_without.jpg`.
+Its second part runs the real server: someone comes in wearing a
+figure (`shots/avatars_joined_up.jpg`), and a visitor puts one on
+through the You panel (`shots/avatars_you_panel.jpg`). **Look at
+them** after any change to how figures are drawn, or to the panel:
+the checks count triangles and cannot tell a figure from a heap of
+them. `test/site.cjs` says where the four stand and where they are
+seen from (`avatars`): move those if your place has no clear floor
+there.
 
 ## Pictures, models and sounds
 

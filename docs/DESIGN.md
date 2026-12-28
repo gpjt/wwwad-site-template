@@ -94,14 +94,22 @@ checked.
   in the template itself.** The same shared code is in use in two
   deployed sites, where people have talked through it on desktops, an
   Android phone and an iPhone.
-- Figures of a visitor's own (28 December 2026, a draft):
+- Figures of a visitor's own, joined up (28 December 2026): the
+  place file turns them on, and `npm run test:avatar` has a second
+  part against the real server. It passes, and its two pictures were
+  looked at: someone who sent a file and came in wearing it stands in
+  the courtyard in his own figure with his name over its head, and
+  the You panel has its row, reading "Your avatar: cat.glb, 722
+  triangles" after a file was chosen through it. Headless Chromium.
+  **No person has put a figure on in the template, on any device, and
+  it has not been deployed with this.**
+- Figures of a visitor's own, the drawing (28 December 2026):
   `npm run test:avatar` passes, and its five pictures were looked at:
   the shared code's four test figures stand, walk and run in the
   courtyard in flat colours, at the size they should be beside the
   courtyard's own figure, and two who cannot wear theirs are drawn as
   that figure. Headless Chromium, drawing in software, each picture a
-  still. **Nobody has seen one move in the template, on any device**,
-  and no real visitor can wear one: nothing sends a figure yet.
+  still. **Nobody has seen one move in the template, on any device.**
   `npm run test:presence` still passes with the change to how people
   are drawn.
 - Nothing here has been tried on a real phone or a real graphics card

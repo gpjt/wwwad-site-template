@@ -380,6 +380,16 @@ the site; that need not be PythonAnywhere.
   in one. If it does not work, or you would rather not carry it, take
   `"voice"` out of `place.json`: the buttons go and nothing else
   changes.
+- **Whether figures of a visitor's own work here.** Nobody has tried
+  them on PythonAnywhere. Sending one needs a WebSocket at `/avatar`,
+  like voice's, and the figures the server has taken are kept in its
+  memory: ordinary ones are a tenth of a megabyte each or less, the
+  largest about a megabyte, and it keeps at most a hundred. Checking
+  a file is up to six seconds of the processor. To try it: joined
+  in, press You, and choose a file
+  (`node_modules/wwwad-core/test/avatars/walker.glb` is one). If it
+  does not work, or you would rather not carry it, take `"avatars"`
+  out of `place.json`: the row goes and nothing else changes.
 - Whether files beside the page reach visitors here at all: nobody has
   yet run a site with one on PythonAnywhere. Step 7's check is how to
   find out.

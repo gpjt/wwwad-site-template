@@ -16,7 +16,97 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 28 December 2026: figures of a visitor's own
+
+Someone who has joined in can bring a figure of their own, in a file,
+and be seen in it in every site that takes them. They choose the file
+in the You panel; the site's server checks it; everyone else who has
+joined in sees them in it. **Nothing changes in a copy until its
+place file says so**, so there is no hurry, and moving the pins alone
+changes nothing for your visitors.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`ddd4cc69b935719b7828cdd66e1f39f0a220a9b1aebcdc95da9cb3db71d901d8`;
+`wwwad-walk` is unchanged):
+
+- The whole of it: the server takes a file, checks it, keeps what it
+  makes of it in memory and serves it; the protocol says who wears
+  what; the visitors code fetches each figure, hands it to the site's
+  `draw` as `v.avatar`, and makes the row in the You panel.
+  `node_modules/wwwad-core/docs/AVATARS.md` is the guide.
+- `draw` is handed a second thing, the seconds since the last frame.
+- `test/tools/avatar.cjs` (your `npm run test:avatar`, once you have
+  it) tests a site's drawing and that the site is joined up.
+
+**In the template's own files:** `place.json` says `"avatars": true`.
+`src/80-visitors.js` draws a visitor who has `v.avatar` as their own
+figure, a mesh in flat colours, and everyone else as before.
+`build.mjs` puts the shared `wwwad-avatar.js` in the page.
+`src/90-walk.js` has two hooks for the test. `test/site.cjs` says
+where the test's figures stand (`avatars`). `package.json` has `npm
+run test:avatar`, which is part of `npm test`. `AGENTS.md` has a
+section, "Figures of a visitor's own", and `docs/DEPLOY.md` and
+`docs/PYTHONANYWHERE.md` each say what it asks of a machine.
+
+**What to do in a copy.** First ask the owner whether they want it:
+it lets the people on their list put shapes of their own choosing
+into the place. If they do:
+
+1. Move the pin of `wwwad-core`, and see that everything still
+   passes. Nothing has changed for visitors yet.
+
+   ```
+   npm install "git+https://github.com/gpjt/wwwad-core.git#ddd4cc69b935719b7828cdd66e1f39f0a220a9b1aebcdc95da9cb3db71d901d8"
+   npm ci
+   uv sync --project node_modules/wwwad-core/server --no-dev
+   npm test
+   ```
+
+2. Read `node_modules/wwwad-core/docs/AVATARS.md`, "How a site draws
+   one", and `AGENTS.md` here, "Figures of a visitor's own". Take
+   that section into your own instructions.
+3. In `build.mjs`, add `wwwad-avatar.js` to the shared files that go
+   into the page, beside `wwwad-icons.js`.
+4. In your own drawing of visitors (`src/80-visitors.js` here), take
+   the seconds since the last frame as `draw`'s second argument, and
+   draw whoever has `v.avatar` from `v.avatar.step(v.speed, dt)`. The
+   block under "figures of a visitor's own" here, and the branch for
+   `v.avatar` in `drawVisitors`, are the worked example: a mesh for
+   each wearer, thrown away when they go, and nobody worked out who
+   is outside the camera's view. **Draw them in your place's own
+   manner**: change the material, keep the figure's size and its
+   colours. Someone's `v.avatar` is `null` when they arrive and
+   appears a moment later, so do not decide once how a visitor is
+   drawn.
+5. Add the two test hooks to your `window.__dbg` (`drawVisitors` and
+   `avatar`, in `src/90-walk.js` here), `avatars` to your
+   `test/site.cjs` (a clear stretch of floor and a view of it), and
+   `test:avatar` to `package.json`, in `test` as well.
+6. `npm run test:avatar`. Its first part should pass: look at the
+   five pictures it writes. Its second part fails at "the place
+   takes avatars", which is the next step.
+7. Add `"avatars": true` to your `place.json`. This is what turns it
+   on, so do it last. Run `npm run test:avatar` again and look at
+   `shots/avatars_joined_up.jpg` and `shots/avatars_you_panel.jpg`:
+   the row in the You panel takes its looks from your page, and may
+   want a rule or two of your own (`.wwwad-who-figure`).
+8. Deploy by your ordinary update. With nginx set up as
+   `docs/DEPLOY.md` here has it, nothing changes there; that guide
+   and `docs/PYTHONANYWHERE.md` each have a short part on what this
+   asks of a machine, to take into your own. Then try it as a
+   person: joined in, press You, choose a file
+   (`node_modules/wwwad-core/test/avatars/walker.glb` is one), press
+   Change, and have a second person say what they see.
+
+**Not tried by anyone yet:** a figure from a modelling program, any
+of it behind nginx or on PythonAnywhere, and a person putting one on
+from a real device. To turn it off again, take the line out of
+`place.json` and update.
+
 ## 28 December 2026: a draft of drawing a visitor's own figure
+
+(Overtaken the same day by the entry above, which has the steps.)
 
 **A draft. Nothing for an earlier copy to take yet.** Visitors are
 to be able to bring a figure of their own in a file and be seen in it

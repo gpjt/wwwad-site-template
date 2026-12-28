@@ -578,6 +578,50 @@ browser and the site's server, and `/voice` not being passed on as a
 WebSocket is the first thing to suspect. If it stays open, the
 trouble is in the page.
 
+## Figures of a visitor's own
+
+The site lets someone who has joined in bring a figure of their own,
+in a file, and be seen in it: `place.json` says `"avatars": true`.
+wwwad-core's `docs/AVATARS.md` (`node_modules/wwwad-core/docs/AVATARS.md`)
+has what a file must be and what the server does with one. To turn it
+off, take that line out of `place.json` in the repository and update.
+
+What it asks of the machine:
+
+- **Nothing of nginx.** A page sends a file on a WebSocket at
+  `/avatar`, and fetches figures from addresses under `/avatar/`.
+  `location /` in this site's nginx file covers both. (Not yet tried
+  behind nginx by anyone, as of 28 December 2026.)
+- **Nothing on disk.** The figures the server has taken are kept in
+  its memory, at most a hundred. A hundred of the largest a file may
+  make would be about a hundred megabytes; ordinary ones are a tenth
+  of a megabyte each or less. Restarting the service forgets them
+  all, and each wearer's page sends its file again by itself, so for
+  a few seconds after a restart people are drawn as the place draws
+  anyone.
+- **Some work for the processor**: checking a file takes from a few
+  thousandths of a second to six seconds, at which the server gives
+  up on it. Only people on the site's list, and its bots, can send
+  one, and each only five at once and then one every thirty seconds.
+
+After a restart the service's log should say so:
+
+```
+sudo journalctl -u courtyard -n 30 --no-pager | grep -i figures
+```
+
+It should read `figures of a visitor's own are taken: at most 100
+held at once, in memory`. Then, signed in and joined in, press You:
+there should be a row that says "Your avatar: site default", with
+"Choose a file". A file to try is
+`node_modules/wwwad-core/test/avatars/walker.glb`, copied to the
+device: choose it, and the row should say "Your avatar: walker.glb,
+702 triangles". Press Change. A second person, joined in, should see
+the first in it.
+
+A figure is not private: the server gives it to anyone who asks for
+it by its address.
+
 ## Bots
 
 A bot is a separate program that joins in as a visitor: a character
