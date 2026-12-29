@@ -261,15 +261,19 @@ goes, and everyone is drawn as the courtyard draws anyone.
   browser keeps the file, for this site, and sends it again by
   itself when the server has forgotten it. What a visitor reads
   calls it an avatar; these notes say "figure" for the thing you
-  draw.
+  draw. **The box for joining in is the same panel**, with the same
+  row: someone who has signed in chooses a figure there, sees it,
+  and is in it from the moment they press "Join in".
 - **A figure from an address.** "From an address" shows a box and a
   "Fetch" button: the visitor's own page reads the file from where
   they keep it, and then it is as a file from their device is. Only
   `https`, and only from a host that lets other sites' pages read
   from it. Your server is never told the address and asks nothing of
   anywhere. Nothing of this is yours to build.
-- **Seeing themselves.** While the You panel is open, the list your
-  drawing is handed has one more in it: the visitor's own figure,
+- **Seeing themselves.** While the You panel is open, or the box
+  for joining in, the list your drawing is handed has one more in
+  it (so your drawing must not wait for the visitor to have joined
+  in): the visitor's own figure,
   marked `v.self`, as the panel has it at that moment (the colour
   picked and the avatar chosen, before Change), turning, and
   standing, walking and running by turns. The shared code stands it

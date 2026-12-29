@@ -16,6 +16,49 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 29 December 2026, later still: joining in with an avatar
+
+The box for joining in is now the You panel: the same avatar row,
+the same frame with the visitor's own figure in it, and "Join in"
+where the other says "Change". Before this it could only say what
+the browser remembered. It took a change to the protocol (the
+project's decision 34), all of it in the shared code. Nothing in the
+template's own files but the pin and two sentences in `AGENTS.md`.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`081245f3389a3fadb7be25245be6d289a71475a374a7db79b54504664c8f36d5`;
+`wwwad-walk` is unchanged):
+
+- **The server tells every page that the site takes avatars**, as
+  the page connects, and **takes a file from anyone who has signed
+  in**, joined in or not. Someone not signed in can still send
+  nothing.
+- **A figure chosen in the box for joining in** is checked at once,
+  shown in the frame, and worn from the moment of joining in. A
+  figure the browser remembers and the server has forgotten is sent
+  as the box opens.
+- **The tick for showing a position** is in the box for joining in
+  too, and its second button says "Cancel" there as well.
+- **The cursor goes to the name box** only for someone who has
+  given no name in this browser. Anyone else has the keys on the
+  main button, so that a phone's keyboard does not cover their
+  figure.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`, and
+run `npm test`. **The server and the page go together**: update the
+deployed site whole, and restart its server. If your place draws the
+visitor's own figure (`self: true`), look at the box for joining in
+once: your drawing is now handed that figure before the visitor has
+joined in, and must not wait for them to have.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#081245f3389a3fadb7be25245be6d289a71475a374a7db79b54504664c8f36d5"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 29 December 2026, later: the You panel on a phone
 
 Three cures in the shared code, from a second trial in the palace
