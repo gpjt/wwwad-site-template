@@ -16,6 +16,35 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 29 December 2026, later: the You panel on a phone
+
+Three cures in the shared code, from a second trial in the palace
+on a phone. Nothing in the template's own files but the pin.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`309d04835c43216ef9a0d175d7dc2f430ee99c52b149f95f86189f248fe89d7a`;
+`wwwad-walk` is unchanged):
+
+- **The box for an address stays open** when a phone lets go of
+  the connection, as it may while the visitor is in another app
+  copying one. The You panel no longer blinks out and back then,
+  either.
+- **The frame round a visitor's own figure keeps above a phone's
+  keyboard**, or is left out where the keyboard leaves it no room.
+- **Pressing You no longer brings the keyboard up.** The name box
+  takes the cursor only for someone joining in.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`, and
+run `npm test`.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#309d04835c43216ef9a0d175d7dc2f430ee99c52b149f95f86189f248fe89d7a"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 29 December 2026: what the first person to wear one found
 
 Giles put a figure on in the palace, the first deployed site with
