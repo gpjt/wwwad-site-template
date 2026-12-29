@@ -16,6 +16,71 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 29 December 2026: what the first person to wear one found
+
+Giles put a figure on in the palace, the first deployed site with
+avatars, on a desktop and a phone. It worked. Four things came of
+it.
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`2aed125570f92cd12e3aca122fc0fb56306948f147dd84663daa921c53b32aac`;
+`wwwad-walk` is unchanged):
+
+- **A lost connection no longer shuts the You panel.** On a phone,
+  the panel was found shut on coming back from the file chooser,
+  and the file not worn. A phone may let go of its connection while
+  another app is in front, and that shut the panel and forgot the
+  file. Now the panel stays as it is, and a file chosen while the
+  connection is down waits for it. (The likely cause, not a proven
+  one.)
+- **The box for joining in says what will be worn**, where the
+  browser remembers a figure: "Your avatar: cat.glb, 722
+  triangles", with "Take it off". Until now someone joining in was
+  drawn in a remembered figure without a word.
+- **The frame round a visitor's own figure is thicker**, and is
+  yours to dress: an element with the class `wwwad-self`. A border
+  of your own on it may be as wide as you like, since the figure is
+  fitted to what the border leaves.
+- **`v.square`**, on the visitor's own entry: the four corners, in
+  the place, of the square inside that frame, for drawing something
+  behind the figure.
+
+**In the template's own files:** `src/80-visitors.js` washes out the
+scene inside the frame, with a pale sheet across `v.square`, so that
+the figure reads as a picture of the visitor and not as someone
+standing in the courtyard.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`, and
+run `npm test`. That is all the first three need.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#2aed125570f92cd12e3aca122fc0fb56306948f147dd84663daa921c53b32aac"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+Then, if you want them, two things by hand:
+
+1. **The wash.** In your drawing, beside where you made the
+   visitor's own figure draw over everything, make the sheet (find
+   `const wash` in this template's `src/80-visitors.js`: three
+   lines). In your `drawVisitors`, note `v.square` when you meet
+   `v.self`, and after the loop show the sheet and put its four
+   corners there, or hide it (find `framed` in the same file: four
+   lines). Give it a colour that suits your place. If your figures
+   are on a layer of their own, put the sheet on it too.
+2. **A frame in keeping with your place**, in `src/page.html`'s
+   styles: a rule for `.wwwad-self` with a border of your own (the
+   palace's is a gilt picture frame, drawn as a small SVG picture
+   and stretched round with `border-image`). Give it no background:
+   the figure is drawn in the view underneath, and would be
+   covered.
+
+Look at `shots/avatars_you_panel.jpg` and
+`shots/avatars_you_panel_phone.jpg` after either.
+
 ## 28 December 2026, later: what Blender and the first site found
 
 Two cures in the shared code, and a correction to the steps below.

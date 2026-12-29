@@ -277,7 +277,17 @@ goes, and everyone is drawn as the courtyard draws anyone.
   round it. This site asks for it with `self: true` where it calls
   `wwwadVisitors`. It takes your own figure to be as tall as
   `headHeight`, where its name goes: if you change the figure, keep
-  that true, or it will stand out of its frame. **It is drawn over
+  that true, or it will stand out of its frame. **The frame is yours
+  to dress**, in `src/page.html`'s styles: it is an element with the
+  class `wwwad-self`, a plain pale line as it comes, and a border of
+  your own on it, as wide as you like, makes it a picture frame or
+  carved stone or whatever suits your place (wwwad-core's
+  `docs/AVATARS.md`, "Seeing yourself"). Give it no background: the
+  figure is drawn underneath and would be covered. **The scene
+  inside the frame is washed out** by a pale sheet behind the
+  figure (`wash` in `src/80-visitors.js`, laid across `v.square`,
+  which the shared code gives): change its colour to suit, and keep
+  it drawn just before the figure. **It is drawn over
   everything here**, walls included, since the shared code does not
   know where a wall is:
   see `ownMaterial`, `overAll` and `ownPlain` in
