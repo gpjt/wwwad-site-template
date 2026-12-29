@@ -275,8 +275,11 @@ goes, and everyone is drawn as the courtyard draws anyone.
   standing, walking and running by turns. The shared code stands it
   in the part of the view the panel leaves free and draws a frame
   round it. This site asks for it with `self: true` where it calls
-  `wwwadVisitors`. **It is drawn over everything here**, walls
-  included, since the shared code does not know where a wall is:
+  `wwwadVisitors`. It takes your own figure to be as tall as
+  `headHeight`, where its name goes: if you change the figure, keep
+  that true, or it will stand out of its frame. **It is drawn over
+  everything here**, walls included, since the shared code does not
+  know where a wall is:
   see `ownMaterial`, `overAll` and `ownPlain` in
   `src/80-visitors.js`. If your drawing does something to everyone
   in the list (a light each, a count), decide what it does with

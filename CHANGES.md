@@ -16,6 +16,53 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 28 December 2026, later: what Blender and the first site found
+
+Two cures in the shared code, and a correction to the steps below.
+Found by putting a figure made in Blender through the reader, and by
+the first site to follow the two entries below (the palace).
+
+**In the shared libraries** (`wwwad-core` at the commit in
+`package.json` here,
+`e6f24ec11bf3a8a054a2569eb2e29256358ba954946c1e38013998b59bca5f7e`;
+`wwwad-walk` is unchanged):
+
+- **A movement begins at its first key.** Blender numbers its frames
+  from one, so every key it writes is a frame late, and a walk
+  played round and round stood still for that frame at every turn.
+  The server's reader now slides each movement back to its first
+  key. Only the server changes: figures it already holds are
+  forgotten when it is restarted, as ever, and sent again.
+- **A figure made in Blender has been through the reader**, exported
+  as Blender comes, and was taken.
+  `node_modules/wwwad-core/docs/AVATARS.md`, "A figure from Blender",
+  says what someone making one is to do.
+- **A site's own figure taller than two metres fits its frame.**
+  When a visitor is shown their own figure, the frame took a site's
+  figure to be no taller than a figure from a file may be. Someone
+  under a parasol stood out of the top of it. The frame now takes in
+  a site's figure up to where its name goes (`headHeight`). A site
+  whose `headHeight` is two metres or less sees no change.
+
+**In the template's own files:** nothing but the pin and these words.
+
+**Corrected below:** step 5 of "figures of a visitor's own" now says
+that the `drawVisitors` hook must add what your `dress` adds.
+
+**What to do in a copy:** move the pin of `wwwad-core`, `npm ci`, and
+run `npm test`.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#e6f24ec11bf3a8a054a2569eb2e29256358ba954946c1e38013998b59bca5f7e"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+If your place's own figure is tall, look at
+`shots/avatars_you_panel_phone.jpg` again with nobody wearing
+anything: open the You panel yourself at a phone's width.
+
 ## 28 December 2026: seeing yourself, and an avatar from an address
 
 Two additions to figures of a visitor's own (the entry below, which
@@ -148,7 +195,12 @@ into the place. If they do:
 5. Add the two test hooks to your `window.__dbg` (`drawVisitors` and
    `avatar`, in `src/90-walk.js` here), `avatars` to your
    `test/site.cjs` (a clear stretch of floor and a view of it), and
-   `test:avatar` to `package.json`, in `test` as well.
+   `test:avatar` to `package.json`, in `test` as well. If your
+   `dress` adds something to each visitor that your drawing reads (a
+   coat, a lantern), the `drawVisitors` hook must add the same to
+   the visitors the test makes up, which have none. If your tests do
+   not build the page first, as this template's do, build before you
+   run it.
 6. `npm run test:avatar`. Its first part should pass: look at the
    five pictures it writes. Its second part fails at "the place
    takes avatars", which is the next step.
