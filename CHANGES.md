@@ -16,6 +16,37 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 29 December 2026, last: the arrow keys look
+
+**In the shared libraries** (`wwwad-walk` at the commit in
+`package.json` here,
+`a6aa1fdcc9d9324ef335edc2c80294e295bc0edba24b71763293ee686ab918e3`;
+`wwwad-core` is unchanged):
+
+- **W, A, S and D walk, and the four arrow keys look**, as dragging
+  does: left and right turn, up and down tip the view. Until now
+  the up and down arrows walked, as W and S do. A visitor asked for
+  it and the project's owner agreed. The hint reads "W A S D to
+  walk, arrows or drag to look, Shift to hurry".
+
+**In the template's own files:** `README.md` says which keys do
+what.
+
+**What to do in a copy:** move the pin of `wwwad-walk`, `npm ci`, and
+run `npm test`. This needs nothing of a newer `wwwad-core`, and has
+nothing to do with avatars: a copy can take it alone. If your site
+says anything of its own about the arrow keys (a help panel, a
+README), change it. If your site moves its visitors by code of its
+own and not the walking library's, the change is yours to make
+there. Tell the owner: nobody walks by the arrows alone any more.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-walk.git#a6aa1fdcc9d9324ef335edc2c80294e295bc0edba24b71763293ee686ab918e3"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 29 December 2026, later still: joining in with an avatar
 
 The box for joining in is now the You panel: the same avatar row,

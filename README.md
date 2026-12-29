@@ -35,7 +35,7 @@ npm run serve
 That is expected and harmless: `.npmrc` says why it is there.)
 
 Then open `http://localhost:8780/`. You are standing in the courtyard:
-W A S D or the arrow keys walk, dragging looks around. On a phone, the
+W A S D walk, the arrow keys or dragging look around. On a phone, the
 left thumb walks and the right looks.
 
 If something else on your machine has port 8780, give another for this
