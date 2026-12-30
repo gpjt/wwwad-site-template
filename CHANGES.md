@@ -120,7 +120,12 @@ own".
    `test/avatars/cat.glb` is one, with its eyes marked) and walk
    your place: up to a wall, through your narrowest doorway, up and
    down your stairs, and under anything low. The view should never
-   be inside anything. Tell the owner what you saw and where.
+   be inside anything. **If something is cut open that stands out
+   from a wall and stops nobody** (a skirting, the base of a
+   column), look at your camera's near limit, the third number
+   where the camera is made: the template's is 0.1 m, and at 0.25
+   m one site's cat saw into the base of a pilaster. Tell the
+   owner what you saw and where.
 6. Tell the owner: the server and the page change together, so
    update the site as a whole, and a visitor who kept the page open
    across the update should reload it.

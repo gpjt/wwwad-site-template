@@ -318,7 +318,11 @@ goes, and everyone is drawn as the courtyard draws anyone.
   do not change**: a cat goes where a person does, and no further.
   **Look at it** if your place has low things a person's view never
   met: the underside of a table, a gap under a counter, a step drawn
-  higher than it is walked.
+  higher than it is walked. **Keep the camera's near limit at 0.1 m
+  or less** (`src/00-setup.js`, the third number where the camera is
+  made): the view comes within a body's radius of a wall, and nearer
+  still to whatever stands out from a wall and stops nobody. At 0.25
+  m one site's cat saw into the base of a pilaster.
 - **Your own figure's eyes, and every visitor's own height.** This
   matters whether or not the site takes avatars: people see at once
   when a gaze misses them. Two things have to be true. `EYES` in
