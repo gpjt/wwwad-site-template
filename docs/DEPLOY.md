@@ -48,7 +48,7 @@ id wwwad
 node --version; npm --version; uv --version; git --version; nginx -v
 ls -l /opt/ /etc/nginx/wwwad/
 grep -H -E 'listen|server_name|proxy_pass|location|alias' /etc/nginx/wwwad/*.conf
-sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_ALLOWED_BOTS|WWWAD_SERVE_STATIC)=" /etc/wwwad/*.env'
+sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_BLOCKED_EMAILS|WWWAD_ALLOWED_BOTS|WWWAD_SERVE_STATIC)=" /etc/wwwad/*.env'
 sudo nginx -T 2>/dev/null | grep -E '^\s*(include|listen)' | sort | uniq -c
 ```
 
@@ -88,7 +88,7 @@ you cannot see into the folder.
 | Service | `courtyard`, from `deploy/courtyard.service` |
 | Port | 8780, on `127.0.0.1` (need not be the one `npm run serve` uses on your own machine) |
 | Settings | `/etc/wwwad/courtyard.env` |
-| Who may join in | `/etc/wwwad/allowed.txt` |
+| Who may join in | those listed in `/etc/wwwad/allowed.txt`; or, for a site open to everyone, all but those in `/etc/wwwad/blocked.txt` (step 3) |
 | nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
 | Files beside the page | `/opt/courtyard/static/pictures`, at `/static/pictures/` |
 
@@ -298,6 +298,26 @@ npm run leftovers
    sudo chown root:wwwad /etc/wwwad/allowed.txt
    sudo chmod 640 /etc/wwwad/allowed.txt
    ```
+
+   **Or open the site to anyone with a Google account.** That is a
+   list of the other kind: the addresses kept out, which begins
+   empty. Make the file, and name it in the settings in place of
+   the other (a site has one or the other, and its server will not
+   start with both or with neither):
+
+   ```
+   sudo touch /etc/wwwad/blocked.txt
+   sudo chown root:wwwad /etc/wwwad/blocked.txt
+   sudo chmod 640 /etc/wwwad/blocked.txt
+   sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' /etc/wwwad/courtyard.env
+   ```
+
+   A stranger can then do what a friend can: be seen, chat, speak, and
+   send a figure of their own if the site takes them. How to keep
+   someone out, and how to find the address behind a name, is in
+   wwwad-core's `docs/SIGN-IN-SETUP.md`, "Keeping someone out of an
+   open site". The service's log says which kind the site has, each
+   time it starts.
 
 4. **The service.**
 
@@ -601,8 +621,10 @@ What it asks of the machine:
   anyone.
 - **Some work for the processor**: checking a file takes from a few
   thousandths of a second to six seconds, at which the server gives
-  up on it. Only people on the site's list, and its bots, can send
-  one, and each only five at once and then one every thirty seconds.
+  up on it. Only people who may join in, and the site's bots, can
+  send one, and each only five at once and then one every thirty
+  seconds. (In a site open to everyone, that is anyone with a Google
+  account.)
 
 After a restart the service's log should say so:
 

@@ -280,6 +280,27 @@ in the command that does not exist.
    chmod 600 ~/$WWWAD_SITE-allowed.txt
    ```
 
+   **Or open the site to anyone with a Google account**: a list of
+   the other kind, of the addresses kept out, which begins empty,
+   named in the settings in place of the first (the server will not
+   start with both, or with neither):
+
+   ```
+   touch ~/$WWWAD_SITE-blocked.txt
+   chmod 600 ~/$WWWAD_SITE-blocked.txt
+   sed -i "s|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/home/$USER/$WWWAD_SITE-blocked.txt|" ~/$WWWAD_SITE.env
+   ```
+
+   A stranger can then do what a friend can. How to keep someone
+   out is in wwwad-core's `docs/SIGN-IN-SETUP.md`, "Keeping someone
+   out of an open site". Here the server's log is one of the two
+   files step 7 reads, and nobody has yet looked to see which has
+   the lines about arrivals: search both.
+
+   ```
+   grep arrived /var/log/$USER.pythonanywhere.com.error.log /var/log/$USER.pythonanywhere.com.server.log | tail -20
+   ```
+
 4. **Restart the site** so that it reads the new settings:
 
    ```

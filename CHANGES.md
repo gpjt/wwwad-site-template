@@ -16,6 +16,51 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 30 December 2026, later: a site open to everyone
+
+Until now a site's list of emails was of those who may join in, and
+nobody else could. A site's owner may now turn that round: a list
+of those kept out, and anyone else with a Google account may join
+in.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here,
+`55b4e5f5660ba9318c991cd73321fce14f0b316d8e533161c8a7ff745c6e9545`):
+a second setting, `WWWAD_BLOCKED_EMAILS`, which a site has in place
+of `WWWAD_ALLOWED_EMAILS`; a server that will not start with both
+or with neither; the address behind a name in the server's log on
+each arrival, so that the owner can tell whom to keep out; and one
+wording for whoever is turned away, "That Google account may not
+join in here, so you are still watching."
+
+**In the template's own files:** the two deploy guides say how to
+open a site (`docs/DEPLOY.md`, "Installing", step 3;
+`docs/PYTHONANYWHERE.md`, part 8, step 3). Nothing in `src/` or the
+tests.
+
+**What to do in a copy.** Move the pin and run `npm test`. **A site
+goes on as it was**, with its list of those who may join in: nothing
+opens by itself. Then tell the owner, and leave the choice to them:
+it is theirs, not yours.
+
+- Opening the site is one empty file and one line of its settings
+  changed, on the machine it runs on, after the site is updated
+  there. An older server given the new setting does not start.
+- A stranger can then do whatever a friend can: be seen, chat,
+  speak, and send a figure of their own if the site takes them.
+- The list is all the moderation there is, and a low fence: someone
+  kept out can make another Google account. wwwad-core's
+  `docs/SIGN-IN-SETUP.md`, "Keeping someone out of an open site",
+  has how.
+- The server's log of an open site holds strangers' addresses.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#55b4e5f5660ba9318c991cd73321fce14f0b316d8e533161c8a7ff745c6e9545"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 30 December 2026: seeing from your figure's eyes
 
 Two visitors talking in the deployed sites on 29 December found

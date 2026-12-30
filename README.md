@@ -165,6 +165,7 @@ its owner.
 ## Putting it on the internet
 
 Two ways, both with Google sign-in so that you choose who may join in:
+a list of friends, or everyone but a list of those you keep out.
 
 - `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
   `https://<your username>.pythonanywhere.com`. No machine, DNS or

@@ -74,7 +74,8 @@ top of the file).
   `textContent` to show them.
 - **Keys never go in the repository, in the page, or in a conversation
   with an agent**: Google's client secret, the session secret, bot
-  keys. Nor does the list of people allowed to join in. They live in
+  keys. Nor does the list of people allowed to join in, or of those
+  kept out. They live in
   files on the machine, outside the repository (`docs/DEPLOY.md`,
   `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
   token. Do
