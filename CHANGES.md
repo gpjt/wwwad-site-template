@@ -16,6 +16,84 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 30 December 2026: seeing from your figure's eyes
+
+Two visitors talking in the deployed sites on 29 December found
+that each seemed to the other to be looking at the ground: someone
+wearing a cat still saw from a person's height, and in a site whose
+own figures differ in height everyone saw from the same one. And a
+visitor who changed their name, colour or avatar while speaking had
+their microphone turned off.
+
+**In the shared libraries** (`wwwad-core` and `wwwad-walk` at the
+commits in `package.json` here,
+`6f9466155fb19b6250c3eb87d06562d1a21e4c32ac0b76584cb440f37a6432f8`
+and
+`59b59ac158db267c77da6b533c76d5cc00af308f4ece719c3f69cb6e8de5953d`):
+
+- **The view is from the eyes of whatever the visitor is seen as.**
+  An avatar's file may mark its eyes (a node called `eyes`; core's
+  `docs/AVATARS.md`), and one that does not is taken to see from
+  nine tenths of its height. The shared code tells a site what its
+  own visitor wears (`worn`), and the walking library has a new
+  call, `setBody`, that puts the view there: eased, never lower than
+  0.35 m, and held back from the eyes wherever a wall is close.
+- **A figure longer than it is wide is kept out of walls from nose
+  to tail**, so that nobody sees half a cat through a thin wall.
+  Where it cannot be (turning round in a gap narrower than it is
+  long) its ends are left in the walls: nobody is held fast. The
+  body's width, its step and its drop are as they were.
+- **The microphone stays on across a change of name, colour or
+  avatar.** Nothing to do in a site.
+
+**In the template's own files:** one line in `src/80-visitors.js`,
+and two entries in `AGENTS.md`, "Figures of a visitor's own".
+
+**What to do in a copy.** Move both pins, `npm ci`, and then:
+
+1. **If your site takes avatars** (`"avatars": true` in
+   `place.json`): where `src/80-visitors.js` calls `wwwadVisitors`,
+   add
+
+   ```js
+   worn: (figure) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : undefined),
+   ```
+
+   (`walker` is what your `wwwadWalk` call gave back; it is made
+   later in the page than this line is read, and that is all right,
+   since the line is not run until someone comes in.) If your site
+   moves its visitors by code of its own, `figure.eyes` is `[left,
+   up, ahead]` in metres from the spot under the figure's middle,
+   and what you do with it is yours.
+2. **If your own figures differ in height** (a build chosen by
+   colour, say), avatars or none: call `walker.setBody({ eye:
+   <metres> })` with where the visitor's own figure's eyes are,
+   whenever that figure is settled or changes. `AGENTS.md` has the
+   paragraph. **This is worth doing even if you do nothing else
+   here**: it needs only the newer `wwwad-walk`.
+3. **Check `body.eye`** where you call `wwwadWalk`: it should be
+   where your own figure's eyes are. If your figure was changed and
+   this was not, this is when it shows.
+4. Run `npm test`. Your walking routes should pass untouched: with
+   `setBody` never called, nothing in the walking library differs.
+   Do not record them again.
+5. **Look at it.** Put on a small figure (wwwad-core's
+   `test/avatars/cat.glb` is one, with its eyes marked) and walk
+   your place: up to a wall, through your narrowest doorway, up and
+   down your stairs, and under anything low. The view should never
+   be inside anything. Tell the owner what you saw and where.
+6. Tell the owner: the server and the page change together, so
+   update the site as a whole, and a visitor who kept the page open
+   across the update should reload it.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#6f9466155fb19b6250c3eb87d06562d1a21e4c32ac0b76584cb440f37a6432f8"
+npm install "git+https://github.com/gpjt/wwwad-walk.git#59b59ac158db267c77da6b533c76d5cc00af308f4ece719c3f69cb6e8de5953d"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 29 December 2026, last: the arrow keys look
 
 **In the shared libraries** (`wwwad-walk` at the commit in

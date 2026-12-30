@@ -299,6 +299,38 @@ goes, and everyone is drawn as the courtyard draws anyone.
   in the list (a light each, a count), decide what it does with
   `v.self`. It is not in `net.visitors`, and nobody else is told of
   it. To turn it off, take `self: true` out.
+- **Seeing from its eyes.** Someone drawn as a cat who still sees
+  from a person's height looks down on everyone, and everyone else
+  sees a cat staring at their knees. So the view is from the eyes of
+  whatever the visitor is seen as. The shared code tells this site
+  what that is (`worn`, where `src/80-visitors.js` calls
+  `wwwadVisitors`), and one line hands it to the walking library:
+  `walker.setBody({ eye: figure.eyes, fore: figure.fore, aft:
+  figure.aft })`, or `walker.setBody()` for your own figure. The
+  walking library does the rest: the view moves to the eyes over a
+  moment and is never lower than 0.35 m; a figure longer than it is
+  wide is kept out of walls from nose to tail; and near a wall the
+  view is from further back, so that it is never from inside one.
+  A file says where its eyes are with a node called `eyes`
+  (wwwad-core's `docs/AVATARS.md`); one that does not is taken to see
+  from nine tenths of its height. **The body's width, step and drop
+  do not change**: a cat goes where a person does, and no further.
+  **Look at it** if your place has low things a person's view never
+  met: the underside of a table, a gap under a counter, a step drawn
+  higher than it is walked. `body.eye` in `src/90-walk.js` is still
+  where your own figure sees from: **keep it at your figure's eyes**.
+- **If your own figures differ in height**, say so too, whether or
+  not the site takes avatars. A site that draws a tall figure for one
+  colour and a short one for another, with everyone's view at the
+  same height, has people who cannot meet each other's eyes (found
+  by two visitors in such a site on 29 December 2026). Whenever the
+  visitor's own figure is settled or changes (their colour, here),
+  call `walker.setBody({ eye: 1.5 })` with where that figure's eyes
+  are, in metres above its feet. `net.colour` is the colour they
+  have, and `onStatus` is called when they come in. It needs only
+  the walking library. Where the visitor wears a figure of their own
+  the `worn` line has the last word: `net.worn` is that figure, or
+  null.
 - **What the server does.** It checks each file, keeps the figures it
   has taken in memory (at most a hundred, and none on disk), and
   serves each to the pages that are to draw it. A restart forgets
@@ -356,7 +388,11 @@ Its second part runs the real server: someone comes in wearing a
 figure (`shots/avatars_joined_up.jpg`), and a visitor puts one on
 through the You panel (`shots/avatars_you_panel.jpg` and
 `avatars_you_panel_phone.jpg`, in each of which the figure they have
-chosen should stand in its frame, clear of the panel). **Look at
+chosen should stand in its frame, clear of the panel). Last, wearing
+the cat, the visitor's view should have dropped to her eyes: the
+test checks that it has, and writes `shots/avatars_from_its_eyes.jpg`,
+the other visitor seen from a third of a metre above the ground.
+**Look at
 them** after any change to how figures are drawn, or to the panel:
 the checks count triangles and cannot tell a figure from a heap of
 them. `test/site.cjs` says where the four stand and where they are

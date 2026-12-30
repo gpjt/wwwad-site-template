@@ -112,6 +112,9 @@ const net = wwwadVisitors({
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   draw: (list, dt) => drawVisitors(list, dt),
   self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
+  // The view is from the eyes of whatever the others see this visitor as. In a figure of their own (a cat, say) it is from
+  // that figure's eyes, and the body is as long as the figure is; in this site's figure it is as 90-walk.js began it.
+  worn: (figure) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : undefined),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
