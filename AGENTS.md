@@ -306,7 +306,8 @@ goes, and everyone is drawn as the courtyard draws anyone.
   what that is (`worn`, where `src/80-visitors.js` calls
   `wwwadVisitors`), and one line hands it to the walking library:
   `walker.setBody({ eye: figure.eyes, fore: figure.fore, aft:
-  figure.aft })`, or `walker.setBody()` for your own figure. The
+  figure.aft })` for a figure of their own, and for yours the next
+  entry. The
   walking library does the rest: the view moves to the eyes over a
   moment and is never lower than 0.35 m; a figure longer than it is
   wide is kept out of walls from nose to tail; and near a wall the
@@ -317,20 +318,30 @@ goes, and everyone is drawn as the courtyard draws anyone.
   do not change**: a cat goes where a person does, and no further.
   **Look at it** if your place has low things a person's view never
   met: the underside of a table, a gap under a counter, a step drawn
-  higher than it is walked. `body.eye` in `src/90-walk.js` is still
-  where your own figure sees from: **keep it at your figure's eyes**.
-- **If your own figures differ in height**, say so too, whether or
-  not the site takes avatars. A site that draws a tall figure for one
-  colour and a short one for another, with everyone's view at the
-  same height, has people who cannot meet each other's eyes (found
-  by two visitors in such a site on 29 December 2026). Whenever the
-  visitor's own figure is settled or changes (their colour, here),
-  call `walker.setBody({ eye: 1.5 })` with where that figure's eyes
-  are, in metres above its feet. `net.colour` is the colour they
-  have, and `onStatus` is called when they come in. It needs only
-  the walking library. Where the visitor wears a figure of their own
-  the `worn` line has the last word: `net.worn` is that figure, or
-  null.
+  higher than it is walked.
+- **Your own figure's eyes, and every visitor's own height.** This
+  matters whether or not the site takes avatars: people see at once
+  when a gaze misses them. Two things have to be true. `EYES` in
+  `src/80-visitors.js` is where your figure's eyes are, in metres
+  above its feet at its middle size (the visor, here): **change it
+  when you change the figure**, and `src/90-walk.js` begins the view
+  there. And no two visitors are drawn the same height: the shared
+  code makes each one's figure a little larger or smaller (`v.s` and
+  `v.tall`, from 9 per cent shorter to 8 per cent taller together),
+  and `worn` is handed how yours is drawn for this visitor, as
+  everyone else's page draws it: `drawn`, which is `{ s, tall,
+  colour }`. The line here puts the view at `EYES * drawn.s *
+  drawn.tall`. It is called each time they come in, and a change of
+  name or colour is a coming in.
+- **If your figures differ in another way**, say so there. A site
+  that draws a tall build for one colour and a short one for another
+  (and whose `dress` sets `v.s` and `v.tall` itself) works the
+  height of the eyes out from `drawn.colour` in that line, in the
+  same way its drawing picks the build. Two visitors in such a site,
+  with every view at one height, could not meet each other's eyes
+  (29 December 2026). `drawn.s` and `drawn.tall` are as your `dress`
+  left them: it is called for the visitor's own figure too, with
+  `v.self` true and no `v.el` or `v.person`.
 - **What the server does.** It checks each file, keeps the figures it
   has taken in memory (at most a hundred, and none on disk), and
   serves each to the pages that are to draw it. A restart forgets

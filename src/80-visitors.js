@@ -17,6 +17,7 @@
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
+const EYES = 1.63;                                         // where this site's own figure sees from, in metres above its feet at its middle size: its visor, below. The view is put there (90-walk.js, and `worn` below)
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 
 function buildVisitors() {
@@ -113,8 +114,9 @@ const net = wwwadVisitors({
   draw: (list, dt) => drawVisitors(list, dt),
   self: true,                                              // while the You panel is open, the list has the visitor's own figure in it too, marked v.self, for them to see
   // The view is from the eyes of whatever the others see this visitor as. In a figure of their own (a cat, say) it is from
-  // that figure's eyes, and the body is as long as the figure is; in this site's figure it is as 90-walk.js began it.
-  worn: (figure) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : undefined),
+  // that figure's eyes, and the body is as long as the figure is. In this site's figure it is from that figure's eyes as it
+  // is drawn for them: each visitor's is a little larger or smaller than the next one's (v.s and v.tall), and `drawn` is theirs.
+  worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
