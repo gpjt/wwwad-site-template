@@ -836,6 +836,30 @@ their own). Read the whole of the one they choose before starting.
   one in the repository, and then a look at the place in a browser, on
   a phone too. The portal's doorway shows a tower drawn in ink when its
   picture has come, and a plain sheet of moving colour when it has not.
+- **When the owner opens the site to everyone, tell them about a
+  privacy page.** A site for a few friends needs none, and you are
+  not to press one on its owner. A site that strangers can sign in
+  to holds their email addresses in its log, and its owner should be
+  able to say so. So, at the step that opens the site (each guide has
+  it), tell the owner three things and leave the choice to them:
+  - that the site can show a "Privacy" link beside the button that
+    signs in, if they give you the address of a page: it goes in
+    `PRIVACY` in `src/80-visitors.js`, and with none there is no
+    link;
+  - that wwwad-core's `docs/PRIVACY.md` lists what the shared code
+    keeps, logs, stores in a browser and sends to anyone, and what is
+    theirs to find out (the web server's log, how long logs are
+    kept, backups, what the page fetches from elsewhere, any bot);
+  - that https://wwwad.gpjt.dev/privacy.html is such a page, written
+    from that list for seven sites.
+
+  Offer to draft the page from that list and from this site's own
+  code. Say plainly what you could not check: you cannot see the
+  machine. The page is the owner's, in their name, and where it is
+  kept is up to them. **Do not write that anything is private that
+  is not**: a voice behind a wall is still sent, a figure of a
+  visitor's own is served to anyone who asks, and chat goes to the
+  whole place.
 - **When the site is up and checked, tell the owner about
   `TEMPLATE-NOTES.md`**: that it is there, what you have written in
   it, and that the template's keeper would be glad of it (the file's

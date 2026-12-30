@@ -106,6 +106,11 @@ function buildVisitors() {
   };
 }
 
+// The address of this site's privacy page, if it has one: a "Privacy" link to it then stands beside the button that signs in,
+// where a visitor sees it before anything about them reaches the server. '' for none, and then there is no link.
+// wwwad-core's docs/PRIVACY.md lists what a site keeps, logs and sends, for the page to be written from.
+const PRIVACY = '';
+
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
   url: TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
@@ -118,6 +123,7 @@ const net = wwwadVisitors({
   // is drawn for them: each visitor's is a little larger or smaller than the next one's (v.s and v.tall), and `drawn` is theirs.
   worn: (figure, drawn) => walker.setBody(figure ? { eye: figure.eyes, fore: figure.fore, aft: figure.aft } : { eye: EYES * drawn.s * drawn.tall }),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements
+  privacy: PRIVACY,
   chatOptions: { buttonClass: 'chip',
     onOpen() { keys.clear(); closePlaces(); },      // stop walking while typing
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); } },                                      // and hand the keys back to walking afterwards

@@ -301,6 +301,11 @@ in the command that does not exist.
    grep arrived /var/log/$USER.pythonanywhere.com.error.log /var/log/$USER.pythonanywhere.com.server.log | tail -20
    ```
 
+   A site that strangers sign in to holds their email addresses in
+   that log. Think about a privacy page, and a link to it from the
+   site: `AGENTS.md`, "Helping the owner put the site on the web",
+   and wwwad-core's `docs/PRIVACY.md`.
+
 4. **Restart the site** so that it reads the new settings:
 
    ```

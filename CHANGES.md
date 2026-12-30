@@ -16,6 +16,52 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 30 December 2026, later still: a link to a privacy page
+
+A site that strangers can sign in to holds their email addresses in
+its log, and nothing told a visitor so. A site can now show a
+"Privacy" link beside the button that signs in, leading to a page of
+the owner's.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here,
+`149a785e46d93528cdee93bacaaa04371ed393f6a324ce94c415bd723b9e47d7`):
+an option to the visitors code, `privacy`, the address of the site's
+privacy page. The link shows for as long as the button that signs in
+or joins in does, and opens in a tab of its own. With no address
+there is no link. And a guide, `docs/PRIVACY.md`: what the shared
+code keeps, logs, stores in a browser and sends to anyone, for a
+privacy page to be written from, and what is the owner's own to find
+out.
+
+**In the template's own files:** `src/80-visitors.js` has a constant,
+`PRIVACY`, empty, handed to the visitors code; `AGENTS.md`, "Helping
+the owner put the site on the web", has what to tell an owner who
+opens their site to everyone. Nothing in the tests.
+
+**What to do in a copy.** Move the pin and run `npm test`: nothing
+changes until an address is given. Then, where the site calls
+`wwwadVisitors({ ... })`, add one line:
+
+```js
+  privacy: 'https://example.org/privacy.html',     // the address of this site's privacy page
+```
+
+Build, and look at the foot of the page as a visitor who has not
+signed in, on a phone's width too: "Privacy" should stand beside
+"Sign in with Google" and the row should still fit. A site with
+buttons of its own class may want a rule for `.wwwad-privacy`; the
+link takes its colours from `--wwwad-panel` and `--wwwad-dim` until
+then. **Whether a site has a privacy page is its owner's choice.**
+Tell them what `AGENTS.md` says to, and do not insist.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#149a785e46d93528cdee93bacaaa04371ed393f6a324ce94c415bd723b9e47d7"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
 ## 30 December 2026, later: a site open to everyone
 
 Until now a site's list of emails was of those who may join in, and

@@ -319,6 +319,11 @@ npm run leftovers
    open site". The service's log says which kind the site has, each
    time it starts.
 
+   A site that strangers sign in to holds their email addresses in
+   that log. Think about a privacy page, and a link to it from the
+   site: `AGENTS.md`, "Helping the owner put the site on the web",
+   and wwwad-core's `docs/PRIVACY.md`.
+
 4. **The service.**
 
    ```
