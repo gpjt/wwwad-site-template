@@ -16,6 +16,50 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 31 December 2026: a figure's head tips with its visitor's view
+
+People read each other's gaze. The template's page has always sent
+how far up or down its visitor looks, and its figure showed none of
+it: everyone stared level. Tried by people in the sites made from it
+and beside it, that was noticed at once.
+
+**In the template's own files** (nothing changed in either shared
+library, and no pin moves):
+
+- `src/80-visitors.js`: the head and its visor tip about the neck as
+  far as the visitor looks (`headAt`, with `NECK` and `NECK_MOST` at
+  the top), up to 34 degrees either way. The visitor's own figure in
+  the You panel's frame goes through the same line. The two meshes
+  have names, for the test.
+- `test/gaze.cjs`, and `npm run test:gaze` in `package.json`, which
+  is part of `npm test`: two visitors against the real server. One
+  looks up, down past the limit, and level; the other's page must be
+  told, and must tip the head as far about a neck that stays put. It
+  leaves `shots/gaze_up.jpg`, `gaze_down.jpg` and `gaze_level.jpg`.
+- `AGENTS.md`, under "Figures of a visitor's own": "Show where each
+  visitor is looking", with what makes it show.
+
+**What to do in a copy.** Nothing has to move, and a site that
+already shows the look is done.
+
+1. See whether your page sends the look: the fifth number of `me`
+   where you call `wwwadVisitors` (`P.pitch`). A copy of the template
+   does. A site made before the template, or one that wrote its own
+   line, may send four numbers, and then every `v.pitch` is 0.
+2. See whether your figures show it. Stand two visitors facing each
+   other, have one look up and down, and look from the side too.
+3. If they do not: in whatever draws a figure, turn the head (or
+   what stands for one) about the neck by `v.pitch`, kept within
+   what a neck does. The `headAt` lines here are a dozen and can be
+   taken as they are by a site whose head is a mesh of its own. Give
+   the head a front if it has none.
+4. Take `test/gaze.cjs` and its line in `package.json`. Its first
+   half holds for any site. Its second reads this template's own
+   meshes: its top says what to change for yours.
+
+A figure of a visitor's own (an avatar) does not tip its head yet:
+that is the shared code's to do, and is not done.
+
 ## 30 December 2026, later still: a link to a privacy page
 
 A site that strangers can sign in to holds their email addresses in

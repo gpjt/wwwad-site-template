@@ -124,6 +124,15 @@ checked.
   still. **Nobody has seen one move in the template, on any device.**
   `npm run test:presence` still passes with the change to how people
   are drawn.
+- A head that tips with its visitor's view (31 December 2026): the
+  courtyard's figure always sent how far up or down its visitor
+  looked and drew nothing of it. Its head and visor now tip about the
+  neck as far, up to 34 degrees. `npm run test:gaze` passes, two
+  visitors against the real server, and its three pictures were
+  looked at: the visor sits low on the head when she looks down and
+  high when she looks up. Headless Chromium, each picture a still.
+  The same thing in two of the keeper's own sites was tried by a
+  person on the deployed sites that day; this one was not.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 

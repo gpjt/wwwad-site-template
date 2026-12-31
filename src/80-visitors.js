@@ -6,9 +6,11 @@
 //
 // How people look is each site's own choice. Here a visitor is a plain
 // figure in their own colour: a body, a head, and a dark visor to show which
-// way they face. All the figures are drawn as three instanced meshes, so
-// thirty people cost no more draw calls than one. Visitors are not colliders:
-// people walk through each other.
+// way they face. The head and visor tip at the neck as far as the visitor
+// looks up or down, so that the others can see where they are looking: keep
+// that, however you draw your people. All the figures are drawn as three
+// instanced meshes, so thirty people cost no more draw calls than one.
+// Visitors are not colliders: people walk through each other.
 //
 // A visitor may wear a figure of their own, from a file (wwwad-core's
 // docs/AVATARS.md). The shared code works out where its points are; this file
@@ -18,6 +20,7 @@
 
 const VISITOR_MAX = 32;                                    // how many visitors are drawn at once
 const EYES = 1.63;                                         // where this site's own figure sees from, in metres above its feet at its middle size: its visor, below. The view is put there (90-walk.js, and `worn` below)
+const NECK = 1.45, NECK_MOST = 0.6;                        // how high the neck is, where the head tips; and the most it tips, in radians (34 degrees). A visitor may look nearly straight up or down; past this the head stays where it is
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 
 function buildVisitors() {
@@ -26,7 +29,17 @@ function buildVisitors() {
   const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 16, 12).translate(0, 1.6, 0), new THREE.MeshLambertMaterial({ color: 0xf0e6d8 }), VISITOR_MAX);
   const visors = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.07, 0.1).translate(0, 1.63, 0.13), new THREE.MeshLambertMaterial({ color: 0x1c2530 }), VISITOR_MAX);
   const meshes = [bodies, heads, visors];
+  bodies.name = 'visitor bodies'; heads.name = 'visitor heads';       // for test/gaze.cjs to find
   const M4 = new THREE.Matrix4(), turn = new THREE.Quaternion(), size = new THREE.Vector3(), at = new THREE.Vector3(), colour = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
+  // Where a head and its visor go: the figure's own place, tipped about the neck as far as its visitor looks up or down
+  // (v.pitch, in radians up from level) and no further than a neck goes. The figure faces +Z, so looking up is a turn the
+  // other way about X. The turn is about the neck and not about the feet: the neck stays where it is.
+  const TIP = new THREE.Matrix4(), HEAD = new THREE.Matrix4();
+  const headAt = (body, pitch) => {
+    const tip = -Math.max(-NECK_MOST, Math.min(NECK_MOST, pitch || 0));
+    TIP.makeRotationX(tip).setPosition(0, NECK * (1 - Math.cos(tip)), -NECK * Math.sin(tip));
+    return HEAD.multiplyMatrices(body, TIP);
+  };
   bodies.setColorAt(0, colour.set(0xffffff));              // so that the mesh has a colour for each figure from the start
   for (const mesh of meshes) { mesh.count = 0; mesh.frustumCulled = false; scene.add(mesh); }
 
@@ -91,8 +104,9 @@ function buildVisitors() {
         }
       }
       M4.compose(at.set(v.x, v.y + v.bob, v.z), turn.setFromAxisAngle(UP, v.yaw + PI), size.set(v.s, v.s * v.tall, v.s));
-      if (v.self) { for (const part of ownPlain) { part.matrix.copy(M4); part.matrixWorldNeedsUpdate = true; } ownPlain[0].material.color.set(v.colour); ownIsPlain = true; continue; }
-      for (const mesh of meshes) mesh.setMatrixAt(plain, M4);
+      if (v.self) { ownPlain.forEach((part, k) => { part.matrix.copy(k ? headAt(M4, v.pitch) : M4); part.matrixWorldNeedsUpdate = true; }); ownPlain[0].material.color.set(v.colour); ownIsPlain = true; continue; }
+      bodies.setMatrixAt(plain, M4);
+      headAt(M4, v.pitch); heads.setMatrixAt(plain, HEAD); visors.setMatrixAt(plain, HEAD);       // the head and its visor, tipped with their view
       bodies.setColorAt(plain, colour.set(v.colour));
       plain++;
     }

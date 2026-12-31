@@ -167,6 +167,7 @@ npm run test:pictures    # the picture in the doorway: there when its file comes
 npm run test:presence    # two browsers and the real server: seeing each other, chat
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
+npm run test:gaze        # two browsers and the real server: one looks up and down, and the other sees the head tip as far
 npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fetched and put on against the real server. Pictures to look at, and checks
 ```
 
@@ -236,7 +237,9 @@ npm run shot -- '{"cfg":{"manual":true,"server":null},"eval":["__dbg.drawVisitor
 ```
 
 An entry is what `src/80-visitors.js` draws from: where the figure
-stands, the way it faces in radians, its size, and its colour.
+stands, the way it faces in radians, its size, and its colour. Add
+`pitch` to one (radians up from level: `pitch:0.4`) to see a head
+tipped.
 
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
@@ -338,6 +341,26 @@ goes, and everyone is drawn as the courtyard draws anyone.
   colour }`. The line here puts the view at `EYES * drawn.s *
   drawn.tall`. It is called each time they come in, and a change of
   name or colour is a coming in.
+- **Show where each visitor is looking, up and down as well as
+  round.** People read each other's gaze, and a figure that stares
+  level while its visitor looks up at a tower, or down at someone
+  smaller, tells the others something false. The page sends how far
+  up or down its visitor looks (the fifth number of `me` in
+  `src/80-visitors.js`), and each entry has it as `v.pitch`, in
+  radians up from level, already eased from one message to the next.
+  Here the head and its visor tip about the neck by that much
+  (`headAt`), up to `NECK_MOST`, 34 degrees: a visitor may look
+  nearly straight up or down, and a neck does not go that far.
+  **Keep it when you draw your own people.** Three things make it
+  show: something on the front of the head that moves when it tips
+  (a visor, glasses, a hat's brim, a face); a turn about the neck,
+  not about the feet or the middle of the head; and a look at it
+  from the side as well as from in front. A figure with no head,
+  such as a fish, turns its whole body. `npm run test:gaze` checks
+  that the other page is told and that this site's figure tips as
+  far, and leaves pictures in `shots/`; its top says what to change
+  when the figure is yours. What it does not do: the view still
+  comes from `EYES` whichever way the head tips.
 - **If your figures differ in another way**, say so there. A site
   that draws a tall build for one colour and a short one for another
   (and whose `dress` sets `v.s` and `v.tall` itself) works the
