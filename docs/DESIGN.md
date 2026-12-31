@@ -133,11 +133,13 @@ checked.
   high when she looks up. Headless Chromium, each picture a still.
   The same thing in two of the keeper's own sites was tried by a
   person on the deployed sites that day; this one was not.
-- An avatar's head tips too (31 December 2026): the shared code's
-  doing, with nothing changed here but the pin. `npm test` passes on
-  that core. Seen in pictures in another site, the test cat watched
-  from the side as her wearer looked up and down; not looked at
-  here, and tried by nobody.
+- An avatar's head tips too (31 December 2026), and the visitor's
+  own avatar in the You panel's frame is seen level whichever way
+  they are looking: the shared code's doing both, with nothing
+  changed here but the pin. `npm test` passes on that core. The head
+  was tried by a person in another site that day; the frame was seen
+  only in pictures, here (`shots/avatars_you_panel_looking_up.jpg`)
+  and there.
 - Nothing here has been tried on a real phone or a real graphics card
   by the template's authors beyond one test deployment.
 

@@ -16,15 +16,25 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
-## 31 December 2026, later: an avatar's head tips too
+## 31 December 2026, later: an avatar's head tips, and its frame
 
 A visitor wearing a figure of their own (an avatar) looked up at
 someone, and its head did not move: nobody could see where they
 looked. It tips now, as the site's own figures do.
 
+And the same visitor, a cat looking up at a person, opened the You
+panel and saw the cat's belly: the figure in the frame is stood along
+the line of the view, and stood upright there. A figure from a file
+is now turned to be seen level whichever way its wearer is looking
+(core's `docs/AVATARS.md`, "Seeing yourself", "Seen level"). Only
+that one figure is turned, and nothing in a site's files changes for
+it. The site's own figure in the frame is not turned yet.
+`npm run test:avatar` checks it and leaves
+`shots/avatars_you_panel_looking_up.jpg` to look at.
+
 **In the shared library** (`wwwad-core` at the commit in
 `package.json` here,
-`be1f55b552eaa325b69a55709d00b78395db91a580bb8a57b8b4f1421e54b2b0`):
+`407838b7eaaa5121120643106f4a1bdb7944f1b174b702dd691cb2c34595a440`):
 a figure's head is the bone its file's `eyes` hang from, and the
 shared code tips that bone by its wearer's look, 34 degrees at most.
 Core's `docs/AVATARS.md`, "A head that tips", has all of it.
@@ -40,7 +50,7 @@ run the tests; the server and the page change together, so deploy
 both and restart the server:
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#be1f55b552eaa325b69a55709d00b78395db91a580bb8a57b8b4f1421e54b2b0"
+npm install "git+https://github.com/gpjt/wwwad-core.git#407838b7eaaa5121120643106f4a1bdb7944f1b174b702dd691cb2c34595a440"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
 npm test
