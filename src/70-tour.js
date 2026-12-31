@@ -27,18 +27,31 @@
 // after the address to read them off). Keep the words short: about twenty
 // letters fit a phone, and longer ones are cut off with dots. `more` may be
 // left out. It can hold:
-//   tall: [x, z, heading, up, zoom]   where to stand on a screen taller than it is wide, when the first framing loses the point there
-//   zoom: times                  how much nearer the view is brought, for a thing no one can walk close enough to. An ordinary stop is 1,
-//                                and the view goes back to that at the next stop that gives none
+//   tall: [x, z, heading, up, zoom]   where to stand on a screen taller than it is wide, when the first framing loses the point there.
+//                                Its zoom is its own: left out it is 1, whatever the stop's `zoom` is
+//   zoom: times                  how much nearer the view is brought, for a thing no one can walk close enough to; less than 1 takes it
+//                                further off, which can fit a wide thing on an upright screen. An ordinary stop is 1. The zoom stays while
+//                                the visitor walks and looks about from the stop, and goes at the next stop
 //   t: seconds                   the page's clock is put to this on arriving, and again when the bar's words are pressed: for something
 //                                that moves, a second or two before the moment worth seeing, so that it need not be waited for
 //   under: y                     the floor at or below this height, where one floor is over another
+//
+// For your own pictures of a stop (`npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"courtyard.portal"}. With
+// "cfg":{"manual":true,"tour":"courtyard"} beside "shots" in the spec the tour is open, as the address would open it, and the bar
+// is in the picture. Any shot may give "t", a time for the page's clock, and "zoom". A shot of a stop that has a time may give
+// "after", seconds later than it: the start, the middle and the end of something are then three shots of one stop. The clock
+// jumps there, and the frames between are not played: right for a thing worked out from the clock, while a thing that builds
+// up as it goes (a trail, a line being drawn) must be able to make what it would have built by then.
+//
+// test/tour.json and test/tour-phone.json check this file's own tour (npm run test:tour). Change them when you change the
+// tours, or let them go with the courtyard's if you take it out.
 // ===========================================================================
 const TOURS = {
   courtyard: [
     ['arrival', 'On arriving', 0, 6, 0, 0],
     ['terrace', 'From the terrace', 0, -7.5, 180, -8, { tall: [0, -8.6, 180, -8] }],
     ['portal', 'The portal, pink first', 4.5, 0, 270, 0, { t: 3.6, zoom: 1.5, tall: [2.5, 0, 270, 2] }],       // its glow goes from pink to blue and back every 4.8 s, and is all pink at 3.6
+    ['across', 'Across the yard', -3, 0, 270, 0, { t: 3.6 }],       // the same glow from far off. Not from where a visitor arrives: the wall stands between
   ],
 };
 
@@ -75,12 +88,11 @@ function tourGo(step) {
   $('tourName').textContent = row[1]; $('tourCount').textContent = (tour.at + 1) + ' of ' + n;       // the words are this file's own, and are put in as text
   const address = new URL(location.href); address.searchParams.set('tour', tour.name + '.' + row[0]);       // only the tour's part of the address changes
   history.replaceState(null, '', address);
+  address.searchParams.delete('tour'); $('tourExit').href = address.pathname + address.search + address.hash;       // the way out: the page as it is now, with no tour
 }
 // Called once the place is made, if a tour was asked for: show the bar and go to the first stop asked for.
 function tourBegin() {
   document.body.classList.add('tour');
   $('tourPrev').onclick = () => tourGo(-1); $('tourNext').onclick = () => tourGo(1); $('tourHere').onclick = () => tourGo(0);
-  const out = new URL(location.href); out.searchParams.delete('tour');
-  $('tourExit').href = out.pathname + out.search + out.hash;       // the page with no tour: the place as a visitor finds it
   tourGo(0);
 }

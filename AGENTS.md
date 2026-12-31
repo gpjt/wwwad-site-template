@@ -173,7 +173,7 @@ npm run test:presence    # two browsers and the real server: seeing each other, 
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
 npm run test:gaze        # two browsers and the real server: one looks up and down, and the other sees the head tip as far
-npm run test:tour        # the tour's bar and its stops, at a desktop's shape and a phone's ("Showing the owner")
+npm run test:tour        # the tour's bar and its stops, at a desktop's shape and a phone's; change its two specs in test/ when the tours change
 npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fetched and put on against the real server. Pictures to look at, and checks
 ```
 
@@ -214,7 +214,9 @@ facing `yaw` degrees (0 north, 90 west, 180 south, 270 east). `pos` and
 `look` is the point it looks at. `look` is a spot in the place, not a
 direction: `[0,0,0]` above is the middle of the yard's floor, and
 `[0,0,-1]` would be a spot a metre north of that, not "northward".
-`"ui":0` leaves the buttons out. The same tool runs expressions in the
+`"ui":0` leaves the buttons out. A shot may also name a stop of a tour,
+give a time for the page's clock, or bring the view nearer: the top of
+`src/70-tour.js` has those. The same tool runs expressions in the
 page: see the top of `node_modules/wwwad-core/test/tools/shot.cjs`.
 
 Look at every picture at its full size before it is used for anything,
@@ -257,112 +259,104 @@ The owner cannot review a place by reading what you say you built,
 any more than you can by reading code. The way of working that has
 served best, in the sites made from this template:
 
-1. The owner says what they would like, or you suggest something.
-2. You say briefly what you would do, and they say to try it. If
-   the idea was theirs and they have said to build it, that was the
-   go-ahead: do not ask again.
-3. **You build the least that shows it, look at it yourself, and send
-   links** that open the page at views of it, with what you think of
+1. The owner says what they would like, or you suggest something and
+   say briefly what you would do. Once they have said to try it, or
+   to build what was their own idea, that is the go-ahead: do not ask
+   twice.
+2. **You build the least that shows it, look at it yourself, and send
+   links** that open the page at views of it, with what you make of
    it.
-4. They look, usually on a phone, and say what they think. You change
-   it and they load the same links again. This goes round as often as
-   it needs to.
-5. When they say it is right, it is finished properly (tests, notes)
+3. They look, usually on a phone, and say what they think. You change
+   it and they load the same links again, as often as it takes.
+4. When they say it is right, it is finished properly (tests, notes)
    and it stays. Until then it is a trial. "That is right" is not
-   "commit it": a commit is still theirs to ask for ("Rules"), so
-   ask.
+   "commit it" ("Rules").
 
-This is for whatever one visitor can see or hear in the place. Two
-things it does not reach:
+The links are there to get the two of you standing in the same spot.
+What is said there can go anywhere. An owner who starts on another
+idea while looking at this one is doing what the views are for: go
+with them, and do not hold them to the question you asked.
 
-- Sign-in, putting the site on the web, a fix to a test: there is
-  nothing to look at, and a test's result or a plain account is the
-  answer.
-- What visitors see and hear of each other (whether two figures' eyes
-  meet, how a voice carries): a tour is walked alone. Give the owner
-  a short script for two devices instead: what to do on each, in
-  order, and what should then be seen or heard.
+This is for whatever one visitor can see or hear. For sign-in,
+putting the site on the web or a fix to a test, a test's result or a
+plain account is the answer. For what visitors see and hear of each
+other (whether two figures' eyes meet, how a voice carries), give the
+owner a short script for two devices: what to do on each, in order,
+and what should then be seen or heard.
 
-How to do it well:
+In the order you will come to them:
 
 - **On the first day, settle how the owner will look at work in
   progress.** Ask which device they will mostly look on, and whether
-  it can reach this machine. `npm run serve` serves the working copy
-  at `http://localhost:8780/`, to this machine alone. For a phone,
-  give it an address of this machine's that the phone can reach:
-  `npm run serve -- --host` and that address. Where the machine has
-  an address on a private network the owner trusts, use that one;
-  `--host 0.0.0.0` listens on every network the machine is on, which
-  is more than is needed. Which to use is the owner's decision. **The
-  address is theirs too: do not write it in the repository**, nor the
-  machine's name. Leave the server running. The page is read afresh
-  each time it is asked for, so after a change you run `npm run
-  build` and they load the page again: nothing is restarted. Before
-  you send a first link, check that the server answers at it, and
-  with the page you have just built. If their device cannot reach
-  this machine at all, send pictures (`npm run shot`) and say that a
-  link would be better.
+  it can reach this machine. `README.md`, "Looking at work as it is
+  made", has how the working copy is served to a phone. Which network
+  the machine is opened to is the owner's decision, **and the address
+  is theirs: do not write it in the repository**, nor the machine's
+  name. Before you send a first link, check that the server answers
+  at it, with the page you have just built. If their device cannot
+  reach this machine at all, send pictures (`npm run shot`) and say
+  that a link would be better.
+- **One question at a time, and the smallest thing that settles it.**
+  One tree stood in an empty glasshouse settles how big the trees
+  are, and the garden is then designed round a tree that is known to
+  be right. A whole garden built first is expensive to think again
+  about. Small is not rough: the one tree must be finished enough to
+  judge what standing under it is like.
 - **Decide where the owner will stand as you decide what to build.**
-  Before building, ask yourself from where the thing will be judged,
-  and what must be in view together for that. It often changes what
-  you build. Something that passes, and a thing that records its
-  passing, want one view with both in it and one close on the record,
-  both at the same moment.
-- **A tour is a list in `src/70-tour.js`, and a stop is a row**: a
-  name, a few words for the bar, where to stand and which way to
-  look. Its top says the rest. The page opens at it by its address,
-  `?tour=courtyard`, or `?tour=courtyard.portal` for one stop, with
-  two arrows to step through the others, the stop's name between
-  them (pressing it comes back to the view, from its start) and a
-  cross to leave. The visitor can still walk and look about. **A tour
-  is walked alone**: the page makes no connection for presence, chat
-  or voice, so nobody is met and nobody need sign in. It is not a
-  place: it is not in the Places menu or in `place.json`.
-- **Every stop is there because it helps the owner judge something.**
-  Often that is the thing as a visitor comes upon it, then from where
-  they would naturally stand, then whatever is worth a close look.
-  Sometimes it is one stop. A walk through a new part of the place
-  may be twelve. Do not make a tour because this file says to: a lamp
-  moved a little is one link to a stop that is there already, and a
-  sentence. Two ways of doing something are two tours, or two stops
-  side by side.
-- **For a thing nobody can walk close to**, a stop can bring the
-  view nearer (`zoom`), and differently on an upright screen.
-- **For something that moves**, give the stop a time (`t`) a second
-  or two before the moment worth seeing: the owner sees it at once,
-  and again by pressing the stop's name. This works because every
-  moving thing here is given the page's one clock, which a stop can
-  set. If you make something go by the time of day, so that every
-  visitor sees it at the same moment, give it a clock a tour can set
-  as well, and see that everything that depends on that moment
-  agrees when it is played again: the train, the pen that records
-  it, and what is already drawn on the paper.
+  Ask yourself from where the thing will be judged, and what must be
+  in view together for that. It often changes what you build.
+  Something that passes, and a thing that records its passing, want
+  one view with both in it and one close on the record, both at the
+  same moment. Sometimes what is to be judged is going from one spot
+  to another (through a doorway, round a corner, past something that
+  hides something else), and no view from one spot shows it: start
+  the owner where the movement starts, and say what to do.
+- **Choose the views that help them judge it.** A tour is a list in
+  `src/70-tour.js` and a view is a row of it, a stop; the top of
+  that file says all that a stop can hold. `?tour=courtyard.portal`
+  after the page's address opens the page there, alone, with arrows
+  to the tour's other stops. Every stop is there because it helps
+  the owner judge something. Sometimes that is one stop; a walk
+  through a new part of the place may be twelve. Do not make a tour
+  because this file says to: a lamp moved a little is one link to a
+  stop that is there already, and a sentence. For a thing nobody can
+  walk close to, a stop can bring the view nearer (`zoom`). For
+  something that moves, give the stop a time (`t`) a second or two
+  before the moment worth seeing: the owner sees it at once, and
+  again by pressing the stop's name. That works because every moving
+  thing here goes by the page's one clock, which a stop can set. If
+  you make something go by the time of day, so that all visitors see
+  it together, give it a clock that a tour can set as well, and see
+  that all that depends on the moment agrees when it is played again:
+  the train, the pen that records it, and what is already drawn on
+  the paper.
+- **Let the owner try a choice with their own hands.** Where the
+  question is which of two looks better, or how much of something is
+  right (a colour, a size, a speed), a switch or a slider on the
+  page, for a while, answers it faster than rounds of pictures:
+  "Sound", below, does this for how loud each sound is. Show the
+  number it is at, so that they can send it back to you. A setting
+  in the address (`?tour=courtyard.portal&paint=off`) is kept from
+  stop to stop, so two links can show the two ways. When the choice
+  is made, write the number into the code and take the control out.
 - **Look at every stop yourself before you send it**, as the owner
-  will see it: with the bar, at a phone's shape as well as a
-  desktop's. The bar may sit over the very thing the stop is for;
-  give the stop a second framing (`tall`) if the point of it is lost
-  on an upright screen. A shot can name a stop, so the picture you
-  look at is the view they will be shown:
+  will see it: with the bar, and at a phone's shape as well as a
+  desktop's.
 
   ```
-  npm run shot -- '{"cfg":{"manual":true,"tour":"courtyard"},"shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
-  npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"tour":"courtyard"},"shots":[{"out":"shots/try_phone.jpg","tour":"courtyard.portal"}]}'
+  npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"tour":"courtyard"},"shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
   ```
 
-  (`cfg` opens the tour, as the address would, so that the bar is in
-  the picture.) A shot of anything that moves may give a time,
-  `"t": 3.6`, whether it names a stop, a place or a spot to stand;
-  and a shot of a stop that has a time may be `"after": 1.2` seconds
-  later than it, so that the start, the middle and the end of
-  something are three shots of one stop. Run the tests that bear on
-  the change before you send anything, too (`npm run test:walk`
-  after a change to what is solid): the owner should not be the
-  first to find that a trial is broken.
-- **Say what you think.** The owner has a collaborator who has
-  looked, and not only a builder. A message that carries the links
-  says what changed and what did not, gives each link whole with what
-  to look for, says what you make of it, and asks the question that
-  is left. Like this (the address is made up):
+  See that the thing is in the view at all, and not under the bar: a
+  good view of the yard is the wrong link if a wall stands between
+  it and what you changed. Run the tests that bear on the change too
+  (`npm run test:walk` after a change to what is solid). The owner
+  should not be the first to find that a trial is broken.
+- **Send the links, and say what you make of it.** The owner has a
+  collaborator who has looked, and not only a builder. Say what
+  changed and what did not, give each link whole with what to look
+  for, and say what you think. If a choice is left, or you are
+  unsure of something, say what. Like this (the address is made up):
 
   > The portal's glow now takes eight seconds to go from pink to blue
   > and back, where it took five. Nothing else has changed.
@@ -370,52 +364,27 @@ How to do it well:
   > http://192.0.2.10:8780/?tour=courtyard.portal
   > The glow, close, from all pink. Press the name to see it again.
   >
-  > http://192.0.2.10:8780/?tour=courtyard.arrival
-  > The same from where a visitor arrives, which is where most will
-  > first see it.
+  > http://192.0.2.10:8780/?tour=courtyard.across
+  > The same from across the yard, which is about how far off most
+  > visitors will first see it.
   >
-  > Close to, I think eight is calm without being dead. From the far
-  > end of the yard I am less sure: it reads almost as paint. Does it
-  > still look like a way out to you from there?
+  > Close to, I think eight is calm without being dead. From across
+  > the yard I am less sure: it reads almost as paint. Does it still
+  > look like a way out to you from there?
 
-  For a long tour, send the link to its start and perhaps two stops
-  worth going straight to. Nobody wants thirteen links.
+  Do not find a doubt to fill the space. Sometimes the whole message
+  is one link and "I think we have it." For a long tour, send the
+  link to its start and perhaps two stops worth going straight to.
 - **When the owner says something is wrong, keep everything that was
   right**: what they had agreed to, and the stop and the moment they
   looked from, so that they compare like with like. If they tell you
-  where they were standing when they saw a fault (`#position=on`
-  after the address shows it), make that the first stop of what you
-  send back.
-- **Let the owner try a choice with their own hands.** Where the
-  question is which of two looks better, or how much of something is
-  right (a colour, a size, a speed, how bright), a switch or a slider
-  on the page, for a while, answers it faster than rounds of
-  pictures: "Sound", below, does this for how loud each sound is.
-  Show the number it is at, so that they can send it back to you. A
-  setting in the address (`?tour=courtyard.portal&paint=off`) is
-  kept as the stops change, so two links can show the two ways. When
-  the choice is made, write the number into the code and take the
-  control out.
-- **One question at a time, and the smallest thing that settles it.**
-  One tree stood in an empty glasshouse settles how big the trees
-  are, and the garden is then designed round a tree that is known to
-  be right. A whole garden built first is expensive to think again
-  about. Small is not rough: the one tree must be finished enough to
-  judge what standing under it is like.
-- **Afterwards.** Keep the tours that show something the owner agreed
-  to, and take out those of trials that were dropped. Write in
-  `docs/DESIGN.md`, with the thing itself, which link shows it
-  (`?tour=courtyard.portal`: the part after the address, which is
-  the same wherever the site is served), so that whoever changes it
-  later can look at the same view. That belongs there and not in
-  this file, which is for how to work here. A tour on the published
-  site can be opened by anyone who has its address: put nothing in
-  one that is not for visitors to see.
-- `npm run test:tour` checks the bar and the three stops of the
-  template's own tour, at a desktop's shape and a phone's, and leaves
-  pictures in `shots/`. When you change the tours, change
-  `test/tour.json` and `test/tour-phone.json` to match, or let them
-  go with the template's tour if you take it out.
+  where they stood when they saw a fault (`#position=on` after the
+  address shows it), make that the first stop of what you send back.
+- **Afterwards**, keep the tours that show something the owner
+  agreed to, and say in `docs/DESIGN.md`, with the thing itself,
+  which link shows it (`?tour=courtyard.portal`). Take out those of
+  trials that were dropped. A tour on the published site can be
+  opened by anyone who has its address.
 
 ## Figures of a visitor's own
 

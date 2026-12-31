@@ -134,14 +134,19 @@ checked.
   The same thing in two of the keeper's own sites was tried by a
   person on the deployed sites that day; this one was not.
 - Tours for the owner to look at (31 December 2026): `?tour=courtyard`
-  opens the page alone at the first of three views, with a bar to
+  opens the page alone at the first of four views, with a bar to
   step through them. `npm run test:tour` passes: the bar, each stop,
   the clock put to a stop's time, the view brought nearer at a stop
   that asks it, the address following the stop with the rest of it
   kept, no connection for presence, chat or voice, a shot that names
   a stop moving the bar to it, and at a phone's shape the stop's
-  other framing and a bar that fits. Its six pictures were looked
-  at. A
+  other framing and a bar that fits. Its pictures were looked at.
+  The fourth view, the portal from across the yard, is there
+  because the agent that keeps Vaporum Base read in the geometry
+  that the portal cannot be seen from where a visitor arrives, which
+  an example in `AGENTS.md` had sent the owner to look from: the
+  freestanding wall is between. Its picture, at both shapes, shows
+  the doorway clear. A
   first try of the bar wrapped its words one to a line on a phone,
   and a second cut them short: the count went under the words and
   the example's words were shortened. Headless Chromium for all of that.
@@ -149,7 +154,12 @@ checked.
   day and found it "worked well"; on which device was not said.
   That was before the agent that keeps Vaporum Base read it and
   asked for the nearer view, the address kept, and a named shot that
-  moves the bar: nobody has opened a tour since those.
+  moves the bar: nobody has opened a tour since those, nor since its
+  second reading (the way out kept in step with the address, the
+  fourth view, and "Showing the owner" made shorter and put in the
+  order an agent meets its decisions). After that second reading
+  `npm run check`, `test:tour` and `test:page` were run, and not the
+  whole suite: nothing else in the page changed.
   The whole suite passed (exit 0) with the code of core `0c841be`
   copied in before that core was on GitHub; once pinned to it, the
   installed copy was compared file by file and found the same, and

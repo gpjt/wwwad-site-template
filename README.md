@@ -45,6 +45,27 @@ one run. (The site's usual port is the one in `package.json`.)
 npm run serve -- --port 8790
 ```
 
+### Looking at work as it is made
+
+`npm run serve` answers this machine alone. To look from a phone as
+your agent works, which is how a place gets built quickest, serve it
+at an address of this machine's that the phone can reach:
+
+```
+npm run serve -- --host 192.0.2.10
+```
+
+with your machine's address in place of that one. If the machine is on
+a private network you trust, use its address there. `--host 0.0.0.0`
+listens on every network the machine is on, which is more than a
+phone in the same room needs. Leave it running: after each change the
+agent builds the page again, and you load it again.
+
+Your agent will send you links that open the page at a view of what
+it has just made: `?tour=courtyard` after the address opens the first
+of a few views, with nobody else there and arrows to step through
+them (`src/70-tour.js`, and "Showing the owner" in `AGENTS.md`).
+
 **There is no sign-in button yet, and that is as it should be.**
 Without sign-in set up, everyone is a watcher: you can walk, but nobody
 sees you, there is no chat, and the page offers no way to sign in. The
@@ -181,12 +202,6 @@ a list of friends, or everyone but a list of those you keep out.
   voice chat and how far a voice carries (take `"voice"` out and it
   has none).
 - `static/` those files: one picture, for the portal's doorway.
-- Tours: put `?tour=courtyard` after the page's address and it opens
-  at the first of a few views, with nobody else there and arrows to
-  step through them. They are for you to look at what is being
-  built, on a phone as easily as a desktop: your agent makes one for each thing it
-  wants you to see, and sends you the links (`src/70-tour.js`, and
-  "Showing the owner" in `AGENTS.md`).
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for

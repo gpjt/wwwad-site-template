@@ -24,8 +24,8 @@ links to views of it, which the owner opened on a phone, and nothing
 was built in for good until they had looked. Its agent wrote up what
 made that quick, and this is that, made the template's own. Three
 faults in the tools that the same agent reported are cured with it.
-That agent then read a first version and said what it lacked, which
-is in here too.
+That agent then read a first version, and a second, and said what
+each lacked, which is in here too.
 
 **In the shared library** (`wwwad-core` at the commit in
 `package.json` here): the shot tool counts an error on the page's
@@ -43,8 +43,8 @@ them**: that is the cure, and the error is the thing to fix.
   `?tour=courtyard` in the page's address opens the page at the
   first, alone, with no connection for presence, chat or voice, and
   with a bar to step through them. Whatever else is in the address
-  is kept as the stops change. The template's own tour has three
-  stops.
+  is kept as the stops change, and by the way out. The template's
+  own tour has four stops.
 - `src/page.html`: the bar (`#tour`) and its styles.
 - `src/80-visitors.js`: no server is connected to while a tour is
   open (the `url` line).
@@ -61,6 +61,8 @@ them**: that is the cure, and the error is the thing to fix.
 - `leftovers.mjs`: a file under `static/` named in the middle of a
   web address is no longer looked for here; and when it cannot run
   git it says that nothing was checked and exits 1.
+- `README.md`: "Looking at work as it is made", for the owner: how
+  the working copy is served to a phone.
 - `AGENTS.md`: a rule, "Make it easy for the owner to look too", and
   a section, "Showing the owner": the way of working, settling on the
   first day how the owner will see work in progress, deciding where
@@ -95,13 +97,17 @@ working. Take from here only what it lacks.
    likely grown things of its own. Add to yours the line that looks
    up `s.tour`, the line for `s.after`, the one that sets the clock
    from `s.t` for every kind of shot, and the one that sets
-   `camera.zoom`. Add `clock` and `zoom` to what `__dbg` gives: the
-   tests below read both.
+   `camera.zoom`. The clock's line uses `step`, which the template
+   declares just above it (`const step = 0.016`) and passes to both
+   walking kinds' `update(step)` in place of the number: take that
+   too. Add `clock` and `zoom` to what `__dbg` gives: the tests
+   below read both.
 6. Take the two specs in `test/`, change what they expect to your
    stops, and add `test:tour` to `package.json`, both as a script of
    its own and at the end of `test`.
-7. Take the rule and the section from `AGENTS.md`, and ask the owner
-   how they want to look at work in progress.
+7. Take the rule and the section from `AGENTS.md`, and "Looking at
+   work as it is made" from `README.md`, and ask the owner how they
+   want to look at work in progress.
 8. Run `npm test` again, and look at the pictures `test:tour` leaves
    in `shots/`.
 
