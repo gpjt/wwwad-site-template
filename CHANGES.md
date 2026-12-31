@@ -16,6 +16,73 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 31 December 2026, last: tours for the owner to look at
+
+The site made from this template that got furthest did so by a way of
+working its agent and owner fell into: every proposal came back as
+links to views of it, which the owner opened on a phone, and nothing
+was built in for good until they had looked. Its agent wrote up what
+made that quick, and this is that, made the template's own. Three
+faults in the tools that the same agent reported are cured with it.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here): the shot tool counts an error on the page's
+console as a problem. three.js reports a shader that will not compile
+there and then draws the scene without it, so a picture with a hole
+in it was passing. **A site whose shots print such an error now fails
+them**: that is the cure, and the error is the thing to fix.
+
+**In the template's own files:**
+
+- `src/70-tour.js`, new: tours. A list of stops, each a row (a name,
+  a few words, where to stand, which way to look, and optionally a
+  second framing for an upright screen, a time for the page's clock,
+  and which floor). `?tour=courtyard` in the page's address opens the
+  page at the first, alone and connected to nothing, with a bar to
+  step through them. The template's own tour has three stops.
+- `src/page.html`: the bar (`#tour`) and its styles.
+- `src/80-visitors.js`: no server is connected to while a tour is
+  open (the `url` line).
+- `src/90-walk.js`: `tourBegin()` once the place is made; and in the
+  tests' `view`, a shot may name a stop of a tour (`"tour":
+  "courtyard.portal"`) and any shot may give a time (`"t"`), which
+  only a free camera's could before. `__dbg.clock` reads the clock.
+- `test/tour.json` and `test/tour-phone.json`, and `npm run
+  test:tour` in `package.json`, which is part of `npm test`.
+- `leftovers.mjs`: a file under `static/` named in the middle of a
+  web address is no longer looked for here; and when it cannot run
+  git it says that nothing was checked and exits 1.
+- `AGENTS.md`: a rule, "Make it easy for the owner to look too", and
+  a section, "Showing the owner": the way of working, settling on the
+  first day how the owner will see work in progress, what goes in a
+  tour, switches and sliders for a choice, and one question at a
+  time.
+
+**What to do in a copy.** Move the pin for the shot tool's cure, and
+run `npm test`; if a shot now fails on an error in the console, that
+error was there before and is worth curing.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#0c841bebd4fc2210dab79ed028f5dcff3fb4b1351341c4658c5cdda72b000d8a"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+The rest is by hand, and worth it for any site whose owner looks at
+work as it is made:
+
+1. Take `src/70-tour.js`, and make its list your own place's.
+2. Take the `#tour` element and its styles from `src/page.html`.
+3. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
+4. In `src/90-walk.js`, call `tourBegin()` where the template does,
+   and take the template's `view` for its `tour` and `t`. If your
+   page's clock is not called `clock`, change `70-tour.js` to match.
+5. Take the two specs in `test/` and the `test:tour` line, and change
+   what they expect to your stops.
+6. Take the rule and the section from `AGENTS.md`, and ask the owner
+   how they want to look at work in progress.
+
 ## 31 December 2026, later: an avatar's head tips, and its frame
 
 A visitor wearing a figure of their own (an avatar) looked up at

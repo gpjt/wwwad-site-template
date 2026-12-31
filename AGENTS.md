@@ -40,6 +40,11 @@ top of the file).
   code. After any change to how the place looks, render pictures and
   look at them (`npm run shot`, below). Say what you saw, and say so if
   you could not look.
+- **Make it easy for the owner to look too.** When they say to try
+  something that can be seen, what comes back from you is links that
+  open the page at views of it, and not a description of it. It is
+  built in for good, and committed, when they have looked and said it
+  is right. "Showing the owner", below, has how.
 - **After any change to what is solid or what can be stood on, run the
   walking routes** (`npm run test:walk`), and add a route for anything
   new that people can walk on or bump into.
@@ -168,6 +173,7 @@ npm run test:presence    # two browsers and the real server: seeing each other, 
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
 npm run test:gaze        # two browsers and the real server: one looks up and down, and the other sees the head tip as far
+npm run test:tour        # the tour's bar and its stops, at a desktop's shape and a phone's ("Showing the owner")
 npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fetched and put on against the real server. Pictures to look at, and checks
 ```
 
@@ -244,6 +250,100 @@ tipped.
 To find the numbers for a spot, walk there in `npm run serve` with
 `#position=on` after the address (`http://localhost:8780/#position=on`).
 A line at the top gives `x, y, z yaw degrees`.
+
+## Showing the owner
+
+The owner cannot review a place by reading what you say you built,
+any more than you can by reading code. The way of working that has
+served best, in the sites made from this template:
+
+1. The owner says what they would like, or you suggest something.
+2. You say briefly what you would do, and they say to try it.
+3. **You build the least that shows it, look at it yourself, and send
+   links**: a short tour of views, each a link they can press, each
+   with a line saying what to look for.
+4. They look, usually on a phone, and say what they think. You change
+   it and they load the same links again. This goes round as often as
+   it needs to.
+5. When they say it is right, it is finished properly (tests, notes),
+   and committed. Not before: until then it is a trial.
+
+This is for whatever can be seen or heard in the place. For the rest
+(sign-in, putting the site on the web, a fix to a test) there is
+nothing to tour, and a test's result or a plain account is the
+answer.
+
+- **On the first day, settle how the owner will look at work in
+  progress.** Ask which device they will mostly look on, and whether
+  it can reach this machine. `npm run serve` serves the working copy
+  at `http://localhost:8780/`; `npm run serve -- --host 0.0.0.0`
+  lets a phone on the same network open it at this machine's
+  address. Leave it running. The page is read afresh each time it is
+  asked for, so after a change you run `npm run build` and they load
+  the page again: nothing is restarted. Whether to open the machine
+  to a network, and to which, is the owner's decision. **The address
+  is theirs too: do not write it in the repository**, nor the
+  machine's name. If their device cannot reach this machine at all,
+  send pictures (`npm run shot`) and say that a link would be
+  better.
+- **A tour is a list in `src/70-tour.js`, and a stop is a row**: a
+  name, a few words for the bar, where to stand and which way to
+  look. Its top says the rest. The page opens at it by its address,
+  `?tour=courtyard`, or `?tour=courtyard.portal` for one stop, with
+  two arrows to step through the others, the stop's name between
+  them (pressing it comes back to the view, from its start) and a
+  cross to leave. The visitor can still walk and look about. **A tour
+  is walked alone**: the page connects to nothing, nobody is met, and
+  nobody need sign in. It is not a place: it is not in the Places
+  menu or in `place.json`.
+- **What to put in one.** Usually three stops: the thing as a visitor
+  comes upon it, the view from where they would naturally stand, and
+  whatever is worth a close look. Two ways of doing something are two
+  tours, or two stops side by side. For something that moves, give
+  the stop a time (`t`) a second or two before the moment worth
+  seeing: the owner sees it at once, and sees it again by pressing
+  the stop's name.
+- **Look at every stop yourself before you send it.** A shot can name
+  a stop, so the picture you look at is the view they will be shown.
+  Look at it at a phone's shape as well, and give the stop a second
+  framing (`tall`) if the point of it is lost there:
+
+  ```
+  npm run shot -- '{"shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
+  npm run shot -- '{"w":390,"h":780,"shots":[{"out":"shots/try_phone.jpg","tour":"courtyard.portal"}]}'
+  ```
+
+  A shot of anything that moves may give a time, `"t": 3.6`, whether
+  it names a stop, a place or a spot to stand: the page's clock is
+  put there first.
+- **Send the links whole**, one to a line, so that each can be
+  pressed, with what to look for beside it. Keep them working while
+  the thing is being settled: the same link after each change is
+  what lets the owner compare.
+- **Afterwards.** Keep the tours that show something the owner agreed
+  to, and write down here which link shows what was agreed, so that
+  whoever changes it later can look at the same view. Take out the
+  ones for trials that were dropped. A tour on the published site can
+  be opened by anyone who has its address: put nothing in one that
+  is not for visitors to see.
+- **Let the owner try a choice with their own hands.** Where the
+  question is which of two looks better, or how much of something is
+  right (a colour, a size, a speed, how bright), a switch or a slider
+  on the page, for a while, answers it faster than rounds of
+  pictures: "Sound", below, does this for how loud each sound is.
+  Show the number it is at, so that they can send it back to you.
+  When the choice is made, write the number into the code and take
+  the control out.
+- **One question at a time.** Find the smallest thing that would
+  settle the next question, build that, and show it. One tree stood
+  in an empty glasshouse settles how big the trees are, and the
+  garden is then designed round a tree that is known to be right. A
+  whole garden built first is expensive to think again about.
+- `npm run test:tour` checks the bar and the three stops of the
+  template's own tour, at a desktop's shape and a phone's, and leaves
+  pictures in `shots/`. When you change the tours, change
+  `test/tour.json` and `test/tour-phone.json` to match, or let them
+  go with the template's tour if you take it out.
 
 ## Figures of a visitor's own
 
@@ -774,6 +874,8 @@ uses what an earlier one defines.
 - `src/40-scene.js` **the place itself. Start here.**
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
+- `src/70-tour.js` tours: views for the owner to look at, opened by
+  the page's address ("Showing the owner", above).
 - `src/80-visitors.js` how other people are drawn, both as this
   place's own figure and in a figure of their own ("Figures of a
   visitor's own", above), and the join to the shared visitors code.

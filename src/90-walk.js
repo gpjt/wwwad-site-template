@@ -79,6 +79,7 @@ async function main() {
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  if (tour) tourBegin();                                    // the address asked for a tour: its bar, and its first view (70-tour.js)
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });
@@ -89,18 +90,24 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
-    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
+    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, { pos: [x, y, z], look: [x, y, z] },
+    // or { tour: 'courtyard.portal' } for a stop of a tour (70-tour.js), which is then the view the owner is shown by that name.
+    // With any of them, t: seconds puts the page's clock there first, for a picture of something that moves at a moment of it.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
-      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
-      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
+      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); s = Object.assign(stop, s); }
+      const step = 0.016;                                  // a walking view moves the body on by one frame, and the clock with it
+      if (s.t !== undefined) clock = s.place !== undefined || s.walk ? s.t - step : s.t;
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(step); }
+      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(step); }
+      else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
+    get clock() { return clock; },                          // the page's clock, in seconds: what a stop of a tour, or a shot's t, sets
     get voice() { return voice; }, get sound() { return sound; },       // voice chat and the sound controls (85-sound.js), for the voice test: read when asked for, so it does not matter that they are made after these hooks, if they are
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list, dt) => drawVisitors(list, dt),      // for a picture with figures in it and no server

@@ -16,7 +16,8 @@
     "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/voice.cjs",
     "test:avatar": "node build.mjs && node node_modules/wwwad-core/test/tools/avatar.cjs",
     "test:gaze": "node build.mjs && node test/gaze.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar && npm run test:gaze",
+    "test:tour": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs tour.json && node node_modules/wwwad-core/test/tools/shot.cjs tour-phone.json",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:avatar && npm run test:gaze && npm run test:tour",
     "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs",
     "leftovers": "node leftovers.mjs"
   },

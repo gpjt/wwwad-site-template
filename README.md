@@ -181,6 +181,12 @@ a list of friends, or everyone but a list of those you keep out.
   voice chat and how far a voice carries (take `"voice"` out and it
   has none).
 - `static/` those files: one picture, for the portal's doorway.
+- Tours: put `?tour=courtyard` after the page's address and it opens,
+  alone, at the first of a few views, with arrows to step through
+  them. They are for you to look at what is being built, on a phone
+  as easily as a desktop: your agent makes one for each thing it
+  wants you to see, and sends you the links (`src/70-tour.js`, and
+  "Showing the owner" in `AGENTS.md`).
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for

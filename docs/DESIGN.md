@@ -133,6 +133,17 @@ checked.
   high when she looks up. Headless Chromium, each picture a still.
   The same thing in two of the keeper's own sites was tried by a
   person on the deployed sites that day; this one was not.
+- Tours for the owner to look at (31 December 2026): `?tour=courtyard`
+  opens the page alone at the first of three views, with a bar to
+  step through them. `npm run test:tour` passes: the bar, each stop,
+  the clock put to a stop's time, the address following the stop,
+  nothing connected to, and at a phone's shape the stop's other
+  framing and a bar that fits. Its four pictures were looked at. A
+  first try of the bar wrapped its words one to a line on a phone,
+  and a second cut them short: the count went under the words and
+  the example's words were shortened. Headless Chromium for all of that.
+  Giles opened the tour's links from a served working copy the same
+  day and found it "worked well"; on which device was not said.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing
