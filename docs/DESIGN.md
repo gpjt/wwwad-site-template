@@ -159,7 +159,12 @@ checked.
   fourth view, and "Showing the owner" made shorter and put in the
   order an agent meets its decisions). After that second reading
   `npm run check`, `test:tour` and `test:page` were run, and not the
-  whole suite: nothing else in the page changed.
+  whole suite: nothing else in the page changed. On a third reading
+  that agent tried the section as a stranger would (the owner asks
+  for a bench along the yellow wall) and called it done: "I'd ship
+  this to a new agent." Untried still, and the test that counts: a
+  new agent, with a new owner and a new site, falling into this way
+  of working from the instructions alone.
   The whole suite passed (exit 0) with the code of core `0c841be`
   copied in before that core was on GitHub; once pinned to it, the
   installed copy was compared file by file and found the same, and

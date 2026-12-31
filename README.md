@@ -59,7 +59,9 @@ with your machine's address in place of that one. If the machine is on
 a private network you trust, use its address there. `--host 0.0.0.0`
 listens on every network the machine is on, which is more than a
 phone in the same room needs. Leave it running: after each change the
-agent builds the page again, and you load it again.
+agent builds the page again, and you load it again. If you do not
+know which address to use, tell your agent where the page is running
+and how your phone gets onto the network, and ask it to help.
 
 Your agent will send you links that open the page at a view of what
 it has just made: `?tour=courtyard` after the address opens the first
