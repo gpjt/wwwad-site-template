@@ -136,14 +136,24 @@ checked.
 - Tours for the owner to look at (31 December 2026): `?tour=courtyard`
   opens the page alone at the first of three views, with a bar to
   step through them. `npm run test:tour` passes: the bar, each stop,
-  the clock put to a stop's time, the address following the stop,
-  nothing connected to, and at a phone's shape the stop's other
-  framing and a bar that fits. Its four pictures were looked at. A
+  the clock put to a stop's time, the view brought nearer at a stop
+  that asks it, the address following the stop with the rest of it
+  kept, no connection for presence, chat or voice, a shot that names
+  a stop moving the bar to it, and at a phone's shape the stop's
+  other framing and a bar that fits. Its six pictures were looked
+  at. A
   first try of the bar wrapped its words one to a line on a phone,
   and a second cut them short: the count went under the words and
   the example's words were shortened. Headless Chromium for all of that.
   Giles opened the tour's links from a served working copy the same
   day and found it "worked well"; on which device was not said.
+  That was before the agent that keeps Vaporum Base read it and
+  asked for the nearer view, the address kept, and a named shot that
+  moves the bar: nobody has opened a tour since those.
+  The whole suite passed (exit 0) with the code of core `0c841be`
+  copied in before that core was on GitHub; once pinned to it, the
+  installed copy was compared file by file and found the same, and
+  `npm run test:tour` was run again.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing

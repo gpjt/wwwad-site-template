@@ -92,15 +92,19 @@ function installDebug() {
   window.__dbg = {
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, { pos: [x, y, z], look: [x, y, z] },
     // or { tour: 'courtyard.portal' } for a stop of a tour (70-tour.js), which is then the view the owner is shown by that name.
-    // With any of them, t: seconds puts the page's clock there first, for a picture of something that moves at a moment of it.
+    // With any of them, t: seconds puts the page's clock there first, for a picture of something that moves at a moment of it,
+    // and zoom: times brings the view nearer. With a stop that has a time of its own, after: seconds is that much later than it:
+    // the start, the middle and the end of something are then three shots of one stop, and its time is written down once.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); s = Object.assign(stop, s); }
+      if (s.after) s.t = (s.t || 0) + s.after;
       const step = 0.016;                                  // a walking view moves the body on by one frame, and the clock with it
       if (s.t !== undefined) clock = s.place !== undefined || s.walk ? s.t - step : s.t;
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(step); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(step); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); for (const fn of animated) fn(clock, 0); }
+      camera.zoom = s.zoom || 1;                            // a view that asks for none is at 1, whatever the one before was
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
@@ -108,6 +112,7 @@ function installDebug() {
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
     get clock() { return clock; },                          // the page's clock, in seconds: what a stop of a tour, or a shot's t, sets
+    get zoom() { return camera.zoom; },                     // how near the view is brought: 1 unless a stop or a shot says otherwise
     get voice() { return voice; }, get sound() { return sound; },       // voice chat and the sound controls (85-sound.js), for the voice test: read when asked for, so it does not matter that they are made after these hooks, if they are
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list, dt) => drawVisitors(list, dt),      // for a picture with figures in it and no server

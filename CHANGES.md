@@ -24,6 +24,8 @@ links to views of it, which the owner opened on a phone, and nothing
 was built in for good until they had looked. Its agent wrote up what
 made that quick, and this is that, made the template's own. Three
 faults in the tools that the same agent reported are cured with it.
+That agent then read a first version and said what it lacked, which
+is in here too.
 
 **In the shared library** (`wwwad-core` at the commit in
 `package.json` here): the shot tool counts an error on the page's
@@ -37,16 +39,23 @@ them**: that is the cure, and the error is the thing to fix.
 - `src/70-tour.js`, new: tours. A list of stops, each a row (a name,
   a few words, where to stand, which way to look, and optionally a
   second framing for an upright screen, a time for the page's clock,
-  and which floor). `?tour=courtyard` in the page's address opens the
-  page at the first, alone and connected to nothing, with a bar to
-  step through them. The template's own tour has three stops.
+  how much nearer the view is brought, and which floor).
+  `?tour=courtyard` in the page's address opens the page at the
+  first, alone, with no connection for presence, chat or voice, and
+  with a bar to step through them. Whatever else is in the address
+  is kept as the stops change. The template's own tour has three
+  stops.
 - `src/page.html`: the bar (`#tour`) and its styles.
 - `src/80-visitors.js`: no server is connected to while a tour is
   open (the `url` line).
-- `src/90-walk.js`: `tourBegin()` once the place is made; and in the
-  tests' `view`, a shot may name a stop of a tour (`"tour":
-  "courtyard.portal"`) and any shot may give a time (`"t"`), which
-  only a free camera's could before. `__dbg.clock` reads the clock.
+- `src/90-walk.js`: `tourBegin()` once the place is made. In the
+  tests' `view`: a shot may name a stop of a tour (`"tour":
+  "courtyard.portal"`), and if that tour is open its bar and the
+  address go to the stop as well; any shot may give a time (`"t"`),
+  which only a free camera's could before, or `"after"`, seconds
+  later than a stop's own time; and any may bring the view nearer
+  (`"zoom"`). Two things for the tests to read: `__dbg.clock` and
+  `__dbg.zoom`.
 - `test/tour.json` and `test/tour-phone.json`, and `npm run
   test:tour` in `package.json`, which is part of `npm test`.
 - `leftovers.mjs`: a file under `static/` named in the middle of a
@@ -54,9 +63,10 @@ them**: that is the cure, and the error is the thing to fix.
   git it says that nothing was checked and exits 1.
 - `AGENTS.md`: a rule, "Make it easy for the owner to look too", and
   a section, "Showing the owner": the way of working, settling on the
-  first day how the owner will see work in progress, what goes in a
-  tour, switches and sliders for a choice, and one question at a
-  time.
+  first day how the owner will see work in progress, deciding where
+  the owner will stand as you decide what to build, what goes in a
+  tour, what the message that carries the links says, switches and
+  sliders for a choice, and one question at a time.
 
 **What to do in a copy.** Move the pin for the shot tool's cure, and
 run `npm test`; if a shot now fails on an error in the console, that
@@ -70,18 +80,30 @@ npm test
 ```
 
 The rest is by hand, and worth it for any site whose owner looks at
-work as it is made:
+work as it is made. **If your site already has a way of its own to
+open at a view alone** (a preview, a survey), keep it: its links are
+in your notes and your owner's messages, and they should go on
+working. Take from here only what it lacks.
 
-1. Take `src/70-tour.js`, and make its list your own place's.
-2. Take the `#tour` element and its styles from `src/page.html`.
-3. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
-4. In `src/90-walk.js`, call `tourBegin()` where the template does,
-   and take the template's `view` for its `tour` and `t`. If your
-   page's clock is not called `clock`, change `70-tour.js` to match.
-5. Take the two specs in `test/` and the `test:tour` line, and change
-   what they expect to your stops.
-6. Take the rule and the section from `AGENTS.md`, and ask the owner
+1. Take `leftovers.mjs` whole.
+2. Take `src/70-tour.js`, and make its list your own place's. If
+   your page's clock is not called `clock`, change the file to match.
+3. Take the `#tour` element and its styles from `src/page.html`.
+4. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
+5. In `src/90-walk.js`, call `tourBegin()` where the template does.
+   In the tests' `view`, do not take the template's whole: yours has
+   likely grown things of its own. Add to yours the line that looks
+   up `s.tour`, the line for `s.after`, the one that sets the clock
+   from `s.t` for every kind of shot, and the one that sets
+   `camera.zoom`. Add `clock` and `zoom` to what `__dbg` gives: the
+   tests below read both.
+6. Take the two specs in `test/`, change what they expect to your
+   stops, and add `test:tour` to `package.json`, both as a script of
+   its own and at the end of `test`.
+7. Take the rule and the section from `AGENTS.md`, and ask the owner
    how they want to look at work in progress.
+8. Run `npm test` again, and look at the pictures `test:tour` leaves
+   in `shots/`.
 
 ## 31 December 2026, later: an avatar's head tips, and its frame
 
