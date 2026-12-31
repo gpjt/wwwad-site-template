@@ -16,6 +16,47 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 31 December 2026, later: an avatar's head tips too
+
+A visitor wearing a figure of their own (an avatar) looked up at
+someone, and its head did not move: nobody could see where they
+looked. It tips now, as the site's own figures do.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here,
+`be1f55b552eaa325b69a55709d00b78395db91a580bb8a57b8b4f1421e54b2b0`):
+a figure's head is the bone its file's `eyes` hang from, and the
+shared code tips that bone by its wearer's look, 34 degrees at most.
+Core's `docs/AVATARS.md`, "A head that tips", has all of it.
+
+**Nothing in the template's own files changed**, and nothing in a
+site's does: the visitors code hands each wearer's look to their
+figure before your `draw` is called, and the points `step` gives
+back are already tipped.
+
+**What to do in a copy.** Only a site that takes avatars
+(`"avatars": true` in `place.json`) gains anything. Move the pin and
+run the tests; the server and the page change together, so deploy
+both and restart the server:
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#be1f55b552eaa325b69a55709d00b78395db91a580bb8a57b8b4f1421e54b2b0"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+Two things to tell an owner who tries it:
+
+- **A figure tips only if its file hangs its `eyes` from a head
+  bone.** One with no `eyes`, or with eyes that hang from nothing,
+  stands as before, and the checker says so
+  (`uv run --project node_modules/wwwad-core/server python -m
+  wwwad_server.avatar FILE.glb`).
+- **A browser that fetched a figure before this keeps the old form
+  for a year**, and in that browser the figure does not tip. A
+  private window shows it; so does clearing the site's cached files.
+
 ## 31 December 2026: a figure's head tips with its visitor's view
 
 People read each other's gaze. The template's page has always sent
@@ -57,8 +98,8 @@ already shows the look is done.
    half holds for any site. Its second reads this template's own
    meshes: its top says what to change for yours.
 
-A figure of a visitor's own (an avatar) does not tip its head yet:
-that is the shared code's to do, and is not done.
+A figure of a visitor's own (an avatar) is the shared code's to
+tip, and did not when this was written: the entry above has it.
 
 ## 30 December 2026, later still: a link to a privacy page
 

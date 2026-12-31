@@ -360,7 +360,10 @@ goes, and everyone is drawn as the courtyard draws anyone.
   that the other page is told and that this site's figure tips as
   far, and leaves pictures in `shots/`; its top says what to change
   when the figure is yours. What it does not do: the view still
-  comes from `EYES` whichever way the head tips.
+  comes from `EYES` whichever way the head tips. A figure of a
+  visitor's own is tipped by the shared code, if its file hangs its
+  `eyes` from a head bone: the points `step` gives you are already
+  tipped, and there is nothing for you to do.
 - **If your figures differ in another way**, say so there. A site
   that draws a tall build for one colour and a short one for another
   (and whose `dress` sets `v.s` and `v.tall` itself) works the
