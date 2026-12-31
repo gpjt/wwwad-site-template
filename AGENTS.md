@@ -842,9 +842,10 @@ their own). Read the whole of the one they choose before starting.
   to holds their email addresses in its log, and its owner should be
   able to say so. So, at the step that opens the site (each guide has
   it), tell the owner three things and leave the choice to them:
-  - that the site can show a "Privacy" link beside the button that
-    signs in, if they give you the address of a page: it goes in
-    `PRIVACY` in `src/80-visitors.js`, and with none there is no
+  - that the site can show a "Privacy" link in the row of buttons at
+    the foot of its page, for a watcher and for someone who has
+    joined in alike, if they give you the address of a page: it goes
+    in `PRIVACY` in `src/80-visitors.js`, and with none there is no
     link;
   - that wwwad-core's `docs/PRIVACY.md` lists what the shared code
     keeps, logs, stores in a browser and sends to anyone, and what is

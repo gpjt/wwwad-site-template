@@ -106,8 +106,8 @@ function buildVisitors() {
   };
 }
 
-// The address of this site's privacy page, if it has one: a "Privacy" link to it then stands beside the button that signs in,
-// where a visitor sees it before anything about them reaches the server. '' for none, and then there is no link.
+// The address of this site's privacy page, if it has one: a "Privacy" link to it then ends the row of buttons at the foot of
+// the page, where a visitor sees it before anything about them reaches the server, and after. '' for none, and then no link.
 // wwwad-core's docs/PRIVACY.md lists what a site keeps, logs and sends, for the page to be written from.
 const PRIVACY = '';
 

@@ -20,19 +20,23 @@ nothing here replaces them.
 
 A site that strangers can sign in to holds their email addresses in
 its log, and nothing told a visitor so. A site can now show a
-"Privacy" link beside the button that signs in, leading to a page of
-the owner's.
+"Privacy" link in the row of buttons at the foot of its page, leading
+to a page of the owner's.
 
 **In the shared library** (`wwwad-core` at the commit in
 `package.json` here,
-`149a785e46d93528cdee93bacaaa04371ed393f6a324ce94c415bd723b9e47d7`):
+`0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345`):
 an option to the visitors code, `privacy`, the address of the site's
-privacy page. The link shows for as long as the button that signs in
-or joins in does, and opens in a tab of its own. With no address
-there is no link. And a guide, `docs/PRIVACY.md`: what the shared
-code keeps, logs, stores in a browser and sends to anyone, for a
-privacy page to be written from, and what is the owner's own to find
-out.
+privacy page. The link is last in the row of buttons, for a watcher
+(beside "Sign in with Google") and for someone who has joined in
+(after Chat, the count of watchers and You) alike, and opens in a tab
+of its own. Like the buttons, it makes way while the panel or the box
+for typing chat is open. With no address there is no link. (For an
+hour that day the link went when a visitor joined in, at core
+`149a785`; pin the commit above, not that one.) And a guide,
+`docs/PRIVACY.md`: what the shared code keeps, logs, stores in a
+browser and sends to anyone, for a privacy page to be written from,
+and what is the owner's own to find out.
 
 **In the template's own files:** `src/80-visitors.js` has a constant,
 `PRIVACY`, empty, handed to the visitors code; `AGENTS.md`, "Helping
@@ -47,16 +51,19 @@ changes until an address is given. Then, where the site calls
   privacy: 'https://example.org/privacy.html',     // the address of this site's privacy page
 ```
 
-Build, and look at the foot of the page as a visitor who has not
-signed in, on a phone's width too: "Privacy" should stand beside
-"Sign in with Google" and the row should still fit. A site with
+Build, and look at the foot of the page on a phone's width too,
+twice. As a visitor who has not signed in: "Privacy" should stand
+beside "Sign in with Google". And as one who has joined in, with a
+second window watching so that the count shows: Chat, "1 watcher",
+You and "Privacy" should fit on one row. That second look is the one
+that can go wrong, in a site whose own buttons are wide. A site with
 buttons of its own class may want a rule for `.wwwad-privacy`; the
 link takes its colours from `--wwwad-panel` and `--wwwad-dim` until
 then. **Whether a site has a privacy page is its owner's choice.**
 Tell them what `AGENTS.md` says to, and do not insist.
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#149a785e46d93528cdee93bacaaa04371ed393f6a324ce94c415bd723b9e47d7"
+npm install "git+https://github.com/gpjt/wwwad-core.git#0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
 npm test
