@@ -164,7 +164,9 @@ checked.
   for a bench along the yellow wall) and called it done: "I'd ship
   this to a new agent." Untried still, and the test that counts: a
   new agent, with a new owner and a new site, falling into this way
-  of working from the instructions alone.
+  of working from the instructions alone. The steps in `CHANGES.md`
+  were taken by the palace the same day, a site older than this
+  template; what they had left out is at their end.
   The whole suite passed (exit 0) with the code of core `0c841be`
   copied in before that core was on GitHub; once pinned to it, the
   installed copy was compared file by file and found the same, and

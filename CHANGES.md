@@ -111,6 +111,22 @@ working. Take from here only what it lacks.
 8. Run `npm test` again, and look at the pictures `test:tour` leaves
    in `shots/`.
 
+Found when the first site took these steps, one whose files are not
+named as the template's are:
+
+- **The tour's file must come before the file that starts the
+  visitors code**, in the order the files are joined: that file
+  reads `tour` as the page loads, to connect to nothing. Number it
+  to suit (it was `82-tour.js` there, before `85-visitors.js`).
+- The bar's styles use the template's names for its colours
+  (`--accent`, `--dim`): change them to your page's.
+- If your `npm run shot` does not build the page first, say so
+  beside the command in your instructions, and keep `node build.mjs`
+  at the front of `test:tour`.
+- The section in `AGENTS.md` names the courtyard's stops and points
+  at the template's "Sound": put your own in, and an example message
+  about something in your own place.
+
 ## 31 December 2026, later: an avatar's head tips, and its frame
 
 A visitor wearing a figure of their own (an avatar) looked up at
