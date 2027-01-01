@@ -190,6 +190,13 @@ checked.
   on both new pins, each installed copy compared with its
   repository and found the same. Not tried on an iPhone here; the
   same cure in a swimming site of the keeper's was, and held.
+  **The steps for an existing site no longer ask for a tour of
+  the place** (1 January 2027). They said to make the tour's list
+  "your own place's", and the palace, the street and Nerathis
+  each got a tour of its landmarks from them. Giles asked whether
+  every site was meant to have one "as some kind of ritual": no.
+  A site takes the means and the way of working, and two stops
+  for the tests; tours are made when there is something to show.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing

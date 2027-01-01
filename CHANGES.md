@@ -151,14 +151,21 @@ npm test
 ```
 
 The rest is by hand, and worth it for any site whose owner looks at
-work as it is made. **If your site already has a way of its own to
-open at a view alone** (a preview, a survey), keep it: its links are
-in your notes and your owner's messages, and they should go on
-working. Take from here only what it lacks.
+work as it is made. **What you are taking is the means to show the
+owner something, and the way of working in `AGENTS.md`. Your site
+does not need a tour of itself**: a tour is made when there is
+something to show, and taken out if the trial is dropped. **If your
+site already has a way of its own to open at a view alone** (a
+preview, a survey), keep it: its links are in your notes and your
+owner's messages, and they should go on working. Take from here
+only what it lacks.
 
 1. Take `leftovers.mjs` whole.
-2. Take `src/70-tour.js`, and make its list your own place's. If
-   your page's clock is not called `clock`, change the file to match.
+2. Take `src/70-tour.js`. Its list is the courtyard's: put in its
+   place two stops of your own and no more, where a visitor arrives
+   and one other view that you know to be good, so that the tests
+   have something to step between. If your page's clock is not
+   called `clock`, change the file to match.
 3. Take the `#tour` element and its styles from `src/page.html`.
 4. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
 5. In `src/90-walk.js`, call `tourBegin()` where the template does.
@@ -177,8 +184,12 @@ working. Take from here only what it lacks.
    of the number: take that too. Add `clock` and `zoom` to what
    `__dbg` gives: the tests below read both.
 6. Take the two specs in `test/`, change what they expect to your
-   stops, and add `test:tour` to `package.json`, both as a script of
-   its own and at the end of `test`.
+   two stops, and add `test:tour` to `package.json`, both as a
+   script of its own and at the end of `test`. Where a check leans
+   on a stop's own time or zoom, which yours need not have, give
+   the time or the zoom in a shot that names the stop
+   (`__dbg.view({ tour: 'yard.gate', zoom: 2 })`) and check that the
+   view after it is back at 1.
 7. Take the rule and the section from `AGENTS.md`, and "Looking at
    work as it is made" from `README.md`, and ask the owner how they
    want to look at work in progress.
@@ -237,6 +248,11 @@ Found when a third site took them, the same day:
   to a wall, the foot of a tower labelled as its inside, a look
   down at sand), and only the pictures showed it. Choose each
   stop as a view, and look at it.
+- **Nobody needs a tour of their whole place.** Step 2 said to
+  make the tour's list "your own place's", and three sites in a
+  row each made six or eight stops of their landmarks. Their
+  owner asked whether that was a ritual. It was: the steps now ask
+  for two stops, for the tests.
 - The reload in `test/tour.json` keeps `#kept` in the address and
   not `#position=on`, which it had for a day: loaded again with
   that, the page shows where the visitor stands, over every
