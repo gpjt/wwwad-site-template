@@ -333,7 +333,9 @@ In the order you will come to them:
   it together, give it a clock that a tour can set as well, and see
   that all that depends on the moment agrees when it is played again:
   the train, the pen that records it, and what is already drawn on
-  the paper.
+  the paper. Sound too: whatever plays by that clock has to be told
+  that the clock jumped, or it plays the end of the thing on being
+  put back and then nothing.
 - **Let the owner try a choice with their own hands.** Where the
   question is which of two looks better, or how much of something is
   right (a colour, a size, a speed), a switch or a slider on the

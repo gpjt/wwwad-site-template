@@ -211,6 +211,12 @@ checked.
   in `CHANGES.md`. Seen to work between two of the keeper's sites:
   one's picture test waited for the other's, said whose, and went
   on when it ended.
+- Hainmoor took the tours the same day, by its own agent, and
+  found nothing wrong in the steps and two things missing: that
+  sound which goes by a clock a stop can set has to be told of
+  the jump (its horn and drums), and that a site sent for named
+  entries may have others unread below them, which the top of
+  `CHANGES.md` now says.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing

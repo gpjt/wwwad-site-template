@@ -9,6 +9,13 @@ is; the template's current one is at
 https://github.com/gpjt/wwwad-site-template/blob/main/CHANGES.md.
 A copy with no `CHANGES.md` was made before 18 December 2026.
 
+**Read every entry above the newest one your copy has taken, not
+only the ones you were sent for.** Someone who asks you to take a
+change will name its entries, and there may be others between those
+and where your copy stands. An entry that is this repository's own
+files reaches you by no pin: if you leave one for later, say so in
+your site's notes, so that its owner knows.
+
 Most of what changes reaches a site through the two shared libraries,
 by moving its pins (`README.md`, "What is here", has the command) and
 running `npm test`. The rest is this repository's own files, and for
@@ -202,7 +209,10 @@ only what it lacks.
    place goes by another clock** (the time of day, say, so that all
    visitors see it together), give a stop a way to set that one
    too, on arriving and when its name is pressed, or a tour cannot
-   show the thing twice.
+   show the thing twice. **Sound that goes by such a clock has to
+   be told that the clock jumped**: code that waits for the clock
+   to pass a moment will, when it is put back, play what ends the
+   thing and then keep silent until the clock is where it had been.
 3. Take the `#tour` element and its styles from `src/page.html`.
 4. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
 5. In `src/90-walk.js`, call `tourBegin()` where the template does.
@@ -292,6 +302,13 @@ Found when a third site took them, the same day:
   has one floor over another everywhere, and found that nearly
   every stop of such a place needs `under`, and that a stop's
   other framing (`tall`) is on the stop's own floor.
+- **A sixth site, where drums and a horn go by the time of day**,
+  found what step 2 now says of sound: with the clock put back in
+  the middle of the thing, the horn that ends it would have blown
+  and the drums kept silent. It was also sent for the three
+  newest entries here and found a fourth, older and unread,
+  between those and where it stood: the top of this file now says
+  to read them all.
 - **Nobody needs a tour of their whole place.** Step 2 said to
   make the tour's list "your own place's", and three sites in a
   row each made six or eight stops of their landmarks. Their
