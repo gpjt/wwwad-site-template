@@ -177,18 +177,21 @@ npm run leftovers
    ```
    sudo git clone https://github.com/<you>/<your-site>.git /opt/courtyard
    sudo chown -R wwwad:wwwad /opt/courtyard
-   sudo -u wwwad -H bash -c "cd /opt/courtyard && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo -u wwwad -H bash -c "cd /opt/courtyard && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build"
    ```
 
    The first line says `Cloning into '/opt/courtyard'...`. The third
    takes a minute or so and prints three things in turn. `npm ci` ends
    with `added 3 packages` (it may warn about a missing `.npmignore`,
    or about a setting it does not know, `allow-git`: both harmless).
+   `uv sync` may fetch a Python first, and ends with `Installed 2
+   packages` and a line each for `websockets` and `wwwad-server`.
    The build says `built dist/index.html from 6 parts and the shared
-   code`, with the size. `uv sync` may fetch a Python first, and ends
-   with `Installed 2 packages` and a line each for `websockets` and
-   `wwwad-server`. (Seen on a developer's machine, 18 December 2026;
-   the count of parts is the template's, and yours may differ.)
+   code`, with the size, and nothing after it (a `NOTE` there would
+   mean `uv sync` had not run). (Seen on a developer's machine, 18
+   December 2026, with the build before `uv sync` as the line then
+   had it; the count of parts is the template's, and yours may
+   differ.)
 
 2. **Google sign-in.** Follow wwwad-core's `docs/SIGN-IN-SETUP.md`,
    Part 2 ("a deployed site"):
@@ -477,14 +480,17 @@ sudo journalctl -u courtyard -n 50
 ## Updating
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build"
 sudo systemctl restart courtyard
 ```
 
 `npm ci` empties `node_modules`, which takes the server's Python
 environment with it; that is why `uv sync` runs every time, and why the
-service is restarted. A restart drops everyone for a few seconds; pages
-reconnect by themselves.
+service is restarted. **Never run `npm ci` here without the other
+two.** A site left with no environment runs on from what its server
+has in memory, looks well, and cannot start again after a restart or
+a reboot: three sites were left so around 1 January 2027. A restart
+drops everyone for a few seconds; pages reconnect by themselves.
 
 When only the page or the files in `static/` have changed
 (`package.json` and `place.json` untouched), this is enough, with no
@@ -493,6 +499,14 @@ restart:
 ```
 sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm run build"
 ```
+
+Which of the two it is goes by those two files and nothing else. A
+commit that moves a shared library's pin changes `package.json`, so
+it is the first, whatever the move was for. The build guards this:
+it refuses, writing nothing, when `node_modules` does not hold the
+commits `package.json` names (run the first update), and it prints a
+`NOTE` when the server has no environment to run from (run the
+`uv sync` part of the first, now, before the service next restarts).
 
 ## The picture, and other files beside the page
 

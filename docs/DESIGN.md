@@ -232,6 +232,19 @@ checked.
   reads what is loaded for it. "Showing the owner" keeps its four
   steps and each point's first sentence in the root file for that
   reason.
+- **The build checks what it is built from** (1 January 2027).
+  Three deployed sites were found with no server program on disk,
+  running from memory: each had been updated with `npm ci` and no
+  `uv sync` or restart, on the say-so of a deploy note that called
+  a moved pin a change to the page alone. The notes here were
+  right, and the short update here never had `npm ci` in it; the
+  fault was in what the sites' keeper told their owner. But a rule
+  in a guide was not enough to stop it, so `build.mjs` now refuses
+  when `node_modules` does not hold the pinned commits and says so
+  when the server has no `.venv`: the build is the one step every
+  update runs. Built in Amagasa Street by its new keeper and taken
+  from there. Tried by hand in four cases in the palace; no test
+  does it.
 - Tallowwick took them last, by another model in another
   harness, and every site now has them. Its owner caught what
   the steps had not said: a stop with no time puts the view back

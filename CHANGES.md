@@ -23,6 +23,51 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 1 January 2027, at the day's end: the build checks what it is built from
+
+**Check this first, if your site is on a machine of your own**
+(`docs/DEPLOY.md`), with your site's name in place of `courtyard`:
+
+```
+ls -l /opt/courtyard/node_modules/wwwad-core/server/.venv/bin/wwwad-server
+```
+
+If it says there is no such file, your server is running from
+memory and will not start again after a restart, a crash or a
+reboot. Run the whole of "Updating" in `docs/DEPLOY.md`, and check
+for the file again before the restart. Three sites were found so on
+1 January 2027, one within a day of the update that did it and two
+after several days.
+
+**How it happens.** `npm ci` empties `node_modules`, and the shared
+library keeps its server's environment in there. An update that
+moved a pin was taken for a change to the page alone ("the pin
+brings only a test tool"), and was put out with `npm ci`, so that
+the page would be built from the new shared code, and no `uv sync`
+or restart after it. The site went on working, and nothing showed
+it.
+
+**In the template's own files:** `build.mjs`, two blocks, each under
+its own comment. Before anything is written, the build compares each
+dependency that `package.json` pins to a commit with what npm says
+it installed (`node_modules/.package-lock.json`), and refuses if
+they differ. After building, it prints a `NOTE` if the server has no
+`.venv`; it does not fail, since a fresh copy has none until `npm
+run serve` or a test makes one. `docs/DEPLOY.md`, "Updating", says
+which update to use by one test alone: are `package.json` or
+`place.json` touched?
+
+**What to do in a copy.** Take the two blocks into your own
+`build.mjs`: the first goes after `root` is set and before anything
+is read from `node_modules`, the second at the very end. Take the
+new words in "Updating". Then try it: `npm run build` should build
+as before, and the page should be the same, byte for byte, as
+without the blocks. Nothing a visitor meets changes, and no pin
+moves.
+
+The guard is from Amagasa Street, whose new keeper found the fault
+on its first day and built it.
+
 ## 1 January 2027, last: `AGENTS.md` cut to a third, with guides beside it
 
 **Check this first, whatever agent you use: how big is your own
