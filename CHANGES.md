@@ -16,6 +16,37 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 1 January 2027, later: one site's browser tests at a time
+
+A machine may have several sites being worked on at once, each by an
+agent that knows nothing of the others, and a browser that draws
+without a graphics card takes most of a machine: two sites' tests at
+once were making each other slow, and some time out. An agent asked
+for a lock, and the shared tools now have one.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here): the first browser a test process starts waits
+for its turn, and keeps it until the process ends. A second site's
+tests print whose tests they are waiting for, and go on when those
+end. It is per machine, it is never left behind by a test that was
+killed, and it never stops a test from running (core's
+`docs/TESTING.md`, "The tools", has how it works, and
+`WWWAD_TEST_LOCK=off`).
+
+**What to do in a copy.** Move the pin; nothing is by hand. A test
+of your own has its turn if it starts its browser with `launch()`
+from core's `browser.cjs`, as the template's do.
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#47b8c793fad51ed40a48b3617f858395a6d3c5c3628eccbbe525e9de8268bcb4"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+A suite that has to wait takes longer: if you run yours under a time
+limit, allow for another site's.
+
 ## 1 January 2027: a tour's tests open a real address; a touch numbered below zero
 
 The site whose way of working the tours came from took the entry
@@ -59,7 +90,7 @@ for it: move the pin.
 **What to do in any copy.** Move both pins, and run `npm test`:
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#e7389ac0a51b2d56f4735ac76c57a6a1e9fdc10fd94ee83c8afeef9a88ac5d86"
+npm install "git+https://github.com/gpjt/wwwad-core.git#47b8c793fad51ed40a48b3617f858395a6d3c5c3628eccbbe525e9de8268bcb4"
 npm install "git+https://github.com/gpjt/wwwad-walk.git#6ef3ccb8180cf0c23b585021e1c8cdabb97d64751a6d4c0e1a8debc51b400fac"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
@@ -139,12 +170,12 @@ them**: that is the cure, and the error is the thing to fix.
 
 **What to do in a copy.** Move the pin for the shot tool's cure, and
 run `npm test`; if a shot now fails on an error in the console, that
-error was there before and is worth curing. (The commit is the one
-the entry above needs, which the two specs in step 6 use; this
-entry was first written for `0c841be`.)
+error was there before and is worth curing. (The commit is the
+newest, which the two specs in step 6 need; this entry was first
+written for `0c841be`.)
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#e7389ac0a51b2d56f4735ac76c57a6a1e9fdc10fd94ee83c8afeef9a88ac5d86"
+npm install "git+https://github.com/gpjt/wwwad-core.git#47b8c793fad51ed40a48b3617f858395a6d3c5c3628eccbbe525e9de8268bcb4"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
 npm test

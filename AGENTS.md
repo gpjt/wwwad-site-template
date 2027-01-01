@@ -178,7 +178,11 @@ npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fet
 ```
 
 Run browser tests one at a time. Several at once, drawing without a
-graphics card, make each other time out.
+graphics card, make each other time out. Another site's tests on the
+same machine count too, and you may not know of them: the tools wait
+for each other by themselves. A test that finds another running
+prints whose it is waiting for and goes on when that one ends, so a
+suite can take longer than it does alone.
 
 A new walking route goes into `test/walk.json` as a line with no
 expectation: a string holding the expression, like the `js` of the

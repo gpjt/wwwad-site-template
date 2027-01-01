@@ -203,6 +203,14 @@ checked.
   its three notes on them are in steps 1, 2 and 5 (a copy with
   no `leftovers.mjs`, a place with a second clock, and what the
   test hooks may be called).
+- One site's browser tests at a time (1 January 2027): pinned to
+  `wwwad-core` `47b8c79`, in which the first browser a test process
+  starts waits for its turn on the machine. Asked for by the
+  Interstice's agent, whose tests had met another site's. Nothing
+  here changed but the pin, a paragraph in `AGENTS.md` and an entry
+  in `CHANGES.md`. Seen to work between two of the keeper's sites:
+  one's picture test waited for the other's, said whose, and went
+  on when it ended.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing
