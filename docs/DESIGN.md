@@ -197,6 +197,12 @@ checked.
   every site was meant to have one "as some kind of ritual": no.
   A site takes the means and the way of working, and two stops
   for the tests; tours are made when there is something to show.
+  The Interstice took the steps as they then read, by its own
+  agent, the first site to do so that this template's keeper
+  does not keep: "taken in order they worked the first time", and
+  its three notes on them are in steps 1, 2 and 5 (a copy with
+  no `leftovers.mjs`, a place with a second clock, and what the
+  test hooks may be called).
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing

@@ -160,12 +160,18 @@ preview, a survey), keep it: its links are in your notes and your
 owner's messages, and they should go on working. Take from here
 only what it lacks.
 
-1. Take `leftovers.mjs` whole.
+1. Take `leftovers.mjs` whole, if your copy has one. (A copy made
+   before that file can do without: most of what it lists is what
+   a new copy has left over from the template.)
 2. Take `src/70-tour.js`. Its list is the courtyard's: put in its
    place two stops of your own and no more, where a visitor arrives
    and one other view that you know to be good, so that the tests
    have something to step between. If your page's clock is not
-   called `clock`, change the file to match.
+   called `clock`, change the file to match. **If anything in your
+   place goes by another clock** (the time of day, say, so that all
+   visitors see it together), give a stop a way to set that one
+   too, on arriving and when its name is pressed, or a tour cannot
+   show the thing twice.
 3. Take the `#tour` element and its styles from `src/page.html`.
 4. In `src/80-visitors.js`, begin the `url` line with `tour ? null :`.
 5. In `src/90-walk.js`, call `tourBegin()` where the template does.
@@ -182,7 +188,9 @@ only what it lacks.
    `step`, which the template declares just above it (`const step =
    0.016`) and passes to both walking kinds' `update(step)` in place
    of the number: take that too. Add `clock` and `zoom` to what
-   `__dbg` gives: the tests below read both.
+   `__dbg` gives: the tests below read both. No shared tool reads
+   either, only your own two specs, so if `clock` already means
+   something else in your tests, call these what you like.
 6. Take the two specs in `test/`, change what they expect to your
    two stops, and add `test:tour` to `package.json`, both as a
    script of its own and at the end of `test`. Where a check leans
@@ -248,6 +256,11 @@ Found when a third site took them, the same day:
   to a wall, the foot of a tower labelled as its inside, a look
   down at sand), and only the pictures showed it. Choose each
   stop as a view, and look at it.
+- **A fifth site, whose place already went by the time of day**,
+  found the three things now said in steps 1, 2 and 5. It also
+  has one floor over another everywhere, and found that nearly
+  every stop of such a place needs `under`, and that a stop's
+  other framing (`tall`) is on the stop's own floor.
 - **Nobody needs a tour of their whole place.** Step 2 said to
   make the tour's list "your own place's", and three sites in a
   row each made six or eight stops of their landmarks. Their
