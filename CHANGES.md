@@ -231,6 +231,12 @@ Found when a third site took them, the same day:
   sets a zoom through that function and not on the camera alone.
   Take a picture of a view brought nearer and look at what is
   small in it.
+- **A place in the Places menu is where a visitor is put, and
+  often no view of the thing.** A fourth site, one that is swum,
+  took its first six stops from its Places: three were wrong (nose
+  to a wall, the foot of a tower labelled as its inside, a look
+  down at sand), and only the pictures showed it. Choose each
+  stop as a view, and look at it.
 - The reload in `test/tour.json` keeps `#kept` in the address and
   not `#position=on`, which it had for a day: loaded again with
   that, the page shows where the visitor stands, over every
