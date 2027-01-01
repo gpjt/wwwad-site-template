@@ -42,7 +42,10 @@ killed, and it never stops a test from running (core's
 
 **What to do in a copy.** Move the pin; nothing is by hand. A test
 of your own has its turn if it starts its browser with `launch()`
-from core's `browser.cjs`, as the template's do.
+from core's `browser.cjs`, as the template's do. Search your own
+tests for `chromium.launch`: one that starts its browser itself
+takes no turn and is waited for by nobody (a copy found its test of
+its own sound was the one such).
 
 ```
 npm install "git+https://github.com/gpjt/wwwad-core.git#47b8c793fad51ed40a48b3617f858395a6d3c5c3628eccbbe525e9de8268bcb4"
@@ -137,7 +140,12 @@ each lacked, which is in here too.
 console as a problem. three.js reports a shader that will not compile
 there and then draws the scene without it, so a picture with a hole
 in it was passing. **A site whose shots print such an error now fails
-them**: that is the cure, and the error is the thing to fix.
+them**: that is the cure, and the error is the thing to fix. Not
+every line that says `console.error` is counted: a slow graphics
+card, and a file or a connection that did not come, are no fault of
+the page's (`HARMLESS` in core's `test/tools/browser.cjs`). So a
+test of a missing picture, or a shot with no server, prints such a
+line and still ends with no problems, and is right to.
 
 **In the template's own files:**
 
@@ -309,6 +317,16 @@ Found when a third site took them, the same day:
   newest entries here and found a fourth, older and unread,
   between those and where it stood: the top of this file now says
   to read them all.
+- **A seventh site, a town with hens, lutes and a clock**, was
+  caught by its owner: a stop with no time put the view back
+  while the hens and the music carried on, and only the stop that
+  had a time had been tried. `AGENTS.md` and the top of
+  `src/70-tour.js` now say to give every stop where something
+  moves or sounds a time, and to press each name with the sound
+  on. Its other points are in as well: what the shot tool does
+  not count, what a stop's name that is not there opens, a
+  phone's shot that is a touch screen too, and a test that starts
+  its own browser.
 - **Nobody needs a tour of their whole place.** Step 2 said to
   make the tour's list "your own place's", and three sites in a
   row each made six or eight stops of their landmarks. Their

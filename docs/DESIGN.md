@@ -217,6 +217,13 @@ checked.
   the jump (its horn and drums), and that a site sent for named
   entries may have others unread below them, which the top of
   `CHANGES.md` now says.
+- Tallowwick took them last, by another model in another
+  harness, and every site now has them. Its owner caught what
+  the steps had not said: a stop with no time puts the view back
+  and starts nothing again. The template's own first two stops
+  have none and are left so, since nothing in their views moves
+  but the portal's glow far off; the words now say when a stop
+  wants one.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing

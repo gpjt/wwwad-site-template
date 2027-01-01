@@ -33,7 +33,10 @@
 //                                further off, which can fit a wide thing on an upright screen. An ordinary stop is 1. The zoom stays while
 //                                the visitor walks and looks about from the stop, and goes at the next stop
 //   t: seconds                   the page's clock is put to this on arriving, and again when the bar's words are pressed: for something
-//                                that moves, a second or two before the moment worth seeing, so that it need not be waited for
+//                                that moves, a second or two before the moment worth seeing, so that it need not be waited for.
+//                                A stop with none puts the view back and leaves the clock running: pressing its words does not
+//                                start anything again. So a stop with anything in it that moves or sounds wants a `t`, 0 if no
+//                                moment is better than another
 //   under: y                     the floor at or below this height, where one floor is over another
 //
 // For your own pictures of a stop (`npm run shot`), a shot names it: {"out":"shots/try.jpg","tour":"courtyard.portal"}. With
@@ -59,7 +62,9 @@ const TOURS = {
 
 // Which tour was asked for, by the page's address: the tour's name, then a stop's if one is named. A stop's name need only be
 // its own within its tour, since the address always says both. What the address says is only ever looked up in the lists
-// above: a name that is not there opens the page as usual.
+// above. A tour's name that is not there opens the page as usual. A stop's name that is not in its tour opens the tour at its
+// first stop, alone as any tour is: a link whose stop has since been renamed still shows the owner the tour. (A shot that
+// names a stop that is not there is an error, in 90-walk.js: a test should not pass by looking at another view.)
 const tour = (() => {
   const asked = String(new URLSearchParams(location.search).get('tour') || '');
   const [name, stop] = asked.split('.'), stops = Object.hasOwn(TOURS, name) ? TOURS[name] : null;

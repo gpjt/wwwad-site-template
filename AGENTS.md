@@ -335,7 +335,13 @@ In the order you will come to them:
   the train, the pen that records it, and what is already drawn on
   the paper. Sound too: whatever plays by that clock has to be told
   that the clock jumped, or it plays the end of the thing on being
-  put back and then nothing.
+  put back and then nothing. **A stop with no time puts the view
+  back and nothing else**: whatever moves or sounds there carries
+  on from where it was. Give every such stop a time, 0 if no moment
+  is better than another, and try each stop as the owner will:
+  wait a few seconds, with the sound on, and press its name. A shot
+  that gives a time of its own will not show you that the stop has
+  none.
 - **Let the owner try a choice with their own hands.** Where the
   question is which of two looks better, or how much of something is
   right (a colour, a size, a speed), a switch or a slider on the
@@ -350,7 +356,7 @@ In the order you will come to them:
   desktop's.
 
   ```
-  npm run shot -- '{"w":390,"h":780,"address":"?tour=courtyard","shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
+  npm run shot -- '{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=courtyard","shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
   ```
 
   See that the thing is in the view at all, and not under the bar: a
