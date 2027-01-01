@@ -217,6 +217,21 @@ checked.
   the jump (its horn and drums), and that a site sent for named
   entries may have others unread below them, which the top of
   `CHANGES.md` now says.
+- **The instructions were twice as long as one agent loads** (1
+  January 2027). Codex reads the first 32,768 bytes of `AGENTS.md`
+  and warns once; this file was 65,000, having grown from 7,500 in
+  seventeen days as each feature added its guide to it, and had
+  been past the limit since 22 December. Vaporum's agent found it,
+  from the warning, in its own copy. `AGENTS.md` is now 20,000
+  bytes of rules, commands and the way of showing the owner, with
+  seven guides under `docs/` that it lists, and a check in `npm run
+  check` that fails past the limit. The hard rules that had been
+  inside guides (microphones, what is not private, whose the
+  sound's numbers are) were lifted into "Rules". What stays open:
+  whether an agent reads a guide it is pointed to as surely as it
+  reads what is loaded for it. "Showing the owner" keeps its four
+  steps and each point's first sentence in the root file for that
+  reason.
 - Tallowwick took them last, by another model in another
   harness, and every site now has them. Its owner caught what
   the steps had not said: a stop with no time puts the view back

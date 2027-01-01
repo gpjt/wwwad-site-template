@@ -321,8 +321,7 @@ npm run leftovers
 
    A site that strangers sign in to holds their email addresses in
    that log. Think about a privacy page, and a link to it from the
-   site: `AGENTS.md`, "Helping the owner put the site on the web",
-   and wwwad-core's `docs/PRIVACY.md`.
+   site: `docs/PUBLISHING.md` and wwwad-core's `docs/PRIVACY.md`.
 
 4. **The service.**
 

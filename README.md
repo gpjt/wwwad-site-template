@@ -16,7 +16,9 @@ tear out.
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
-commands, and where things are.
+commands, and where things are. It is kept short on purpose, since
+some agents load only the first part of such a file, and it points
+to a guide under `docs/` for each kind of work.
 
 ## Starting
 
@@ -66,7 +68,7 @@ and how your phone gets onto the network, and ask it to help.
 Your agent will send you links that open the page at a view of what
 it has just made: `?tour=courtyard` after the address opens the first
 of a few views, with nobody else there and arrows to step through
-them (`src/70-tour.js`, and "Showing the owner" in `AGENTS.md`).
+them (`src/70-tour.js`, and `docs/SHOWING.md`).
 
 **There is no sign-in button yet, and that is as it should be.**
 Without sign-in set up, everyone is a watcher: you can walk, but nobody
@@ -142,8 +144,8 @@ two browsers against the real server.
 4. **Add pictures, models or sounds as files beside the page.** The
    picture in the portal's doorway is the example:
    `static/pictures/interstice.jpg`, asked for by
-   `src/60-portal.js`. `AGENTS.md` says how ("Pictures, models and
-   sounds"). Everything in `static/` is sent to anyone who asks for it.
+   `src/60-portal.js`. `docs/FILES.md` says how. Everything in
+   `static/` is sent to anyone who asks for it.
 5. **Write down what the place is** in `docs/DESIGN.md`, and keep
    `AGENTS.md` true as the project grows.
 
@@ -210,7 +212,10 @@ a list of friends, or everyone but a list of those you keep out.
   real.
 - `docs/DESIGN.md` what the place is.
 - `AGENTS.md` instructions for a coding agent; `CLAUDE.md` only points
-  to it.
+  to it. Its guides are in `docs/`: `SHOWING.md`, `BUILDING.md`,
+  `TESTS.md`, `FIGURES.md`, `FILES.md`, `SOUND.md` and
+  `PUBLISHING.md`. `agents-size.mjs` keeps it short enough for every
+  agent to load whole (part of `npm run check`).
 - `leftovers.mjs` lists what is left of the template's names
   (`npm run leftovers`).
 - `TEMPLATE-NOTES.md` notes for the template's keeper, kept by your

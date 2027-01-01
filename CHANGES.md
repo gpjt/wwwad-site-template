@@ -23,6 +23,74 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 1 January 2027, last: `AGENTS.md` cut to a third, with guides beside it
+
+**Check this first, whatever agent you use: how big is your own
+`AGENTS.md`?**
+
+```
+wc -c AGENTS.md
+```
+
+One coding agent (Codex) loads only the first 32,768 bytes of a
+project's instructions. It says so in a warning as it starts, and
+then works on as if the rest were not there. This template's file
+passed that size on 22 December 2026, when voice went in, and was
+65,000 bytes by 1 January: for an agent with that limit, everything
+after the middle of "Figures of a visitor's own" was out of reach,
+the rules about microphones and the guide to putting a site on the
+web among it. A site begun from the template since 22 December
+began with a file already too long. Found by a site's agent when
+the warning was noticed, ten days on.
+
+**In the template's own files.** `AGENTS.md` is 20,000 bytes: the
+rules, the commands, "Showing the owner" in short, and how the code
+is laid out. What it held besides is in guides under `docs/`, word
+for word but for the cross-references, and the file lists them
+under "Read the guide before you work on these":
+
+| Was in `AGENTS.md` | Is now |
+|---|---|
+| "Showing the owner", in full | `docs/SHOWING.md` (the four steps and each point's first sentence stay in `AGENTS.md`) |
+| "Commands": recording a route, the shot tool, drawing visitors | `docs/TESTS.md` |
+| "Figures of a visitor's own" | `docs/FIGURES.md` |
+| "Pictures, models and sounds" | `docs/FILES.md` |
+| "Sound" and "Voice" | `docs/SOUND.md` |
+| "Helping the owner put the site on the web" | `docs/PUBLISHING.md` |
+| "Things that are easy to get wrong" | `docs/BUILDING.md` |
+
+**Older entries below name those sections as parts of `AGENTS.md`**,
+as they were when each was written: read them by this table.
+
+Three rules that lived in the guides are in "Rules" now, so that no
+agent can be without them: only the visitor turns their microphone
+on, and nothing it picks up is kept; tell no visitor that something
+is private when it is not; and you cannot hear, so the numbers for
+sound are the owner's. A fourth is new: "Keep this file short".
+`agents-size.mjs`, new, is part of `npm run check`: it fails when
+`AGENTS.md` is past 32,768 bytes, and says so when it is past
+26,000.
+
+**What to do in a copy.**
+
+1. Take `agents-size.mjs`, and add `&& node agents-size.mjs` to the
+   end of `check` in `package.json`. Run `npm run check`.
+2. If it fails or warns, split your file as this one is split. Your
+   file is your own by now, so do not copy this one over it: move
+   each long section to a file under `docs/` (take the template's
+   guide where you have not changed the section, and your own words
+   where you have), leave one line for it in a list near the top,
+   and keep every rule in the root file. Take the four rules above.
+3. Read the whole of your file once it is short, as an agent
+   arriving would: what it has never seen is as likely to be your
+   own later additions as the template's.
+4. If your agent is one that had the limit, tell the owner which
+   parts it had been working without, and look again at anything
+   built in that time that those parts bear on: the microphone, what
+   is in `static/`, what a visitor is told is private.
+
+Nothing a visitor meets changes, and no pin moves.
+
 ## 1 January 2027, later: one site's browser tests at a time
 
 A machine may have several sites being worked on at once, each by an

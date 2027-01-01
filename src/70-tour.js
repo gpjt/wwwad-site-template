@@ -5,7 +5,7 @@
 // the link opens the page at a view of it with two arrows to step through
 // the others. It is how they look at work on a phone without having to walk
 // to it, and how the two of you come back to the same view after each
-// change. AGENTS.md, "Showing the owner", says when to make one and what
+// change. AGENTS.md, "Showing the owner", and docs/SHOWING.md say when to make one and what
 // goes in it.
 //
 //   ?tour=courtyard            the first stop of the tour called courtyard
