@@ -344,7 +344,7 @@ In the order you will come to them:
   desktop's.
 
   ```
-  npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"tour":"courtyard"},"shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
+  npm run shot -- '{"w":390,"h":780,"address":"?tour=courtyard","shots":[{"out":"shots/try.jpg","tour":"courtyard.portal"}]}'
   ```
 
   See that the thing is in the view at all, and not under the bar: a

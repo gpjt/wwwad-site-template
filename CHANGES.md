@@ -16,6 +16,73 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 1 January 2027: a tour's tests open a real address; a touch numbered below zero
+
+The site whose way of working the tours came from took the entry
+below, keeping its own tours, and its agent reported three things.
+Two are warnings, now written into that entry's steps. The third
+was a hole in this template's own tests: they opened a tour by a
+test setting that stood in for the page's address, so a broken
+address would have passed.
+
+**In the shared library** (`wwwad-core` at the commit in
+`package.json` here): a spec for the shot tool may give `"address"`,
+what follows the page's name in the address it is opened at
+(`"?tour=courtyard.portal"`), and an entry `{ "reload": true }` among
+its expressions loads the page again at whatever its address is by
+then.
+
+**In the walking library** (`wwwad-walk` at the commit in
+`package.json` here): a touch whose number is below zero is a touch
+like any other. The library kept the browser's number for the touch
+on the joystick and for the one that looks, and took a number below
+zero as no touch; an iPhone's numbers are reported to be large and
+sometimes negative, and there a second thumb on one side took over
+from the first. (A place with swimming code of its own, which asked
+the same question where it mattered more, showed the stick on two
+iPhones and did not move: cured, and confirmed on one of them.)
+`npm run test:page` checks it. Nothing in a site's files changes
+for it: move the pin.
+
+**In the template's own files:**
+
+- `src/70-tour.js`: the test setting `tour` is gone. A tour is
+  opened by the page's address and by nothing else.
+- `test/tour.json` and `test/tour-phone.json`: each opens the page
+  at a real address. The first also walks away from a stop, loads
+  the page again, and checks that it opens at that stop, from its
+  start, as near as the stop brings the view, with the rest of the
+  address kept.
+- `AGENTS.md`: the command under "Look at every stop yourself" gives
+  `"address"`.
+
+**What to do in any copy.** Move both pins, and run `npm test`:
+
+```
+npm install "git+https://github.com/gpjt/wwwad-core.git#e7389ac0a51b2d56f4735ac76c57a6a1e9fdc10fd94ee83c8afeef9a88ac5d86"
+npm install "git+https://github.com/gpjt/wwwad-walk.git#6ef3ccb8180cf0c23b585021e1c8cdabb97d64751a6d4c0e1a8debc51b400fac"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
+```
+
+**In a copy that took the entry below before this one**, then, by
+hand:
+
+1. In `src/70-tour.js`, take the template's `const tour`, which
+   reads the address alone, and the comment above it.
+2. In the two specs, and in any spec or command of your own that
+   opens a tour, put `"address":"?tour=courtyard"` where
+   `"cfg":{"manual":true,"tour":"courtyard"}` was (`manual` is what
+   the shot tool sets when a spec gives no `cfg`).
+3. Take the three checks round `{"reload":true}` in
+   `test/tour.json`, with your own stop in them.
+4. Run `npm run test:tour`.
+
+**If your site has tours of its own and kept them**, test one the
+same way: open it by a real address, step on, load the page again,
+and check the list, the view and anything that replays.
+
 ## 31 December 2026, last: tours for the owner to look at
 
 The site made from this template that got furthest did so by a way of
@@ -72,10 +139,12 @@ them**: that is the cure, and the error is the thing to fix.
 
 **What to do in a copy.** Move the pin for the shot tool's cure, and
 run `npm test`; if a shot now fails on an error in the console, that
-error was there before and is worth curing.
+error was there before and is worth curing. (The commit is the one
+the entry above needs, which the two specs in step 6 use; this
+entry was first written for `0c841be`.)
 
 ```
-npm install "git+https://github.com/gpjt/wwwad-core.git#0c841bebd4fc2210dab79ed028f5dcff3fb4b1351341c4658c5cdda72b000d8a"
+npm install "git+https://github.com/gpjt/wwwad-core.git#e7389ac0a51b2d56f4735ac76c57a6a1e9fdc10fd94ee83c8afeef9a88ac5d86"
 npm ci
 uv sync --project node_modules/wwwad-core/server --no-dev
 npm test
@@ -97,11 +166,16 @@ working. Take from here only what it lacks.
    likely grown things of its own. Add to yours the line that looks
    up `s.tour`, the line for `s.after`, the one that sets the clock
    from `s.t` for every kind of shot, and the one that sets
-   `camera.zoom`. The clock's line uses `step`, which the template
-   declares just above it (`const step = 0.016`) and passes to both
-   walking kinds' `update(step)` in place of the number: take that
-   too. Add `clock` and `zoom` to what `__dbg` gives: the tests
-   below read both.
+   `camera.zoom`. **Before you add that last line, find what else in
+   your code sets the camera during a frame** (a stop's own framing,
+   a camera that follows something, a last pass of your own over
+   the picture): put after them, the line puts the zoom back to 1
+   and says nothing. Then take a view that is brought nearer and an
+   ordinary one after it, and check both. The clock's line uses
+   `step`, which the template declares just above it (`const step =
+   0.016`) and passes to both walking kinds' `update(step)` in place
+   of the number: take that too. Add `clock` and `zoom` to what
+   `__dbg` gives: the tests below read both.
 6. Take the two specs in `test/`, change what they expect to your
    stops, and add `test:tour` to `package.json`, both as a script of
    its own and at the end of `test`.
@@ -126,6 +200,26 @@ named as the template's are:
 - The section in `AGENTS.md` names the courtyard's stops and points
   at the template's "Sound": put your own in, and an example message
   about something in your own place.
+
+Found when a site with tours of its own took these steps, keeping
+its own (1 January 2027):
+
+- **The line that sets `camera.zoom`** would have undone a zoom its
+  own stops and its following camera had set: step 5 now says to
+  look first.
+- **Keep the link your tours are entered by.** Here an address
+  names the tour and then the stop (`?tour=courtyard.portal`), so
+  two tours may each have a stop of one name. If yours are entered
+  another way, add the stop to that and keep the rest: an address
+  that named the stop alone could open another list's stop of the
+  same name when the page is loaded again, and every link you have
+  already sent must go on working.
+- **Test a real address**, opened and loaded again, and not a test
+  setting that names the tour: the entry above.
+- **If a stop of yours replays several things together**, or leaves
+  some on ordinary time, do not take a blanket reset of the clock
+  or the camera from here in its place. Test one of your own
+  replays, with whatever moves along with it.
 
 ## 31 December 2026, later: an avatar's head tips, and its frame
 

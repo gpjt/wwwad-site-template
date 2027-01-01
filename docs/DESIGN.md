@@ -171,6 +171,25 @@ checked.
   copied in before that core was on GitHub; once pinned to it, the
   installed copy was compared file by file and found the same, and
   `npm run test:tour` was run again.
+  **Vaporum Base took the steps on 1 January 2027**, keeping its own
+  tours, and its agent reported three things (`CHANGES.md`, "1
+  January 2027"). Two were warnings for a site with tours of its
+  own, now in the steps. The third was a hole here: these tests
+  opened a tour by a test setting that stood in for the address, so
+  nothing checked that the address is read. The setting is gone,
+  core's shot tool opens a page at an address and loads it again,
+  and the tests do both. Shown to bite: with the address written
+  wrongly on purpose (the stop's name without the tour's), twelve
+  of the eighteen checks fail. Its owner confirmed on a phone, in
+  that site, that a stop survives a reload and replays from its
+  start; nobody has reloaded this template's tour on a device.
+  Pinned with it to `wwwad-walk` `6ef3ccb`, in which a touch
+  numbered below zero is a touch like any other (`CHANGES.md`, the
+  same entry): the published-page test's touch run checks it, and
+  failed on the library as it was. The whole suite passes (exit 0)
+  on both new pins, each installed copy compared with its
+  repository and found the same. Not tried on an iPhone here; the
+  same cure in a swimming site of the keeper's was, and held.
 - An avatar's head tips too (31 December 2026), and the visitor's
   own avatar in the You panel's frame is seen level whichever way
   they are looking: the shared code's doing both, with nothing
