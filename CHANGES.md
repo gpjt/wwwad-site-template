@@ -221,6 +221,21 @@ its own (1 January 2027):
   or the camera from here in its place. Test one of your own
   replays, with whatever moves along with it.
 
+Found when a third site took them, the same day:
+
+- **Whatever your page works out from the camera's field of view
+  must take its zoom too.** That site sizes its rain's drops by a
+  number worked out where the page is resized; in a view brought
+  twice as near they would have been drawn half the size they
+  should be. The number takes the zoom there now, and its tour
+  sets a zoom through that function and not on the camera alone.
+  Take a picture of a view brought nearer and look at what is
+  small in it.
+- The reload in `test/tour.json` keeps `#kept` in the address and
+  not `#position=on`, which it had for a day: loaded again with
+  that, the page shows where the visitor stands, over every
+  picture the spec then takes.
+
 ## 31 December 2026, later: an avatar's head tips, and its frame
 
 A visitor wearing a figure of their own (an avatar) looked up at
