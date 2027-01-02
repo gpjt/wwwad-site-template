@@ -203,6 +203,13 @@ checked.
   its three notes on them are in steps 1, 2 and 5 (a copy with
   no `leftovers.mjs`, a place with a second clock, and what the
   test hooks may be called).
+- The tests' turns are fair (2 January 2027): pinned to
+  `wwwad-core` `3b745ca`, in which whoever has waited longest
+  goes next. With five sites updated at once that day, a site
+  with the turn had kept it for its whole suite and another had
+  waited 48 minutes. Nothing here changed but the pin, a
+  paragraph in `AGENTS.md` and an entry in `CHANGES.md`. `npm
+  test` passes on that pin (exit 0), run alone.
 - One site's browser tests at a time (1 January 2027): pinned to
   `wwwad-core` `47b8c79`, in which the first browser a test process
   starts waits for its turn on the machine. Asked for by the

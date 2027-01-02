@@ -235,9 +235,12 @@ npm run test:avatar      # figures of a visitor's own: drawn here, and sent, fet
 Run browser tests one at a time. Several at once, drawing without a
 graphics card, make each other time out. Another site's tests on the
 same machine count too, and you may not know of them: the tools wait
-for each other by themselves. A test that finds another running
-prints whose it is waiting for and goes on when that one ends, so a
-suite can take longer than it does alone.
+for each other by themselves, and whoever has waited longest goes
+next. A test that finds another running prints whose it is waiting
+for and how many are ahead of it. **That is not a hang: do not stop
+it.** With several sites tested at once a suite can take many times
+as long as it does alone, and one short test can wait minutes, so
+give a command's time limit that much room.
 
 A new walking route goes into `test/walk.json` with no expectation
 and is recorded with `RECORD=new npm run test:walk`. `RECORD=all`

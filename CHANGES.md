@@ -23,6 +23,41 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 2 January 2027, last: the tests' turns go to whoever has waited longest
+
+**In the shared library** (`wwwad-core` `3b745ca`): its test tools
+alone. Since 1 January a site's browser tests wait for another
+site's on the same machine. They waited in no order: a waiting
+test asked again every two seconds or so, and a test just begun
+asked at once. Your `npm test` is a chain of commands, each
+starting a moment after the last lets go, so a site that had the
+turn kept it for its whole suite. On 2 January, with five sites
+updated at once, one waited 48 minutes for its first browser and a
+nine-minute suite took 84.
+
+Now a waiting test is told how many are ahead of it, prints that
+every thirty seconds ("... 30 s so far, and 2 more ahead of this
+one"), and goes when those have gone. Each command of a suite
+waits afresh, so several sites' suites run a command each in
+rotation. Nothing is kept on disk, and a test that is killed
+leaves nothing behind, as before. `docs/TESTING.md` in the shared
+library has it.
+
+**In the template's own files:** the paragraph under "Run browser
+tests one at a time" in `AGENTS.md` says that a wait is not a
+hang.
+
+**What to do in a copy:** nothing now. It is not worth an update
+by itself: nothing a visitor meets changes. Move the pin with
+whatever you next take, and take the paragraph into your own
+instructions. A site on an older pin still takes turns with the
+rest, and tends to go after those on this one. When every site is
+updated at once again, each moves its pin before it runs its
+tests, so that update is the first to be fair.
+
+Found, measured and explained by the keepers of Tallowwick,
+Vaporum, Hainmoor and the Interstice.
+
 ## 2 January 2027, later: the build's check runs before anything is loaded
 
 **In the template's own files:** `build.mjs`, one line moved. The
