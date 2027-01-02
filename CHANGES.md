@@ -23,6 +23,71 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 2 January 2027: the voice numbers are the owner's "Tuning", shown only at `?sound=tune`
+
+**In the shared library** (`wwwad-core` `c8f8e23`): until now the
+sound menu had a section, "Advanced", for everyone who had joined
+in: the voice code's numbers (how far round a voice is heard, and
+the place's echo), "Copy settings as JSON", and a line about the
+nearest voice. Those are how an owner sets a site up by ear, and
+no visitor's preference. Now:
+
+- The section is called **"Tuning"**, and is **shown only when the
+  page's address ends `?sound=tune`**. At the plain address the
+  menu holds the sliders for how loud things are, and their reset.
+- **No browser remembers the numbers under "Tuning".** They last
+  until the page is closed or loaded again. What a browser held
+  from before is dropped when it next loads the page, so a
+  visitor who once moved them hears the site's own from then on.
+  The loudspeaker and the sliders for how loud are remembered as
+  before.
+- "Reset advanced" is "Reset tuning" (`data-key="resetTuning"`).
+- Nothing is built or deployed to show the section or to hide it:
+  the owner opens the address. Signing in comes back to the
+  site's plain address, so **they sign in and join in first, and
+  then open the address with `?sound=tune`**.
+
+**In the template's own files:** `docs/SOUND.md` and the comment
+over `SOUND_SETTINGS` in `src/85-sound.js` say the above, and the
+message for the owner in `docs/SOUND.md`, "Say, in the same
+message, how their settings get back to you", gives them the
+address and tells them to copy before they leave the page.
+
+**What to do in a copy that has voice:**
+
+1. Move the pin to `wwwad-core` `c8f8e23`, `npm ci`, `uv sync`.
+   `package.json` changes, so when it is deployed it is the whole
+   update.
+2. Search your tests for `details`, `resetAdvanced`, `Advanced`
+   and `tune: {}`. A test that opened "Advanced" must now open the
+   page at `?sound=tune` for whoever uses that section, after they
+   have joined in (signing in loses the address), and `kept` no
+   longer has a `tune` in it. Core's own `test/voice.test.cjs`
+   shows both.
+3. Search your code, your instructions and your notes for
+   "Advanced" and "Reset advanced", and take the new words from
+   `docs/SOUND.md`. If your instructions tell the owner how to
+   send you their settings, they must now give the address.
+4. `npm test`.
+5. Tell the owner, once it is deployed: the tuning controls are at
+   the site's address with `?sound=tune` on the end, and if they
+   ever moved one, their browser has gone back to the site's own
+   numbers. Sliders of your own making, for the site's own sounds,
+   are untouched by this.
+
+A site with no voice has nothing to do but move the pin when it
+next moves it.
+
+**In `AGENTS.md`, for every copy, voice or none:** one new rule,
+under "Every command the owner must run goes in a command block".
+The commands to deploy, and what to try after them, are given only
+once what they deploy is pushed: the agent asks whether to commit
+and push in a message with no deploy command in it, and gives the
+commands in the message that reports the push. An owner handed
+both at once can miss the question under the commands, run them,
+and deploy what was pushed before. Take the rule into your own
+instructions file.
+
 ## 1 January 2027, at the day's end: the build checks what it is built from
 
 **Check this first, if your site is on a machine of your own**

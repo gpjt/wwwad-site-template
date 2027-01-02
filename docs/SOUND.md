@@ -170,17 +170,23 @@ touch one.
   you cannot hear them. Do not make it the only sign of a wall.
 - How the place sounds, and how loud people's voices are in it:
   `SOUND_SETTINGS` at the top of `src/85-sound.js`. **You cannot hear
-  it, so these numbers are the owner's.** They move the sliders in
-  the sound menu while someone talks to them (the two at the top for
-  how loud voices and the place's own sound are, the ones under
-  "Advanced" for the reverb), press "Copy settings as JSON", and give
-  you what it copied. You put it into `SOUND_SETTINGS` whole, as it
-  came: every number in it has a use, and the file gives it to both
-  pieces of shared code. Then ask the owner to press "Reset the mix"
-  in their own browser, or they hear the mix twice over (and so does
-  anyone else who moved those two sliders while it was tuned); and
-  "Reset advanced", so that their browser follows the site from now
-  on. Do not choose these numbers yourself and call
+  it, so these numbers are the owner's.** They open the site with
+  `?sound=tune` after its address, which adds a section called
+  "Tuning" to the sound menu: a visitor at the plain address is
+  not shown it. They move the sliders while someone talks to them
+  (the two at the top for how loud voices and the place's own
+  sound are, the ones under "Tuning" for the reverb), press "Copy
+  settings as JSON", and give you what it copied. You put it into
+  `SOUND_SETTINGS` whole, as it came: every number in it has a
+  use, and the file gives it to both pieces of shared code. Then
+  ask the owner to press "Reset the mix" in their own browser, or
+  they hear the mix twice over (and so does anyone else who moved
+  those two sliders while it was tuned). The numbers under
+  "Tuning" need no such step: no browser remembers them, and they
+  are gone when the page is loaded again, so **copy before
+  leaving**. Nothing is built or deployed to show "Tuning", and
+  nothing to hide it again. Do not choose these numbers yourself
+  and call
   them good, and do not make a quiet place louder to meet voices:
   `voicesPercent` is what brings voices down to it.
 - Where the notice and the menu sit, and the colours: rules for
@@ -232,7 +238,7 @@ works.** Say so to the owner, and ask them to try it:
   watcher is shown no loudspeaker and no microphone. In a place with
   a sound of its own, a watcher has the loudspeaker, for that sound,
   and its menu holds the one slider for it: no "Voices", no
-  "Advanced" and no microphone. Neither is a fault, and neither is a
+  "Tuning" and no microphone. Neither is a fault, and neither is a
   trial of voice: tell the owner which they will see, or the menu
   looks as if half of it is missing.
 - at an `https` address (or `localhost`). A browser gives a microphone
@@ -253,16 +259,22 @@ you its numbers unless you say so. Something like this, with the
 part in brackets for a place with a sound of its own:
 
 > Both of you sign in and join in, at the site's `https` address (or
-> `localhost`). Turn the sound on, and open the menu with the arrow
-> beside the loudspeaker. While the other person talks, set how loud
-> voices are with the "Voices" slider [and how loud the place's own
-> sound is with the slider above it], and open "Advanced" to set the
-> reverb. When it sounds right, press "Copy settings as JSON" at the
-> bottom of "Advanced", and send me all of what it copies. Someone
-> who has not joined in sees no "Voices" and no "Advanced".
+> `localhost`). Then you, the one setting it up, open the site again
+> with `?sound=tune` on the end of its address (signing in drops
+> that, which is why it comes after). Turn the sound on, and open
+> the menu with the arrow beside the loudspeaker. While the other
+> person talks, set how loud voices are with the "Voices" slider
+> [and how loud the place's own sound is with the slider above it],
+> and set the reverb under "Tuning". When it sounds right, press
+> "Copy settings as JSON" at the bottom of "Tuning", and send me all
+> of what it copies, before you close or reload the page: the
+> numbers under "Tuning" are not remembered. Someone who has not
+> joined in sees no "Voices" and no "Tuning".
 
-What they send goes into `SOUND_SETTINGS`, whole. Once the site is
-running with it, ask everyone who moved a slider during the trial to
-load the page again and press "Reset the mix" (it reads "Reset the
-volume" in a place with no sound of its own) and "Reset advanced".
+Give them the address whole, as a link, with the site's own address
+in it. What they send goes into `SOUND_SETTINGS`, whole. Once the
+site is running with it, ask everyone who moved one of the two
+sliders at the top during the trial to load the page again and
+press "Reset the mix" (it reads "Reset the volume" in a place with
+no sound of its own).
 

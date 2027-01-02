@@ -13,13 +13,13 @@
 // ===========================================================================
 
 // How this place sounds and how loud people's voices are in it: the owner's numbers, set by ear, and nobody else's. The
-// owner moves the sliders in the sound menu while someone talks to them, opens "Advanced", presses "Copy settings as JSON"
-// and gives you what it copied. Put that here whole, in place of the {}. The voice code takes its own numbers from it
+// owner opens the site with ?sound=tune after its address, which adds "Tuning" to the sound menu (a visitor is not shown
+// it), moves the sliders while someone talks to them, presses "Copy settings as JSON" and gives you what it copied. Put that here whole, in place of the {}. The voice code takes its own numbers from it
 // (`tune`: the reverb, and how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`:
 // voicesPercent, and backgroundPercent if the place has a sound of its own). Empty, the shared code's own numbers are
-// used, which suit a small open space, with voices at full. Afterwards the owner presses two buttons in their own browser,
-// which still remembers their sliders: "Reset the mix", or they hear the mix twice over, their own on top of the site's;
-// and "Reset advanced", so that their browser follows the site's numbers from now on.
+// used, which suit a small open space, with voices at full. Afterwards the owner presses "Reset the mix" in their own
+// browser, which still remembers the two sliders at the top, or they hear the mix twice over: their own on top of the
+// site's. The numbers under "Tuning" are remembered by no browser. docs/SOUND.md has the whole of it.
 //   const SOUND_SETTINGS = {"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":1.1,"reverbBright":2200,"reverbDelayMs":15,"reverbFar":0.25};
 const SOUND_SETTINGS = {};
 

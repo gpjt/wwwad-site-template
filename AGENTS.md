@@ -162,6 +162,11 @@ top of the file).
   you. Do not choose them yourself and call them good.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
+- **Give the commands to deploy, and what to try after them, only
+  once what they deploy is pushed.** Ask whether to commit and push
+  in a message with no deploy command in it. A command that stands
+  above a closing question is easily run before the question is
+  read.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
 - Commit or push only when the owner asks. Before the first commit,

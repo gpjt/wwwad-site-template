@@ -232,6 +232,18 @@ checked.
   reads what is loaded for it. "Showing the owner" keeps its four
   steps and each point's first sentence in the root file for that
   reason.
+- **The voice numbers are the owner's "Tuning"** (2 January
+  2027, `wwwad-core` `c8f8e23`). Giles raised that the sound
+  menu's "Advanced" section, all of it to do with voices, was on
+  show to every visitor, when it is what an owner sets a site up
+  with. It is now shown only at `?sound=tune`, and remembers
+  nothing. A switch in the site's code, turned on by its agent for
+  the setting up, was his first thought and was set aside: voice
+  is tuned on the deployed site, and that would be two deploys a
+  sitting. The template's part is words: the guide to sound and
+  the message for the owner. Sliders for a site's own sounds stay
+  the site's to make for a while, as before; whether those should
+  go into "Tuning" too is an idea of his held back for now.
 - **The build checks what it is built from** (1 January 2027).
   Three deployed sites were found with no server program on disk,
   running from memory: each had been updated with `npm ci` and no
