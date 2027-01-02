@@ -173,7 +173,9 @@ touch one.
   it, so these numbers are the owner's.** They open the site with
   `?sound=tune` after its address, which adds a section called
   "Tuning" to the sound menu: a visitor at the plain address is
-  not shown it. They move the sliders while someone talks to them
+  not shown it. (It works beside anything else your site reads
+  from its address: `?sound=tune&tour=1`, and a `#...` after it.)
+  They move the sliders while someone talks to them
   (the two at the top for how loud voices and the place's own
   sound are, the ones under "Tuning" for the reverb), press "Copy
   settings as JSON", and give you what it copied. You put it into

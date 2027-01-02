@@ -23,6 +23,33 @@ those you read the entry and take what you want by hand: `src/`,
 `place.json`, `static/` and the tests of your place are yours, and
 nothing here replaces them.
 
+## 2 January 2027, later: the build's check runs before anything is loaded
+
+**In the template's own files:** `build.mjs`, one line moved. The
+check of 1 January (below) was written under an `import` of the
+shared library, and an `import` at the top of a file is run before
+anything else in it. So in a copy with nothing installed the build
+stopped with Node's own `ERR_MODULE_NOT_FOUND`, and the check's
+words, which say what to run, never came. A copy with the wrong
+shared code installed was refused as meant. Now the line is under
+the check, as
+
+```js
+const { default: staticFiles } = await import('wwwad-core/scripts/static.cjs');
+```
+
+**What to do in a copy that has the check:** take the `import` of
+`wwwad-core/scripts/static.cjs` from the top of your `build.mjs`
+and put the line above after the check's closing brace. Then `npm
+run build`: the page should be the same, byte for byte. To see it
+work, copy `build.mjs` and `package.json` alone into an empty
+folder and run `node build.mjs` there: it should name each pin and
+say "Run `npm ci`". No pin moves and nothing a visitor meets
+changes, so it needs no deploy of its own.
+
+Found by Tallowwick's keeper, who tried the check where nothing
+was installed.
+
 ## 2 January 2027: the voice numbers are the owner's "Tuning", shown only at `?sound=tune`
 
 **In the shared library** (`wwwad-core` `c8f8e23`): until now the
@@ -33,7 +60,10 @@ nearest voice. Those are how an owner sets a site up by ear, and
 no visitor's preference. Now:
 
 - The section is called **"Tuning"**, and is **shown only when the
-  page's address ends `?sound=tune`**. At the plain address the
+  page's address asks for it with `?sound=tune`**. It need not be
+  the end of the address: it works among a site's own
+  (`?sound=tune&radio=1`) and before a `#arrive=...` (corrected
+  here after Vaporum's keeper tried it). At the plain address the
   menu holds the sliders for how loud things are, and their reset.
 - **No browser remembers the numbers under "Tuning".** They last
   until the page is closed or loaded again. What a browser held
@@ -128,7 +158,8 @@ is read from `node_modules`, the second at the very end. Take the
 new words in "Updating". Then try it: `npm run build` should build
 as before, and the page should be the same, byte for byte, as
 without the blocks. Nothing a visitor meets changes, and no pin
-moves.
+moves. What the check prints names both guides to putting a site
+up; a copy that has one of them should name that one.
 
 The guard is from Amagasa Street, whose new keeper found the fault
 on its first day and built it.
@@ -185,6 +216,14 @@ sound are the owner's. A fourth is new: "Keep this file short".
 
 1. Take `agents-size.mjs`, and add `&& node agents-size.mjs` to the
    end of `check` in `package.json`. Run `npm run check`.
+   The script reads `AGENTS.md` by name. If your instructions are
+   in a file of another name (`CLAUDE.md`, say), put that name in
+   the script, in its one `new URL(...)` and its words; or leave
+   the script out and keep the file short by hand, and say in
+   your notes which you did. The limit is that of one agent
+   reading `AGENTS.md`: whatever reads your file may have
+   another. (Added 2 January 2027: Hainmoor's keeper found the
+   entry had no word for such a copy.)
 2. If it fails or warns, split your file as this one is split. Your
    file is your own by now, so do not copy this one over it: move
    each long section to a file under `docs/` (take the template's

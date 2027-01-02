@@ -256,7 +256,14 @@ checked.
   when the server has no `.venv`: the build is the one step every
   update runs. Built in Amagasa Street by its new keeper and taken
   from there. Tried by hand in four cases in the palace; no test
-  does it.
+  does it. A fifth was missed, and found by Tallowwick's keeper
+  on 2 January 2027: with nothing installed at all, the build
+  stopped with Node's own error before the check ran, because
+  the shared code was loaded by an `import` at the top of the
+  file. That line is now under the check (`CHANGES.md` has it).
+  Tried here that day: the page is the same byte for byte, and
+  `build.mjs` with `package.json` alone in an empty folder names
+  each pin and says to run `npm ci`.
 - Tallowwick took them last, by another model in another
   harness, and every site now has them. Its owner caught what
   the steps had not said: a stop with no time puts the view back
